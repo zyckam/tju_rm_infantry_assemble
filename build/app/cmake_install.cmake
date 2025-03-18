@@ -1,4 +1,4 @@
-# Install script for directory: D:/tju_rm/tju_rm_infantry_assemble/infantry_assemble/app
+# Install script for directory: D:/tju_rm/tju_rm_infantry_assemble/app
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

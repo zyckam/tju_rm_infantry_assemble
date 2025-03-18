@@ -1,4 +1,4 @@
-# Install script for directory: D:/tju_rm/tju_rm_infantry_assemble/infantry_assemble
+# Install script for directory: D:/tju_rm/tju_rm_infantry_assemble
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,12 +34,17 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/tju_rm/tju_rm_infantry_assemble/infantry_assemble/build/cmake/stm32cubemx/cmake_install.cmake")
+  include("D:/tju_rm/tju_rm_infantry_assemble/build/cmake/stm32cubemx/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/tju_rm/tju_rm_infantry_assemble/infantry_assemble/build/app/cmake_install.cmake")
+  include("D:/tju_rm/tju_rm_infantry_assemble/build/app/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("D:/tju_rm/tju_rm_infantry_assemble/build/components/controller/cmake_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -50,5 +55,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "D:/tju_rm/tju_rm_infantry_assemble/infantry_assemble/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "D:/tju_rm/tju_rm_infantry_assemble/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

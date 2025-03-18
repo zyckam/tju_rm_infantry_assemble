@@ -35,7 +35,7 @@ rule C_COMPILER__infantry_assemble_Debug
 # Rule for linking C executable.
 
 rule C_EXECUTABLE_LINKER__infantry_assemble_Debug
-  command = cmd.exe /C "$PRE_LINK && "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $FLAGS -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -T "D:/tju_rm/tju_rm_infantry_assemble/infantry_assemble/STM32H723XG_FLASH.ld" --specs=nano.specs -Wl,-Map=infantry_assemble.map -Wl,--gc-sections -Wl,--start-group -lc -lm -Wl,--end-group -Wl,--print-memory-usage $LINK_FLAGS $in  -o $TARGET_FILE $LINK_PATH $LINK_LIBRARIES && $POST_BUILD"
+  command = cmd.exe /C "$PRE_LINK && "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $FLAGS -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -T "D:/tju_rm/tju_rm_infantry_assemble/STM32H723XG_FLASH.ld" --specs=nano.specs -Wl,-Map=infantry_assemble.map -Wl,--gc-sections -Wl,--start-group -lc -lm -Wl,--end-group -Wl,--print-memory-usage $LINK_FLAGS $in  -o $TARGET_FILE $LINK_PATH $LINK_LIBRARIES && $POST_BUILD"
   description = Linking C executable $TARGET_FILE
   restat = $RESTAT
 
@@ -72,7 +72,7 @@ rule C_COMPILER__FreeRTOS_Debug
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble\infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\infantry_assemble\build
+  command = "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build
   description = Re-running CMake...
   generator = 1
 

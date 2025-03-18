@@ -26,7 +26,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "calculate_task.h"
-#include "state_update_task.h"
+#include "main_task.h"
+#include "event_groups.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -48,7 +49,9 @@
 /* USER CODE BEGIN Variables */
 osThreadId motorTaskHandle;
 osThreadId calculateTaskHandle;
-osThreadId updateTaskHandle;
+osThreadId mainTaskHandle;
+
+EventGroupHandle_t chassis_event_group;
 /* USER CODE END Variables */
 osThreadId defaultTaskHandle;
 
@@ -120,6 +123,8 @@ void MX_FREERTOS_Init(void)
 
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
+  chassis_event_group = xEventGroupCreate();
+
   /* USER CODE END RTOS_QUEUES */
 
   /* Create the thread(s) */
@@ -131,8 +136,8 @@ void MX_FREERTOS_Init(void)
   /* add threads, ... */
   osThreadDef(calculateTask, calculate_task, osPriorityAboveNormal, 0, 1024);
   calculateTaskHandle = osThreadCreate(osThread(calculateTask), NULL);
-  osThreadDef(updateTask, state_update_task, osPriorityAboveNormal, 0, 1024);
-  updateTaskHandle = osThreadCreate(osThread(updateTask), NULL);
+  osThreadDef(mainTask, main_task, osPriorityAboveNormal, 0, 1024);
+  mainTaskHandle = osThreadCreate(osThread(mainTask), NULL);
   /* USER CODE END RTOS_THREADS */
 }
 

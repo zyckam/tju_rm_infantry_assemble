@@ -1,3 +1,6 @@
+/*
+calculate task code there
+*/
 #include "calculate_task.h"
 
 void calculate_task(void const *argument)

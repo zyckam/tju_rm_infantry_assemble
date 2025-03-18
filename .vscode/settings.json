@@ -3,6 +3,12 @@
         "calculate_task.h": "c",
         "cmsis_os.h": "c",
         "state_update_task.h": "c",
-        "task.h": "c"
+        "task.h": "c",
+        "freertos.h": "c",
+        "chassis_config.h": "c",
+        "limits": "c",
+        "pid.h": "c",
+        "main_task.h": "c",
+        "stdint.h": "c"
     }
 }
