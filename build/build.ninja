@@ -11,8 +11,8 @@
 # =============================================================================
 
 # =============================================================================
-# Project: infantry_assemble
-# Configurations: Debug
+# Project: tju_rm_universe
+# Configurations: 
 # =============================================================================
 
 #############################################
@@ -20,11 +20,6 @@
 
 ninja_required_version = 1.5
 
-
-#############################################
-# Set configuration variable for custom commands.
-
-CONFIGURATION = Debug
 # =============================================================================
 # Include auxiliary files.
 
@@ -35,174 +30,254 @@ CONFIGURATION = Debug
 include rules.ninja
 
 # =============================================================================
-# Object build statements for EXECUTABLE target infantry_assemble
+# Object build statements for EXECUTABLE target tju_rm_universe
 
 
 #############################################
-# Order-only phony target for infantry_assemble
+# Order-only phony target for tju_rm_universe
 
-build cmake_object_order_depends_target_infantry_assemble: phony || cmake_object_order_depends_target_FreeRTOS cmake_object_order_depends_target_STM32_Drivers
+build cmake_object_order_depends_target_tju_rm_universe: phony || cmake_object_order_depends_target_FreeRTOS cmake_object_order_depends_target_STM32_Drivers
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/main.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/main.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\main.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/main.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/main.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\main.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/gpio.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/gpio.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\gpio.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/gpio.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/gpio.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\gpio.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/freertos.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\freertos.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/freertos.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/freertos.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\freertos.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/dma.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/dma.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\dma.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/dma.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/dma.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\dma.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/fdcan.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\fdcan.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/fdcan.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/fdcan.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\fdcan.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/memorymap.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/memorymap.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\memorymap.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/memorymap.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/memorymap.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\memorymap.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/spi.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\spi.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/spi.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/spi.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\spi.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/tim.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\tim.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/tim.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/tim.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\tim.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/usart.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\usart.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/usart.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/usart.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\usart.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_it.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/stm32h7xx_it.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\stm32h7xx_it.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_it.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/stm32h7xx_it.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\stm32h7xx_it.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/stm32h7xx_hal_msp.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\stm32h7xx_hal_msp.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_hal_msp.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/stm32h7xx_hal_msp.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\stm32h7xx_hal_msp.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/stm32h7xx_hal_timebase_tim.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\stm32h7xx_hal_timebase_tim.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/stm32h7xx_hal_timebase_tim.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\stm32h7xx_hal_timebase_tim.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/sysmem.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/sysmem.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\sysmem.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/sysmem.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/sysmem.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\sysmem.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/Core/Src/syscalls.c.obj: C_COMPILER__infantry_assemble_Debug ../Core/Src/syscalls.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\Core\Src\syscalls.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\Core\Src
+build CMakeFiles/tju_rm_universe.dir/Core/Src/syscalls.c.obj: C_COMPILER__tju_rm_universe_ ../Core/Src/syscalls.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\syscalls.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
-build CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj: ASM_COMPILER__infantry_assemble_Debug ../startup_stm32h723xx.s || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\startup_stm32h723xx.s.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -x assembler-with-cpp -MMD -MP -g
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir
+build CMakeFiles/tju_rm_universe.dir/startup_stm32h723xx.s.obj: ASM_COMPILER__tju_rm_universe_ ../startup_stm32h723xx.s || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\startup_stm32h723xx.s.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -x assembler-with-cpp -MMD -MP
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir
 
-build CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj: C_COMPILER__infantry_assemble_Debug ../app/calculate_task.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\app\calculate_task.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\app
+build CMakeFiles/tju_rm_universe.dir/app/calculate_task.c.obj: C_COMPILER__tju_rm_universe_ ../app/calculate_task.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\calculate_task.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
-build CMakeFiles/infantry_assemble.dir/app/main_task.c.obj: C_COMPILER__infantry_assemble_Debug ../app/main_task.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\app\main_task.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\app
+build CMakeFiles/tju_rm_universe.dir/app/main_task.c.obj: C_COMPILER__tju_rm_universe_ ../app/main_task.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\main_task.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
-build CMakeFiles/infantry_assemble.dir/components/controller/pid.c.obj: C_COMPILER__infantry_assemble_Debug ../components/controller/pid.c || cmake_object_order_depends_target_infantry_assemble
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
-  DEP_FILE = CMakeFiles\infantry_assemble.dir\components\controller\pid.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/.
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  OBJECT_FILE_DIR = CMakeFiles\infantry_assemble.dir\components\controller
+build CMakeFiles/tju_rm_universe.dir/components/controller/pid.c.obj: C_COMPILER__tju_rm_universe_ ../components/controller/pid.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\controller\pid.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\controller
+
+build CMakeFiles/tju_rm_universe.dir/components/controller/controller.c.obj: C_COMPILER__tju_rm_universe_ ../components/controller/controller.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\controller\controller.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\controller
+
+build CMakeFiles/tju_rm_universe.dir/components/controller/TD.c.obj: C_COMPILER__tju_rm_universe_ ../components/controller/TD.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\controller\TD.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\controller
+
+build CMakeFiles/tju_rm_universe.dir/bsp/bsp_dwt.c.obj: C_COMPILER__tju_rm_universe_ ../bsp/bsp_dwt.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\bsp_dwt.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp
+
+build CMakeFiles/tju_rm_universe.dir/bsp/bsp_fdcan.c.obj: C_COMPILER__tju_rm_universe_ ../bsp/bsp_fdcan.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\bsp_fdcan.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp
+
+build CMakeFiles/tju_rm_universe.dir/components/devices/BMI088driver.c.obj: C_COMPILER__tju_rm_universe_ ../components/devices/BMI088driver.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\devices\BMI088driver.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\devices
+
+build CMakeFiles/tju_rm_universe.dir/components/devices/BMI088Middleware.c.obj: C_COMPILER__tju_rm_universe_ ../components/devices/BMI088Middleware.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\devices\BMI088Middleware.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\devices
+
+build CMakeFiles/tju_rm_universe.dir/components/lib/user_lib.c.obj: C_COMPILER__tju_rm_universe_ ../components/lib/user_lib.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\lib\user_lib.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\lib
+
+build CMakeFiles/tju_rm_universe.dir/components/algorithm/QuaternionEKF.c.obj: C_COMPILER__tju_rm_universe_ ../components/algorithm/QuaternionEKF.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\algorithm\QuaternionEKF.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\algorithm
+
+build CMakeFiles/tju_rm_universe.dir/components/algorithm/kalman_filter.c.obj: C_COMPILER__tju_rm_universe_ ../components/algorithm/kalman_filter.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\algorithm\kalman_filter.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\algorithm
+
+build CMakeFiles/tju_rm_universe.dir/components/algorithm/Butterworth_Filter.c.obj: C_COMPILER__tju_rm_universe_ ../components/algorithm/Butterworth_Filter.c || cmake_object_order_depends_target_tju_rm_universe
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
+  DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\algorithm\Butterworth_Filter.c.obj.d
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/.
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\algorithm
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target infantry_assemble
+# Link build statements for EXECUTABLE target tju_rm_universe
 
 
 #############################################
-# Link the executable infantry_assemble.elf
+# Link the executable tju_rm_universe.elf
 
-build infantry_assemble.elf: C_EXECUTABLE_LINKER__infantry_assemble_Debug cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/main.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/gpio.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/dma.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/memorymap.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_it.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/sysmem.c.obj CMakeFiles/infantry_assemble.dir/Core/Src/syscalls.c.obj CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj CMakeFiles/infantry_assemble.dir/app/main_task.c.obj CMakeFiles/infantry_assemble.dir/components/controller/pid.c.obj | ../components/lib/libarm_cortexM4lf_math.a || cmake/stm32cubemx/FreeRTOS cmake/stm32cubemx/STM32_Drivers
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3
-  LINK_LIBRARIES = ../components/lib/libarm_cortexM4lf_math.a
-  OBJECT_DIR = CMakeFiles\infantry_assemble.dir
-  POST_BUILD = cd .
+build tju_rm_universe.elf: C_EXECUTABLE_LINKER__tju_rm_universe_ cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/main.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/gpio.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/freertos.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/dma.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/fdcan.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/memorymap.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/spi.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/tim.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/usart.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_it.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_hal_msp.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/sysmem.c.obj CMakeFiles/tju_rm_universe.dir/Core/Src/syscalls.c.obj CMakeFiles/tju_rm_universe.dir/startup_stm32h723xx.s.obj CMakeFiles/tju_rm_universe.dir/app/calculate_task.c.obj CMakeFiles/tju_rm_universe.dir/app/main_task.c.obj CMakeFiles/tju_rm_universe.dir/components/controller/pid.c.obj CMakeFiles/tju_rm_universe.dir/components/controller/controller.c.obj CMakeFiles/tju_rm_universe.dir/components/controller/TD.c.obj CMakeFiles/tju_rm_universe.dir/bsp/bsp_dwt.c.obj CMakeFiles/tju_rm_universe.dir/bsp/bsp_fdcan.c.obj CMakeFiles/tju_rm_universe.dir/components/devices/BMI088driver.c.obj CMakeFiles/tju_rm_universe.dir/components/devices/BMI088Middleware.c.obj CMakeFiles/tju_rm_universe.dir/components/lib/user_lib.c.obj CMakeFiles/tju_rm_universe.dir/components/algorithm/QuaternionEKF.c.obj CMakeFiles/tju_rm_universe.dir/components/algorithm/kalman_filter.c.obj CMakeFiles/tju_rm_universe.dir/components/algorithm/Butterworth_Filter.c.obj | ../components/lib/libarm_cortexM7lfsp_math.a || cmake/stm32cubemx/FreeRTOS cmake/stm32cubemx/STM32_Drivers
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections
+  LINK_LIBRARIES = ../components/lib/libarm_cortexM7lfsp_math.a
+  OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
+  POST_BUILD = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build && arm-none-eabi-objcopy -O ihex D:/tju_rm/tju_rm_infantry_assemble/build/tju_rm_universe.elf tju_rm_universe.hex && cd /D D:\tju_rm\tju_rm_infantry_assemble\build && arm-none-eabi-objcopy -O binary D:/tju_rm/tju_rm_infantry_assemble/build/tju_rm_universe.elf tju_rm_universe.bin"
   PRE_LINK = cd .
-  TARGET_FILE = infantry_assemble.elf
-  TARGET_PDB = infantry_assemble.elf.dbg
+  TARGET_FILE = tju_rm_universe.elf
+  TARGET_PDB = tju_rm_universe.elf.dbg
 
 
 #############################################
@@ -254,194 +329,194 @@ build cmake/stm32cubemx/edit_cache: phony cmake/stm32cubemx/CMakeFiles/edit_cach
 
 build cmake_object_order_depends_target_STM32_Drivers: phony || cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj: C_COMPILER__STM32_Drivers_Debug ../Core/Src/system_stm32h7xx.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj: C_COMPILER__STM32_Drivers_ ../Core/Src/system_stm32h7xx.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Core\Src\system_stm32h7xx.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Core\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_tim.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_tim_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_cortex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_rcc.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_rcc_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_flash.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_flash_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_gpio.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_hsem.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_dma.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_dma_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_mdma.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_pwr.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_pwr_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_i2c.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_i2c_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_exti.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_fdcan.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_spi.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_spi_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_uart.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
 
-build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj: C_COMPILER__STM32_Drivers_Debug ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c || cmake_object_order_depends_target_STM32_Drivers
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj: C_COMPILER__STM32_Drivers_ ../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c || cmake_object_order_depends_target_STM32_Drivers
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_uart_ex.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\STM32_Drivers.dir\__\__\Drivers\STM32H7xx_HAL_Driver\Src
@@ -462,82 +537,82 @@ build cmake/stm32cubemx/STM32_Drivers: phony cmake/stm32cubemx/CMakeFiles/STM32_
 
 build cmake_object_order_depends_target_FreeRTOS: phony || cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/croutine.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/croutine.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\croutine.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/event_groups.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/event_groups.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/list.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/list.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\list.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/queue.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/queue.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\queue.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/tasks.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/tasks.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\tasks.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/timers.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/timers.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\timers.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang
 
-build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj: C_COMPILER__FreeRTOS_Debug ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c || cmake_object_order_depends_target_FreeRTOS
-  DEFINES = -DDEBUG -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
+build cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj: C_COMPILER__FreeRTOS_ ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c || cmake_object_order_depends_target_FreeRTOS
+  DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY
   DEP_FILE = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c.obj.d
-  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections -O0 -g3   -std=gnu11
+  FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
   INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include
   OBJECT_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir
   OBJECT_FILE_DIR = cmake\stm32cubemx\CMakeFiles\FreeRTOS.dir\__\__\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F
@@ -599,6 +674,35 @@ build app/edit_cache: phony app/CMakeFiles/edit_cache.util
 #############################################
 # Utility command for edit_cache
 
+build bsp/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build bsp/edit_cache: phony bsp/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build bsp/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build bsp/rebuild_cache: phony bsp/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# =============================================================================
+
+
+#############################################
+# Utility command for edit_cache
+
 build components/controller/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
   COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\controller && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
@@ -620,13 +724,100 @@ build components/controller/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
 build components/controller/rebuild_cache: phony components/controller/CMakeFiles/rebuild_cache.util
 
 # =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# =============================================================================
+
+
+#############################################
+# Utility command for edit_cache
+
+build components/devices/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\devices && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build components/devices/edit_cache: phony components/devices/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build components/devices/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\devices && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build components/devices/rebuild_cache: phony components/devices/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# =============================================================================
+
+
+#############################################
+# Utility command for edit_cache
+
+build components/lib/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\lib && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build components/lib/edit_cache: phony components/lib/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build components/lib/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\lib && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build components/lib/rebuild_cache: phony components/lib/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# =============================================================================
+
+
+#############################################
+# Utility command for edit_cache
+
+build components/algorithm/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\algorithm && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build components/algorithm/edit_cache: phony components/algorithm/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build components/algorithm/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\algorithm && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build components/algorithm/rebuild_cache: phony components/algorithm/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
 # Target aliases.
 
 build FreeRTOS: phony cmake/stm32cubemx/FreeRTOS
 
 build STM32_Drivers: phony cmake/stm32cubemx/STM32_Drivers
 
-build infantry_assemble: phony infantry_assemble.elf
+build tju_rm_universe: phony tju_rm_universe.elf
 
 # =============================================================================
 # Folder targets.
@@ -636,7 +827,7 @@ build infantry_assemble: phony infantry_assemble.elf
 #############################################
 # Folder: D:/tju_rm/tju_rm_infantry_assemble/build
 
-build all: phony infantry_assemble.elf cmake/stm32cubemx/all app/all components/controller/all
+build all: phony tju_rm_universe.elf cmake/stm32cubemx/all app/all bsp/all components/controller/all components/devices/all components/lib/all components/algorithm/all
 
 # =============================================================================
 
@@ -648,9 +839,23 @@ build app/all: phony
 # =============================================================================
 
 #############################################
+# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/bsp
+
+build bsp/all: phony
+
+# =============================================================================
+
+#############################################
 # Folder: D:/tju_rm/tju_rm_infantry_assemble/build/cmake/stm32cubemx
 
 build cmake/stm32cubemx/all: phony cmake/stm32cubemx/STM32_Drivers cmake/stm32cubemx/FreeRTOS
+
+# =============================================================================
+
+#############################################
+# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/components/algorithm
+
+build components/algorithm/all: phony
 
 # =============================================================================
 
@@ -660,27 +865,40 @@ build cmake/stm32cubemx/all: phony cmake/stm32cubemx/STM32_Drivers cmake/stm32cu
 build components/controller/all: phony
 
 # =============================================================================
+
+#############################################
+# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/components/devices
+
+build components/devices/all: phony
+
+# =============================================================================
+
+#############################################
+# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/components/lib
+
+build components/lib/all: phony
+
+# =============================================================================
 # Built-in targets
 
 
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | ../CMakeLists.txt ../app/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/controller/CMakeLists.txt C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeASMInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.17.4/CMakeASMCompiler.cmake CMakeFiles/3.17.4/CMakeCCompiler.cmake CMakeFiles/3.17.4/CMakeCXXCompiler.cmake CMakeFiles/3.17.4/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | ../CMakeLists.txt ../app/CMakeLists.txt ../bsp/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/algorithm/CMakeLists.txt ../components/controller/CMakeLists.txt ../components/devices/CMakeLists.txt ../components/lib/CMakeLists.txt C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeASMInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.17.4/CMakeASMCompiler.cmake CMakeFiles/3.17.4/CMakeCCompiler.cmake CMakeFiles/3.17.4/CMakeCXXCompiler.cmake CMakeFiles/3.17.4/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build ../CMakeLists.txt ../app/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/controller/CMakeLists.txt C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeASMInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.17.4/CMakeASMCompiler.cmake CMakeFiles/3.17.4/CMakeCCompiler.cmake CMakeFiles/3.17.4/CMakeCXXCompiler.cmake CMakeFiles/3.17.4/CMakeSystem.cmake: phony
+build ../CMakeLists.txt ../app/CMakeLists.txt ../bsp/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/algorithm/CMakeLists.txt ../components/controller/CMakeLists.txt ../components/devices/CMakeLists.txt ../components/lib/CMakeLists.txt C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeASMInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.17.4/CMakeASMCompiler.cmake CMakeFiles/3.17.4/CMakeCCompiler.cmake CMakeFiles/3.17.4/CMakeCXXCompiler.cmake CMakeFiles/3.17.4/CMakeSystem.cmake: phony
 
 
 #############################################
 # Clean additional files.
 
 build CMakeFiles/clean.additional: CLEAN_ADDITIONAL
-  CONFIG = Debug
 
 
 #############################################

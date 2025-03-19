@@ -6,15 +6,15 @@
 # It is included in the main 'build.ninja'.
 
 # =============================================================================
-# Project: infantry_assemble
-# Configurations: Debug
+# Project: tju_rm_universe
+# Configurations: 
 # =============================================================================
 # =============================================================================
 
 #############################################
 # Rule for compiling ASM files.
 
-rule ASM_COMPILER__infantry_assemble_Debug
+rule ASM_COMPILER__tju_rm_universe_
   depfile = $DEP_FILE
   deps = gcc
   command = "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
@@ -24,7 +24,7 @@ rule ASM_COMPILER__infantry_assemble_Debug
 #############################################
 # Rule for compiling C files.
 
-rule C_COMPILER__infantry_assemble_Debug
+rule C_COMPILER__tju_rm_universe_
   depfile = $DEP_FILE
   deps = gcc
   command = "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out   -c $in
@@ -34,8 +34,8 @@ rule C_COMPILER__infantry_assemble_Debug
 #############################################
 # Rule for linking C executable.
 
-rule C_EXECUTABLE_LINKER__infantry_assemble_Debug
-  command = cmd.exe /C "$PRE_LINK && "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $FLAGS -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -w -gdwarf-4 -T "D:/tju_rm/tju_rm_infantry_assemble/STM32H723XG_FLASH.ld" --specs=nano.specs -Wl,-Map=infantry_assemble.map -Wl,--gc-sections -Wl,--start-group -lc -lm -Wl,--end-group -Wl,--print-memory-usage $LINK_FLAGS $in  -o $TARGET_FILE $LINK_PATH $LINK_LIBRARIES && $POST_BUILD"
+rule C_EXECUTABLE_LINKER__tju_rm_universe_
+  command = cmd.exe /C "$PRE_LINK && "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $FLAGS -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -T "D:/tju_rm/tju_rm_infantry_assemble/STM32H723XG_FLASH.ld" --specs=nano.specs -Wl,-Map=tju_rm_universe.map -Wl,--gc-sections -Wl,--start-group -lc -lm -Wl,--end-group -Wl,--print-memory-usage $LINK_FLAGS $in  -o $TARGET_FILE $LINK_PATH $LINK_LIBRARIES && $POST_BUILD"
   description = Linking C executable $TARGET_FILE
   restat = $RESTAT
 
@@ -51,7 +51,7 @@ rule CUSTOM_COMMAND
 #############################################
 # Rule for compiling C files.
 
-rule C_COMPILER__STM32_Drivers_Debug
+rule C_COMPILER__STM32_Drivers_
   depfile = $DEP_FILE
   deps = gcc
   command = "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out   -c $in
@@ -61,7 +61,7 @@ rule C_COMPILER__STM32_Drivers_Debug
 #############################################
 # Rule for compiling C files.
 
-rule C_COMPILER__FreeRTOS_Debug
+rule C_COMPILER__FreeRTOS_
   depfile = $DEP_FILE
   deps = gcc
   command = "D:\arm_gcc_13_3\13.3 rel1\bin\arm-none-eabi-gcc.exe" $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out   -c $in

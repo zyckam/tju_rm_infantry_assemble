@@ -9,6 +9,10 @@
         "limits": "c",
         "pid.h": "c",
         "main_task.h": "c",
-        "stdint.h": "c"
+        "stdint.h": "c",
+        "bsp_fdcan.h": "c",
+        "fdcan.h": "c",
+        "bmi088driver.h": "c",
+        "user_lib.h": "c"
     }
 }

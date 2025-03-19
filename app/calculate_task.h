@@ -8,10 +8,6 @@
 typedef struct
 {
     /* data */
-    float vx_fb;
-    float vy_fb;
-    float w_fb;
-
     float vx_set;
     float vy_set;
     float w_set;
@@ -20,6 +16,8 @@ typedef struct
     float helm_angle_set[2]; /*helm angle reverse is +*/
     float chassis_angle;     /*chassis angle reverse is +*/
 
+    float wheel_speed_set[2];
+    float wheel_degrade_gain[2];
 } helm_omni_state_t;
 
 void calculate_task(void const *argument);

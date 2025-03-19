@@ -5,6 +5,7 @@ total logic code there
 #include "main_task.h"
 #include "cmsis_os.h"
 #include "para_config.h"
+
 extern EventGroupHandle_t chassis_event_group;
 
 assemble_chassis_t acv =
@@ -30,6 +31,9 @@ void main_task(void const *argument)
     uint32_t system_clock = osKernelSysTick();
     while (1)
     {
+        taskENTER_CRITICAL();
+
+        taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock, 1);
     }
 }
@@ -109,7 +113,4 @@ void acv_data_update(assemble_chassis_t *A)
 
 void acv_set_update(assemble_chassis_t *A)
 {
-    taskENTER_CRITICAL();
-
-    taskEXIT_CRITICAL();
 }
