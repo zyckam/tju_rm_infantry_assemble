@@ -3,17 +3,16 @@
 
 #include "stdint.h"
 #include "chassis_config.h"
-#include "pid.h"
-
+#include "calculate_task.h"
 typedef enum
 {
-    MODE1 = 0,
-    MODE2,
-    MODE3,
-    MODE4,
-    MODE5,
-    MODE6,
-    MODE7,
+    MODE1 = 0, /*no current*/
+    MODE2,     /*four wheel normal car*/
+    MODE3,     /*spin mode normal car*/
+    MODE4,     /*wheel leg mode*/
+    MODE5,     /*wheel leg spin mode*/
+    MODE6,     /*wheel leg upstair*/
+    MODE7,     /*lift off mode*/
 
 } rc_mode_t;
 
@@ -72,26 +71,45 @@ typedef struct
     } device_online;
 } init_state_t;
 
+// typedef struct
+// {
+
+// }
 typedef struct
 {
-    pid_type_def helm_pid_config[2];
-    pid_type_def wheel_pid_config[2];
-} pid_config_t;
+    int ecd;
+    int ecd_last;
 
+    float speed;
+    float speed_set;
+    float speed_filter;
+
+    float current;
+    float current_set;
+
+    float angle;
+    float angle_set;
+    float angle_offset;
+
+    float torque;
+    float torque_set;
+
+    float internal_kp;
+    float internal_kd;
+
+} motor_state_t;
 typedef struct
 {
-
-}
-
-typedef struct
-{
+    /*assemble state*/
     rc_mode_t rc_mode;
     chassis_mode_t chassis_mode;
     leg_mode_t leg_mode;
     init_state_t init_state;
     const chassis_config_t chassis_config;
-    const pid_config_t pid_config;
+    motor_state_t motor_state[8];
+    /*control*/
+    helm_omni_state_t helm_omni_state;
 } assemble_chassis_t;
-
+extern assemble_chassis_t acv;
 void main_task(void const *argument);
 #endif

@@ -15,8 +15,10 @@ assemble_chassis_t acv =
         .chassis_config.joint_config = {JOINT_LEFT1, JOINT_LEFT2, JOINT_RIGHT1, JOINT_RIGHT2},
         .chassis_config.helm_config = {HELM_LEFT1, HELM_RIGHT1},
         .chassis_config.wheel_config = {WHEEL_LEFT1, WHEEL_RIGHT1},
-        .pid_config.helm_pid_config = {HELM_LEFT1_PID, HELM_RIGHT1_PID},
-        .pid_config.wheel_pid_config = {WHEEL_LEFT1_PID, WHEEL_RIGHT1_PID},
+        .chassis_config.chassis_para_config = {CHASSIS_PARA_CONFIG},
+        .chassis_config.pid_config.helm_pid_config = {HELM_LEFT1_PID, HELM_RIGHT1_PID},
+        .chassis_config.pid_config.wheel_pid_config = {WHEEL_LEFT1_PID, WHEEL_RIGHT1_PID},
+
 };
 
 void main_task(void const *argument)

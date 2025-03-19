@@ -37,10 +37,21 @@ enable_language(C ASM)
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
 
-# Add STM32CubeMX generated sources
+#######################################children cmake
 add_subdirectory(cmake/stm32cubemx)
 add_subdirectory(app)
 add_subdirectory(components/controller)
+
+#######################################static lib
+find_library(ARM_MATH_LIBRARY
+             NAMES arm_cortexM4lf_math
+             PATHS components/lib/
+             )
+if(NOT ARM_MATH_LIBRARY)
+    message(FATAL_ERROR "${R}arm_cortexM4lf_math library not found!${E}")
+else()
+    message(STATUS "Found ${G}arm_cortexM4lf_math${E} library at ${ARM_MATH_LIBRARY}")
+endif()
 # Link directories setup
 target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined library search paths
@@ -66,5 +77,6 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
     application
     controller
+    ${ARM_MATH_LIBRARY}
     # Add user defined libraries
 )

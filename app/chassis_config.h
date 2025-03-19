@@ -1,7 +1,7 @@
 #ifndef CHASSIS_CONFIG_H
 #define CHASSIS_CONFIG_H
 #include "stdint.h"
-
+#include "pid.h"
 #define JOINT_LEFT1                 \
     {                               \
         .motor_type = GO_8010,      \
@@ -72,6 +72,21 @@
         .encode_max = 8192,    \
         .wheel_radius = 0.076, \
     }
+
+#define CHASSIS_PARA_CONFIG          \
+    {                                \
+        .chassis_angle_offset = 0,   \
+        .chassis_length = 0.6f,      \
+        .chassis_width = 0.6f,       \
+        .leg_l1_length = 0.25f,      \
+        .leg_l2_length = 0.35f,      \
+        .chassis_weight = 15,        \
+        .chassis_min_height = 0.15f, \
+        .chassis_max_height = 0.45f, \
+        .chassis_vx_max = 2.0f,      \
+        .chassis_vy_max = 2.0f,      \
+        .chassis_w_max = 2.5f,       \
+    }
 /* motor type */
 typedef enum
 {
@@ -80,9 +95,6 @@ typedef enum
     DJ_3508,
 } motor_type_t;
 
-/* if it`s infantry assemble
-joint config
-*/
 typedef struct
 {
     motor_type_t motor_type;
@@ -94,9 +106,6 @@ typedef struct
     float angle_offset;
 } joint_motor_config_t;
 
-/* if it`s infantry assemble
-helm config
-*/
 typedef struct
 {
     motor_type_t motor_type;
@@ -104,9 +113,6 @@ typedef struct
     float angle_offset;
 } helm_motor_config_t;
 
-/* if it`s infantry assemble
-wheel config
-*/
 typedef struct
 {
     motor_type_t motor_type;
@@ -114,15 +120,37 @@ typedef struct
     float wheel_radius; // m
 } wheel_motor_config_t;
 
-/* if it`s infantry assemble
-chassis config
-*/
+typedef struct
+{
+    float chassis_angle_offset;
+    float chassis_length;
+    float chassis_width;
+    float chassis_weight;
+
+    float chassis_min_height;
+    float chassis_max_height;
+    float leg_l1_length;
+    float leg_l2_length;
+
+    float chassis_vx_max;
+    float chassis_vy_max; // m/s
+    float chassis_w_max;  // rad/s
+
+} chassis_para_config_t;
+typedef struct
+{
+    pid_type_def helm_pid_config[2];
+    pid_type_def wheel_pid_config[2];
+} pid_config_t;
+
 typedef struct
 {
     /* if it`s infantry assemble*/
     joint_motor_config_t joint_config[4];
     helm_motor_config_t helm_config[2];
     wheel_motor_config_t wheel_config[2];
+    chassis_para_config_t chassis_para_config[1];
+    pid_config_t pid_config;
 } chassis_config_t;
 
 #endif // MOTOR_CONFIG_H

@@ -7646,9 +7646,31 @@ Discarded input sections
  .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .text          0x00000000        0x0 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .data          0x00000000        0x0 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .bss           0x00000000        0x0 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .text.assemble_calculate_loop
+                0x00000000       0x48 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .text.helm_omni_merge_calculate
+                0x00000000       0x14 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .debug_macro   0x00000000      0xaf6 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .debug_macro   0x00000000      0x190 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .debug_macro   0x00000000       0x22 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
@@ -7670,6 +7692,22 @@ Discarded input sections
  .debug_macro   0x00000000       0x7e CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .debug_macro   0x00000000       0x19 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .debug_macro   0x00000000       0xf2 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x3a CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0xfb CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x7b CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x29 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000      0x370 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x4a CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x58 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000      0x1e5 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00000000      0x19b CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
  .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
  .group         0x00000000        0xc CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
@@ -7978,6 +8016,7 @@ LOAD CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
 LOAD CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
 LOAD CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 LOAD CMakeFiles/infantry_assemble.dir/components/controller/pid.c.obj
+LOAD ../components/lib/libarm_cortexM4lf_math.a
 START GROUP
 LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a
 LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libg_nano.a
@@ -8000,7 +8039,7 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
                 0x08000000                g_pfnVectors
                 0x080002cc                        . = ALIGN (0x4)
 
-.text           0x080002d0     0xc554
+.text           0x080002d0     0xc560
                 0x080002d0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080002d0       0x30 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
@@ -8703,108 +8742,109 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
                 0x0800c4dc                SAI1_IRQHandler
                 0x0800c4dc                DMA1_Stream3_IRQHandler
  .text.calculate_task
-                0x0800c4de       0x1e CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+                0x0800c4de       0x28 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
                 0x0800c4de                calculate_task
+ *fill*         0x0800c506        0x2 
  .text.main_task
-                0x0800c4fc       0x38 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
-                0x0800c4fc                main_task
+                0x0800c508       0x38 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+                0x0800c508                main_task
  .text.__udivmoddi4
-                0x0800c534      0x2bc D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
-                0x0800c534                __udivmoddi4
- .text.memcpy   0x0800c7f0       0x1c D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
-                0x0800c7f0                memcpy
+                0x0800c540      0x2bc D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x0800c540                __udivmoddi4
+ .text.memcpy   0x0800c7fc       0x1c D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+                0x0800c7fc                memcpy
  *(.glue_7)
- .glue_7        0x0800c80c        0x0 linker stubs
+ .glue_7        0x0800c818        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x0800c80c        0x0 linker stubs
+ .glue_7t       0x0800c818        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x0800c80c        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .eh_frame      0x0800c818        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
  *(.init)
- .init          0x0800c80c        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crti.o
-                0x0800c80c                _init
- .init          0x0800c810        0x8 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtn.o
+ .init          0x0800c818        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crti.o
+                0x0800c818                _init
+ .init          0x0800c81c        0x8 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtn.o
  *(.fini)
- .fini          0x0800c818        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crti.o
-                0x0800c818                _fini
- .fini          0x0800c81c        0x8 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtn.o
-                0x0800c824                        . = ALIGN (0x4)
-                0x0800c824                        _etext = .
+ .fini          0x0800c824        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crti.o
+                0x0800c824                _fini
+ .fini          0x0800c828        0x8 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtn.o
+                0x0800c830                        . = ALIGN (0x4)
+                0x0800c830                        _etext = .
 
-.vfp11_veneer   0x0800c824        0x0
- .vfp11_veneer  0x0800c824        0x0 linker stubs
+.vfp11_veneer   0x0800c830        0x0
+ .vfp11_veneer  0x0800c830        0x0 linker stubs
 
-.v4_bx          0x0800c824        0x0
- .v4_bx         0x0800c824        0x0 linker stubs
+.v4_bx          0x0800c830        0x0
+ .v4_bx         0x0800c830        0x0 linker stubs
 
-.iplt           0x0800c824        0x0
- .iplt          0x0800c824        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.iplt           0x0800c830        0x0
+ .iplt          0x0800c830        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.rodata         0x0800c824      0x110
-                0x0800c824                        . = ALIGN (0x4)
+.rodata         0x0800c830      0x110
+                0x0800c830                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x0800c824       0x4c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
- .rodata        0x0800c870        0x5 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- *fill*         0x0800c875        0x3 
- .rodata        0x0800c878       0x7c CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+ .rodata        0x0800c830       0x4c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+ .rodata        0x0800c87c        0x5 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ *fill*         0x0800c881        0x3 
+ .rodata        0x0800c884       0x7c CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
  *(.rodata*)
  .rodata.D1CorePrescTable
-                0x0800c8f4       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
-                0x0800c8f4                D1CorePrescTable
+                0x0800c900       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
+                0x0800c900                D1CorePrescTable
  .rodata.flagBitshiftOffset.0
-                0x0800c904        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
+                0x0800c910        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
  .rodata.UARTPrescTable
-                0x0800c90c       0x18 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
-                0x0800c90c                UARTPrescTable
+                0x0800c918       0x18 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+                0x0800c918                UARTPrescTable
  .rodata.numerator.1
-                0x0800c924        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+                0x0800c930        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
  .rodata.denominator.0
-                0x0800c92c        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
-                0x0800c934                        . = ALIGN (0x4)
+                0x0800c938        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+                0x0800c940                        . = ALIGN (0x4)
 
-.ARM.extab      0x0800c934        0x0
-                0x0800c934                        . = ALIGN (0x4)
+.ARM.extab      0x0800c940        0x0
+                0x0800c940                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x0800c934                        . = ALIGN (0x4)
+                0x0800c940                        . = ALIGN (0x4)
 
-.ARM            0x0800c934        0x8
-                0x0800c934                        . = ALIGN (0x4)
-                0x0800c934                        __exidx_start = .
+.ARM            0x0800c940        0x8
+                0x0800c940                        . = ALIGN (0x4)
+                0x0800c940                        __exidx_start = .
  *(.ARM.exidx*)
  .ARM.exidx.text.__udivmoddi4
-                0x0800c934        0x8 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
-                0x0800c93c                        __exidx_end = .
-                0x0800c93c                        . = ALIGN (0x4)
+                0x0800c940        0x8 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x0800c948                        __exidx_end = .
+                0x0800c948                        . = ALIGN (0x4)
 
-.preinit_array  0x0800c93c        0x0
-                0x0800c93c                        . = ALIGN (0x4)
-                0x0800c93c                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x0800c948        0x0
+                0x0800c948                        . = ALIGN (0x4)
+                0x0800c948                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x0800c93c                        PROVIDE (__preinit_array_end = .)
-                0x0800c93c                        . = ALIGN (0x4)
+                0x0800c948                        PROVIDE (__preinit_array_end = .)
+                0x0800c948                        . = ALIGN (0x4)
 
-.init_array     0x0800c93c        0x4
-                0x0800c93c                        . = ALIGN (0x4)
-                0x0800c93c                        PROVIDE (__init_array_start = .)
+.init_array     0x0800c948        0x4
+                0x0800c948                        . = ALIGN (0x4)
+                0x0800c948                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x0800c93c        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
-                0x0800c940                        PROVIDE (__init_array_end = .)
-                0x0800c940                        . = ALIGN (0x4)
+ .init_array    0x0800c948        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+                0x0800c94c                        PROVIDE (__init_array_end = .)
+                0x0800c94c                        . = ALIGN (0x4)
 
-.fini_array     0x0800c940        0x4
-                0x0800c940                        . = ALIGN (0x4)
+.fini_array     0x0800c94c        0x4
+                0x0800c94c                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x0800c940        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .fini_array    0x0800c94c        0x4 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x0800c944                        . = ALIGN (0x4)
-                0x0800c944                        _sidata = LOADADDR (.data)
+                0x0800c950                        . = ALIGN (0x4)
+                0x0800c950                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x0800c944        0x0
- .rel.iplt      0x0800c944        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.rel.dyn        0x0800c950        0x0
+ .rel.iplt      0x0800c950        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.data           0x20000000      0x210 load address 0x0800c944
+.data           0x20000000      0x260 load address 0x0800c950
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -8825,156 +8865,156 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .data.uxCriticalNesting
                 0x20000010        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
  *fill*         0x20000014        0x4 
- .data.acv      0x20000018      0x1f8 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .data.acv      0x20000018      0x248 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
                 0x20000018                acv
  *(.RamFunc)
  *(.RamFunc*)
-                0x20000210                        . = ALIGN (0x4)
-                0x20000210                        _edata = .
+                0x20000260                        . = ALIGN (0x4)
+                0x20000260                        _edata = .
 
 .tm_clone_table
-                0x20000210        0x0 load address 0x0800cb54
+                0x20000260        0x0 load address 0x0800cbb0
  .tm_clone_table
-                0x20000210        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+                0x20000260        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
  .tm_clone_table
-                0x20000210        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtend.o
+                0x20000260        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtend.o
 
-.igot.plt       0x20000210        0x0 load address 0x0800cb54
- .igot.plt      0x20000210        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
-                0x20000210                        . = ALIGN (0x4)
+.igot.plt       0x20000260        0x0 load address 0x0800cbb0
+ .igot.plt      0x20000260        0x0 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+                0x20000260                        . = ALIGN (0x4)
 
-.bss            0x20000210     0x45d4 load address 0x0800cb54
-                0x20000210                        _sbss = .
-                0x20000210                        __bss_start__ = _sbss
+.bss            0x20000260     0x45d4 load address 0x0800cbb0
+                0x20000260                        _sbss = .
+                0x20000260                        __bss_start__ = _sbss
  *(.bss)
  *(.bss*)
  .bss.completed.1
-                0x20000210        0x1 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
- *fill*         0x20000211        0x3 
- .bss.object.0  0x20000214       0x18 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
- .bss.uwTick    0x2000022c        0x4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
-                0x2000022c                uwTick
+                0x20000260        0x1 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ *fill*         0x20000261        0x3 
+ .bss.object.0  0x20000264       0x18 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .bss.uwTick    0x2000027c        0x4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
+                0x2000027c                uwTick
  .bss.pxCurrentTCB
-                0x20000230        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
-                0x20000230                pxCurrentTCB
+                0x20000280        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x20000280                pxCurrentTCB
  .bss.pxReadyTasksLists
-                0x20000234       0x8c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x20000284       0x8c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xDelayedTaskList1
-                0x200002c0       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x20000310       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xDelayedTaskList2
-                0x200002d4       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x20000324       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.pxDelayedTaskList
-                0x200002e8        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.pxOverflowDelayedTaskList
-                0x200002ec        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xPendingReadyList
-                0x200002f0       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xTasksWaitingTermination
-                0x20000304       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.uxDeletedTasksWaitingCleanUp
-                0x20000318        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xSuspendedTaskList
-                0x2000031c       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.uxCurrentNumberOfTasks
-                0x20000330        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xTickCount
-                0x20000334        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.uxTopReadyPriority
                 0x20000338        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xSchedulerRunning
+ .bss.pxOverflowDelayedTaskList
                 0x2000033c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.xPendingReadyList
+                0x20000340       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.xTasksWaitingTermination
+                0x20000354       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.uxDeletedTasksWaitingCleanUp
+                0x20000368        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.xSuspendedTaskList
+                0x2000036c       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.uxCurrentNumberOfTasks
+                0x20000380        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.xTickCount
+                0x20000384        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.uxTopReadyPriority
+                0x20000388        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.xSchedulerRunning
+                0x2000038c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xPendedTicks
-                0x20000340        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x20000390        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xYieldPending
-                0x20000344        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x20000394        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xNumOfOverflows
-                0x20000348        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x20000398        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.uxTaskNumber
-                0x2000034c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x2000039c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xNextTaskUnblockTime
-                0x20000350        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x200003a0        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xIdleTaskHandle
-                0x20000354        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x200003a4        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.uxSchedulerSuspended
-                0x20000358        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.ucHeap    0x2000035c     0x3c00 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.xStart    0x20003f5c        0x8 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.pxEnd     0x20003f64        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+                0x200003a8        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.ucHeap    0x200003ac     0x3c00 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .bss.xStart    0x20003fac        0x8 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .bss.pxEnd     0x20003fb4        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.xFreeBytesRemaining
-                0x20003f68        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+                0x20003fb8        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.xMinimumEverFreeBytesRemaining
-                0x20003f6c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+                0x20003fbc        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.xNumberOfSuccessfulAllocations
-                0x20003f70        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+                0x20003fc0        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.xNumberOfSuccessfulFrees
-                0x20003f74        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+                0x20003fc4        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.xBlockAllocatedBit
-                0x20003f78        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+                0x20003fc8        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.ucMaxSysCallPriority
-                0x20003f7c        0x1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
- *fill*         0x20003f7d        0x3 
+                0x20003fcc        0x1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+ *fill*         0x20003fcd        0x3 
  .bss.ulMaxPRIGROUPValue
-                0x20003f80        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+                0x20003fd0        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
  .bss.calculateTaskHandle
-                0x20003f84        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
-                0x20003f84                calculateTaskHandle
+                0x20003fd4        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+                0x20003fd4                calculateTaskHandle
  .bss.mainTaskHandle
-                0x20003f88        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
-                0x20003f88                mainTaskHandle
+                0x20003fd8        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+                0x20003fd8                mainTaskHandle
  .bss.chassis_event_group
-                0x20003f8c        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
-                0x20003f8c                chassis_event_group
+                0x20003fdc        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+                0x20003fdc                chassis_event_group
  .bss.defaultTaskHandle
-                0x20003f90        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
-                0x20003f90                defaultTaskHandle
+                0x20003fe0        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+                0x20003fe0                defaultTaskHandle
  .bss.xIdleTaskTCBBuffer
-                0x20003f94       0x54 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+                0x20003fe4       0x54 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
  .bss.xIdleStack
-                0x20003fe8      0x200 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
- .bss.hfdcan1   0x200041e8       0xa0 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
-                0x200041e8                hfdcan1
- .bss.hfdcan2   0x20004288       0xa0 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
-                0x20004288                hfdcan2
- .bss.hfdcan3   0x20004328       0xa0 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
-                0x20004328                hfdcan3
+                0x20004038      0x200 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+ .bss.hfdcan1   0x20004238       0xa0 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
+                0x20004238                hfdcan1
+ .bss.hfdcan2   0x200042d8       0xa0 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
+                0x200042d8                hfdcan2
+ .bss.hfdcan3   0x20004378       0xa0 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
+                0x20004378                hfdcan3
  .bss.HAL_RCC_FDCAN_CLK_ENABLED
-                0x200043c8        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
- .bss.hspi2     0x200043cc       0x88 CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj
-                0x200043cc                hspi2
- .bss.htim1     0x20004454       0x4c CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
-                0x20004454                htim1
- .bss.htim3     0x200044a0       0x4c CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
-                0x200044a0                htim3
- .bss.huart1    0x200044ec       0x94 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
-                0x200044ec                huart1
- .bss.huart2    0x20004580       0x94 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
-                0x20004580                huart2
- .bss.huart3    0x20004614       0x94 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
-                0x20004614                huart3
+                0x20004418        0x4 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
+ .bss.hspi2     0x2000441c       0x88 CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj
+                0x2000441c                hspi2
+ .bss.htim1     0x200044a4       0x4c CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
+                0x200044a4                htim1
+ .bss.htim3     0x200044f0       0x4c CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
+                0x200044f0                htim3
+ .bss.huart1    0x2000453c       0x94 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
+                0x2000453c                huart1
+ .bss.huart2    0x200045d0       0x94 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
+                0x200045d0                huart2
+ .bss.huart3    0x20004664       0x94 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
+                0x20004664                huart3
  .bss.hdma_usart1_rx
-                0x200046a8       0x78 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
-                0x200046a8                hdma_usart1_rx
+                0x200046f8       0x78 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
+                0x200046f8                hdma_usart1_rx
  .bss.hdma_usart1_tx
-                0x20004720       0x78 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
-                0x20004720                hdma_usart1_tx
- .bss.htim17    0x20004798       0x4c CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
-                0x20004798                htim17
+                0x20004770       0x78 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
+                0x20004770                hdma_usart1_tx
+ .bss.htim17    0x200047e8       0x4c CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+                0x200047e8                htim17
  *(COMMON)
-                0x200047e4                        . = ALIGN (0x4)
-                0x200047e4                        _ebss = .
-                0x200047e4                        __bss_end__ = _ebss
+                0x20004834                        . = ALIGN (0x4)
+                0x20004834                        _ebss = .
+                0x20004834                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x200047e4     0x6004 load address 0x0800cb54
-                0x200047e8                        . = ALIGN (0x8)
- *fill*         0x200047e4        0x4 
+                0x20004834     0x6004 load address 0x0800cbb0
+                0x20004838                        . = ALIGN (0x8)
+ *fill*         0x20004834        0x4 
                 [!provide]                        PROVIDE (end = .)
-                0x200047e8                        PROVIDE (_end = .)
-                0x200067e8                        . = (. + _Min_Heap_Size)
- *fill*         0x200047e8     0x2000 
-                0x2000a7e8                        . = (. + _Min_Stack_Size)
- *fill*         0x200067e8     0x4000 
-                0x2000a7e8                        . = ALIGN (0x8)
+                0x20004838                        PROVIDE (_end = .)
+                0x20006838                        . = (. + _Min_Heap_Size)
+ *fill*         0x20004838     0x2000 
+                0x2000a838                        . = (. + _Min_Stack_Size)
+ *fill*         0x20006838     0x4000 
+                0x2000a838                        . = ALIGN (0x8)
 
 /DISCARD/
  libc.a(*)
@@ -9113,7 +9153,7 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .comment       0x00000045       0x46 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .comment       0x00000045       0x46 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
-.debug_frame    0x00000000     0x7744
+.debug_frame    0x00000000     0x7790
  .debug_frame   0x00000000       0x20 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libc_nano.a(libc_a-memset.o)
  .debug_frame   0x00000020       0x2c D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libc_nano.a(libc_a-init.o)
  .debug_frame   0x0000004c       0x78 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
@@ -9147,13 +9187,13 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .debug_frame   0x00007380      0x1c0 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_it.c.obj
  .debug_frame   0x00007540       0x34 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
  .debug_frame   0x00007574       0x74 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
- .debug_frame   0x000075e8       0x30 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
- .debug_frame   0x00007618       0xa4 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
- .debug_frame   0x000076bc       0x2c D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x000076e8       0x34 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
- .debug_frame   0x0000771c       0x28 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .debug_frame   0x000075e8       0x7c CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_frame   0x00007664       0xa4 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_frame   0x00007708       0x2c D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00007734       0x34 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x00007768       0x28 D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
 
-.debug_info     0x00000000    0x261e8
+.debug_info     0x00000000    0x26a50
  .debug_info    0x00000000      0xc0a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_info    0x00000c0a     0x2e2a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_info    0x00003a34     0x1a09 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -9186,10 +9226,10 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .debug_info    0x00024035      0x848 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
  .debug_info    0x0002487d     0x10dd CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
  .debug_info    0x0002595a       0x2f CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
- .debug_info    0x00025989      0x10f CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
- .debug_info    0x00025a98      0x750 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_info    0x00025989      0x832 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_info    0x000261bb      0x895 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
-.debug_abbrev   0x00000000     0x4847
+.debug_abbrev   0x00000000     0x497a
  .debug_abbrev  0x00000000      0x150 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_abbrev  0x00000150      0x264 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_abbrev  0x000003b4      0x281 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -9222,10 +9262,10 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .debug_abbrev  0x0000427d      0x11b CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
  .debug_abbrev  0x00004398      0x206 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
  .debug_abbrev  0x0000459e       0x24 CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
- .debug_abbrev  0x000045c2       0xbe CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
- .debug_abbrev  0x00004680      0x1c7 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_abbrev  0x000045c2      0x1d1 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_abbrev  0x00004793      0x1e7 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
-.debug_aranges  0x00000000     0x1c58
+.debug_aranges  0x00000000     0x1c68
  .debug_aranges
                 0x00000000       0x30 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_aranges
@@ -9291,11 +9331,11 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .debug_aranges
                 0x00001bd8       0x28 CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
  .debug_aranges
-                0x00001c00       0x20 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+                0x00001c00       0x30 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
  .debug_aranges
-                0x00001c20       0x38 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+                0x00001c30       0x38 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
-.debug_ranges   0x00000000     0x1a70
+.debug_ranges   0x00000000     0x1a80
  .debug_ranges  0x00000000       0x20 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_ranges  0x00000020      0x3d0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_ranges  0x000003f0      0x188 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -9328,10 +9368,10 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .debug_ranges  0x000019e8       0x10 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
  .debug_ranges  0x000019f8       0x20 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
  .debug_ranges  0x00001a18       0x20 CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
- .debug_ranges  0x00001a38       0x10 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
- .debug_ranges  0x00001a48       0x28 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_ranges  0x00001a38       0x20 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_ranges  0x00001a58       0x28 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
-.debug_macro    0x00000000    0x375b1
+.debug_macro    0x00000000    0x379b8
  .debug_macro   0x00000000      0x2bd cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_macro   0x000002bd      0xaf6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_macro   0x00000db3       0x2e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
@@ -9434,21 +9474,23 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .debug_macro   0x000354e7       0x10 CMakeFiles/infantry_assemble.dir/Core/Src/main.c.obj
  .debug_macro   0x000354f7       0xeb CMakeFiles/infantry_assemble.dir/Core/Src/main.c.obj
  .debug_macro   0x000355e2      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/gpio.c.obj
- .debug_macro   0x000358b8      0x3aa CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
- .debug_macro   0x00035c62       0x3a CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
- .debug_macro   0x00035c9c      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/dma.c.obj
- .debug_macro   0x00035f72      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
- .debug_macro   0x00036248      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj
- .debug_macro   0x0003651e      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
- .debug_macro   0x000367f4      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
- .debug_macro   0x00036aca      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_it.c.obj
- .debug_macro   0x00036da0      0x2cc CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
- .debug_macro   0x0003706c      0x2bd CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
- .debug_macro   0x00037329      0x125 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
- .debug_macro   0x0003744e      0x141 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
- .debug_macro   0x0003758f       0x22 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_macro   0x000358b8      0x3b4 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+ .debug_macro   0x00035c6c       0x3a CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+ .debug_macro   0x00035ca6      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/dma.c.obj
+ .debug_macro   0x00035f7c      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
+ .debug_macro   0x00036252      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj
+ .debug_macro   0x00036528      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
+ .debug_macro   0x000367fe      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
+ .debug_macro   0x00036ad4      0x2d6 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_it.c.obj
+ .debug_macro   0x00036daa      0x2cc CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
+ .debug_macro   0x00037076      0x2bd CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+ .debug_macro   0x00037333      0x245 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00037578      0x201 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00037779       0xc8 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_macro   0x00037841      0x155 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_macro   0x00037996       0x22 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
-.debug_line     0x00000000    0x1fcd7
+.debug_line     0x00000000    0x1fe7e
  .debug_line    0x00000000      0x7d5 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_line    0x000007d5     0x3d99 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_line    0x0000456e     0x1bd7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -9481,45 +9523,45 @@ LOAD D:/arm_gcc_13_3/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+d
  .debug_line    0x0001e8d8      0x5e1 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
  .debug_line    0x0001eeb9      0x64c CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
  .debug_line    0x0001f505       0x7b CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
- .debug_line    0x0001f580      0x344 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
- .debug_line    0x0001f8c4      0x413 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_line    0x0001f580      0x4d7 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_line    0x0001fa57      0x427 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
-.debug_str      0x00000000   0x164b4b
- .debug_str     0x00000000   0x164b4b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
+.debug_str      0x00000000   0x1658a9
+ .debug_str     0x00000000   0x1658a9 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
                              0x152cb0 (size before relaxing)
- .debug_str     0x00164b4b   0x153e3d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
- .debug_str     0x00164b4b   0x1537ea cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
- .debug_str     0x00164b4b   0x153615 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
- .debug_str     0x00164b4b   0x15303f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
- .debug_str     0x00164b4b   0x153557 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj
- .debug_str     0x00164b4b   0x152cbc cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj
- .debug_str     0x00164b4b   0x153426 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
- .debug_str     0x00164b4b   0x1530c4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj
- .debug_str     0x00164b4b   0x153cfb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
- .debug_str     0x00164b4b   0x1549f1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
- .debug_str     0x00164b4b   0x1533c2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
- .debug_str     0x00164b4b   0x153bdf cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
- .debug_str     0x00164b4b   0x15319f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
- .debug_str     0x00164b4b     0xbb7a cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj
- .debug_str     0x00164b4b     0xa62a cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
- .debug_str     0x00164b4b     0xc999 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .debug_str     0x00164b4b     0xe3a9 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
- .debug_str     0x00164b4b     0xaf6c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .debug_str     0x00164b4b     0x87f1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
- .debug_str     0x00164b4b   0x15921a CMakeFiles/infantry_assemble.dir/Core/Src/main.c.obj
- .debug_str     0x00164b4b   0x152a01 CMakeFiles/infantry_assemble.dir/Core/Src/gpio.c.obj
- .debug_str     0x00164b4b   0x159045 CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
- .debug_str     0x00164b4b   0x15320e CMakeFiles/infantry_assemble.dir/Core/Src/dma.c.obj
- .debug_str     0x00164b4b   0x153bac CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
- .debug_str     0x00164b4b   0x15344d CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj
- .debug_str     0x00164b4b   0x153b4b CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
- .debug_str     0x00164b4b   0x153d23 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
- .debug_str     0x00164b4b   0x153716 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_it.c.obj
- .debug_str     0x00164b4b   0x1531fe CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
- .debug_str     0x00164b4b   0x153990 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
- .debug_str     0x00164b4b       0x5e CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
- .debug_str     0x00164b4b     0xa0f5 CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
- .debug_str     0x00164b4b     0xab57 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
+ .debug_str     0x001658a9   0x153e3d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
+ .debug_str     0x001658a9   0x1537ea cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
+ .debug_str     0x001658a9   0x153615 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
+ .debug_str     0x001658a9   0x15303f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
+ .debug_str     0x001658a9   0x153557 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj
+ .debug_str     0x001658a9   0x152cbc cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj
+ .debug_str     0x001658a9   0x153426 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
+ .debug_str     0x001658a9   0x1530c4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj
+ .debug_str     0x001658a9   0x153cfb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
+ .debug_str     0x001658a9   0x1549f1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+ .debug_str     0x001658a9   0x1533c2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
+ .debug_str     0x001658a9   0x153bdf cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+ .debug_str     0x001658a9   0x15319f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+ .debug_str     0x001658a9     0xbb7a cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj
+ .debug_str     0x001658a9     0xa62a cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
+ .debug_str     0x001658a9     0xc999 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .debug_str     0x001658a9     0xe3a9 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
+ .debug_str     0x001658a9     0xaf6c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .debug_str     0x001658a9     0x87f1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+ .debug_str     0x001658a9   0x15921a CMakeFiles/infantry_assemble.dir/Core/Src/main.c.obj
+ .debug_str     0x001658a9   0x152a01 CMakeFiles/infantry_assemble.dir/Core/Src/gpio.c.obj
+ .debug_str     0x001658a9   0x15916e CMakeFiles/infantry_assemble.dir/Core/Src/freertos.c.obj
+ .debug_str     0x001658a9   0x15320e CMakeFiles/infantry_assemble.dir/Core/Src/dma.c.obj
+ .debug_str     0x001658a9   0x153bac CMakeFiles/infantry_assemble.dir/Core/Src/fdcan.c.obj
+ .debug_str     0x001658a9   0x15344d CMakeFiles/infantry_assemble.dir/Core/Src/spi.c.obj
+ .debug_str     0x001658a9   0x153b4b CMakeFiles/infantry_assemble.dir/Core/Src/tim.c.obj
+ .debug_str     0x001658a9   0x153d23 CMakeFiles/infantry_assemble.dir/Core/Src/usart.c.obj
+ .debug_str     0x001658a9   0x153716 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_it.c.obj
+ .debug_str     0x001658a9   0x1531fe CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_msp.c.obj
+ .debug_str     0x001658a9   0x153990 CMakeFiles/infantry_assemble.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+ .debug_str     0x001658a9       0x5e CMakeFiles/infantry_assemble.dir/startup_stm32h723xx.s.obj
+ .debug_str     0x001658a9     0xf3af CMakeFiles/infantry_assemble.dir/app/calculate_task.c.obj
+ .debug_str     0x001658a9     0xadc0 CMakeFiles/infantry_assemble.dir/app/main_task.c.obj
 
 .debug_line_str
                 0x00000000       0xd5
