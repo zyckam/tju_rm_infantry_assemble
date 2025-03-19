@@ -22,7 +22,8 @@
 /build/*
 /cmake/*
 *.log
-
+*.obj
+*.json
 
 !*.h
 !*.c
