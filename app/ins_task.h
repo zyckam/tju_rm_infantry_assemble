@@ -19,54 +19,15 @@
 #include "struct_typedef.h"
 #include "Butterworth_Filter.h"
 
+#define h723_x INS_angle[1]
+#define h723_y INS_angle[2]
+#define h723_z INS_angle[0]
+
 #define X 0
 #define Y 1
 #define Z 2
 
-#define RX 0.0f
-#define RY 0.0f
-#define RZ 0.0f
-
-#define N 3 // �������
-// INS_angle[] 1pitch   0yaw  2roll
-// Wx roll Wy yaw Wz pitch
-#define PITCH INS_angle[1]
-#define YAW INS_angle[0]
-#define ROLL INS_angle[2]
-
-#define INS_TASK_INIT_TIME 7 // ����ʼ���� delay һ��ʱ��
-
-#define INS_YAW_ADDRESS_OFFSET 0
-#define INS_PITCH_ADDRESS_OFFSET 1
-#define INS_ROLL_ADDRESS_OFFSET 2
-#define INS_GYRO_ROLL_ADDRESS_OFFSET 1
-#define INS_GYRO_PITCH_ADDRESS_OFFSET 0
-#define INS_GYRO_YAW_ADDRESS_OFFSET 2
-#define INS_ACCEL_X_ADDRESS_OFFSET 0
-#define INS_ACCEL_Y_ADDRESS_OFFSET 2
-#define INS_ACCEL_Z_ADDRESS_OFFSET 1
-#define INS_MAG_X_ADDRESS_OFFSET 0
-#define INS_MAG_Y_ADDRESS_OFFSET 1
-#define INS_MAG_Z_ADDRESS_OFFSET 2
-
 #define INS_TASK_PERIOD 1
-
-typedef struct
-{
-    fp32 x;
-    fp32 y;
-    fp32 z;
-} vector3_t;
-
-typedef struct
-{
-    vector3_t vector_dW[3];
-    vector3_t vector_1[3];
-    vector3_t vector_W[3];
-    vector3_t vector_Rpa[3];
-    vector3_t vector_2[3];
-    vector3_t vector_3[3];
-} vector_calc_t;
 
 typedef struct
 {
@@ -124,6 +85,6 @@ void QuaternionToEularAngle(fp32 *q, fp32 *Yaw, fp32 *Pitch, fp32 *Roll);
 void EularAngleToQuaternion(fp32 Yaw, fp32 Pitch, fp32 Roll, fp32 *q);
 void BodyFrameToEarthFrame(const fp32 *vecBF, fp32 *vecEF, fp32 *q);
 void EarthFrameToBodyFrame(const fp32 *vecEF, fp32 *vecBF, fp32 *q);
-// void cross_product(const vector3_t *a, const vector3_t *b, vector3_t *c);
 
+void ins_task(void const *argument);
 #endif

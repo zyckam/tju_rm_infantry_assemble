@@ -10,4 +10,7 @@ target_include_directories(application INTERFACE
 target_sources(application INTERFACE
     ./calculate_task.c
     ./main_task.c
+    ./ins_task.c
+    ./remote_control.c
+    ./fdcan_task.c
 )

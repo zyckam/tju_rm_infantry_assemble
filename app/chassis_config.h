@@ -73,19 +73,20 @@
         .wheel_radius = 0.076, \
     }
 
-#define CHASSIS_PARA_CONFIG          \
-    {                                \
-        .chassis_angle_offset = 0,   \
-        .chassis_length = 0.6f,      \
-        .chassis_width = 0.6f,       \
-        .leg_l1_length = 0.25f,      \
-        .leg_l2_length = 0.35f,      \
-        .chassis_weight = 15,        \
-        .chassis_min_height = 0.15f, \
-        .chassis_max_height = 0.45f, \
-        .chassis_vx_max = 2.0f,      \
-        .chassis_vy_max = 2.0f,      \
-        .chassis_w_max = 2.5f,       \
+#define CHASSIS_PARA_CONFIG             \
+    {                                   \
+        .chassis_angle_offset = 0,      \
+        .chassis_length = 0.6f,         \
+        .chassis_width = 0.6f,          \
+        .leg_l1_length = 0.25f,         \
+        .leg_l2_length = 0.35f,         \
+        .chassis_weight = 15,           \
+        .chassis_min_height = 0.15f,    \
+        .chassis_max_height = 0.45f,    \
+        .chassis_offset_height = 0.20f, \
+        .chassis_vx_max = 2.0f,         \
+        .chassis_vy_max = 2.0f,         \
+        .chassis_w_max = 2.5f,          \
     }
 /* motor type */
 typedef enum
@@ -129,6 +130,7 @@ typedef struct
 
     float chassis_min_height;
     float chassis_max_height;
+    float chassis_offset_height;
     float leg_l1_length;
     float leg_l2_length;
 

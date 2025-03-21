@@ -46,12 +46,12 @@
 
 #define INFANTRY_ID 0
 
-// ÐèÊÖ¶¯ÐÞ¸Ä
+// ï¿½ï¿½ï¿½Ö¶ï¿½ï¿½Þ¸ï¿½
 #if INFANTRY_ID == 0
-#define GxOFFSET -0.000104040977f
-#define GyOFFSET 0.00265391055f
-#define GzOFFSET 0.00218821876f
-#define gNORM 9.876785f
+#define GxOFFSET 0.000196185967f
+#define GyOFFSET 0.000884522509f
+#define GzOFFSET -0.000734321657f
+#define gNORM 9.72207069f
 #elif INFANTRY_ID == 1
 #define GxOFFSET 0.0007222f
 #define GyOFFSET -0.001786f

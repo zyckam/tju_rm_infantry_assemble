@@ -7,7 +7,7 @@
 #define FDCAN_DEFAULT_CONFIG 0
 #define FDCAN1_DEV 1
 #define FDCAN2_DEV 2
-// #define FDCAN3_DEV 3
+#define FDCAN3_DEV 3
 
 #ifdef FDCAN1_DEV
 #define FDCAN1_FILTER_CONFIG                     \

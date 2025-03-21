@@ -5,9 +5,7 @@ total logic code there
 #include "main_task.h"
 #include "cmsis_os.h"
 #include "para_config.h"
-
-extern EventGroupHandle_t chassis_event_group;
-
+#include "tof_sense.h"
 assemble_chassis_t acv =
     {
         .rc_mode = MODE1,
@@ -28,18 +26,49 @@ void main_task(void const *argument)
     {
         vTaskDelay(1);
     };
+
+    control_init(&acv);
     uint32_t system_clock = osKernelSysTick();
     while (1)
     {
         taskENTER_CRITICAL();
 
+        rc_mode_update(&acv);
+        acv_feedback_update(&acv);
+        acv_controlset_update(&acv);
         taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock, 1);
     }
 }
-
+void control_init(assemble_chassis_t *A)
+{
+    A->rc_data = get_remote_control_point();
+    A->sensor_state.ins_angle = get_angle_data_point();
+    A->sensor_state.tof_distance = get_tof_distance_point(7 - 1);
+}
 void rc_mode_update(assemble_chassis_t *A)
 {
+
+    if (switch_is_down(A->rc_data->rc.s[RIGHT_CHANNEL])) // no current mode
+    {
+        A->rc_mode = MODE1;
+    }
+    else if (switch_is_mid(A->rc_data->rc.s[RIGHT_CHANNEL])) // four wheel normal car
+    {
+        A->rc_mode = MODE2;
+        if (roller_is_down(A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL]))
+            A->rc_mode = MODE3;
+    }
+    else if (switch_is_up(A->rc_data->rc.s[RIGHT_CHANNEL])) // wheel leg mode
+    {
+        A->rc_mode = MODE4;
+    }
+    else
+    {
+        A->rc_mode = MODE1;
+    }
+
+    /*UPDATE THE CONTROL MODE*/
     static uint8_t rc_mode_last = MODE1;
     switch (A->rc_mode)
     {
@@ -107,10 +136,10 @@ void rc_mode_update(assemble_chassis_t *A)
     rc_mode_last = A->rc_mode;
 }
 
-void acv_data_update(assemble_chassis_t *A)
+void acv_feedback_update(assemble_chassis_t *A)
 {
 }
 
-void acv_set_update(assemble_chassis_t *A)
+void acv_controlset_update(assemble_chassis_t *A)
 {
 }

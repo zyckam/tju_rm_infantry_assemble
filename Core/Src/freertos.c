@@ -28,6 +28,9 @@
 #include "calculate_task.h"
 #include "main_task.h"
 #include "event_groups.h"
+#include "ins_task.h"
+#include "fdcan_task.h"
+#include "bsp_dwt.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -49,8 +52,9 @@
 /* USER CODE BEGIN Variables */
 osThreadId calculateTaskHandle;
 osThreadId mainTaskHandle;
-
-EventGroupHandle_t chassis_event_group;
+osThreadId insTaskHandle;
+osThreadId fdcanTaskHandle;
+// EventGroupHandle_t chassis_event_group;
 /* USER CODE END Variables */
 osThreadId defaultTaskHandle;
 
@@ -59,12 +63,12 @@ osThreadId defaultTaskHandle;
 
 /* USER CODE END FunctionPrototypes */
 
-void StartDefaultTask(void const * argument);
+void StartDefaultTask(void const *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
 /* GetIdleTaskMemory prototype (linked to static allocation support) */
-void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskStackBuffer, uint32_t *pulIdleTaskStackSize );
+void vApplicationGetIdleTaskMemory(StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskStackBuffer, uint32_t *pulIdleTaskStackSize);
 
 /* Hook prototypes */
 void vApplicationIdleHook(void);
@@ -98,11 +102,12 @@ void vApplicationGetIdleTaskMemory(StaticTask_t **ppxIdleTaskTCBBuffer, StackTyp
 /* USER CODE END GET_IDLE_TASK_MEMORY */
 
 /**
-  * @brief  FreeRTOS initialization
-  * @param  None
-  * @retval None
-  */
-void MX_FREERTOS_Init(void) {
+ * @brief  FreeRTOS initialization
+ * @param  None
+ * @retval None
+ */
+void MX_FREERTOS_Init(void)
+{
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
@@ -121,7 +126,7 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
-  chassis_event_group = xEventGroupCreate();
+  // chassis_event_group = xEventGroupCreate();
 
   /* USER CODE END RTOS_QUEUES */
 
@@ -132,12 +137,16 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+  osThreadDef(fdcanTask, fdcan_task, osPriorityHigh, 0, 512);
+  fdcanTaskHandle = osThreadCreate(osThread(fdcanTask), NULL);
   osThreadDef(calculateTask, calculate_task, osPriorityAboveNormal, 0, 1024);
   calculateTaskHandle = osThreadCreate(osThread(calculateTask), NULL);
   osThreadDef(mainTask, main_task, osPriorityAboveNormal, 0, 1024);
   mainTaskHandle = osThreadCreate(osThread(mainTask), NULL);
+  osThreadDef(insTask, ins_task, osPriorityHigh, 0, 1024);
+  insTaskHandle = osThreadCreate(osThread(insTask), NULL);
+  DWT_Delay(0.01f);
   /* USER CODE END RTOS_THREADS */
-
 }
 
 /* USER CODE BEGIN Header_StartDefaultTask */
@@ -147,7 +156,7 @@ void MX_FREERTOS_Init(void) {
  * @retval None
  */
 /* USER CODE END Header_StartDefaultTask */
-void StartDefaultTask(void const * argument)
+void StartDefaultTask(void const *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
   /* Infinite loop */

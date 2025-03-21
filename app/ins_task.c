@@ -15,20 +15,13 @@ const fp32 xb[3] = {1, 0, 0};
 const fp32 yb[3] = {0, 1, 0};
 const fp32 zb[3] = {0, 0, 1};
 fp32 INS_angle[3] = {0, 0, 0};
-vector_calc_t vector;
 
 uint32_t INS_DWT_Count = 0;
 fp32 dt = 0, t = 0;
-uint8_t ins_debug_mode = 0;
 fp32 RefTemp = 40;
-fp32 last_gyro[3];
-fp32 last_accel[3];
-Ordinary_Least_Squares_t accel[3];
-Butter_worth_Filter_t accelb[3];
 
 static void IMU_Param_Correction(IMU_Param_t *param, fp32 gyro[3], fp32 accel[3]);
 
-uint32_t more_ins;
 void INS_Init(void)
 {
     IMU_Param.scale[X] = 1;
@@ -40,114 +33,121 @@ void INS_Init(void)
     IMU_Param.flag = 1;
     IMU_QuaternionEKF_Init(10, 0.001, 10000000, 1, 0);
 
-    PID_Init(&TempCtrl, 2000, 300, 0, 1000, 20, 0, 0, 0, 0, 0, 0, 0);
-    HAL_TIM_PWM_Start(&htim10, TIM_CHANNEL_1);
+    PID_Init(&TempCtrl, 2000, 300, 0, 1000, 40, 0.1f, 0, 0, 0, 0, 0, 0);
+    HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
 
     INS.AccelLPF = 0.0085;
 
     dt = DWT_GetDeltaT(&INS_DWT_Count);
-
-    Butter_worth_Filter_init(&accelb[0], 30, 0.002f);
-    Butter_worth_Filter_init(&accelb[1], 30, 0.002f);
-    Butter_worth_Filter_init(&accelb[2], 30, 0.002f);
+    DWT_Delay(0.001f);
 }
 
-void ins_Task(void)
+void ins_task(void const *argument)
 {
     static uint32_t count = 0;
-    const fp32 gravity[3] = {0, 0, 9.73f};
-    dt = DWT_GetDeltaT(&INS_DWT_Count);
-    t += dt;
-
-    if (t > 2)
-        ins_ok_flag = 1;
-
-    if ((count % 1) == 0)
+    const fp32 gravity[3] = {0, 0, 9.81f};
+    INS_Init();
+    uint32_t system_clock = osKernelSysTick();
+    while (1)
     {
-        BMI088_Read(&BMI088);
-        INS.Accel[X] = BMI088.Accel[X];
-        INS.Accel[Y] = BMI088.Accel[Y];
-        INS.Accel[Z] = BMI088.Accel[Z];
-        INS.Gyro[X] = BMI088.Gyro[X];
-        INS.Gyro[Y] = BMI088.Gyro[Y];
-        INS.Gyro[Z] = BMI088.Gyro[Z];
 
-        IMU_Param_Correction(&IMU_Param, INS.Gyro, INS.Accel);
-        INS.atanxz = -atan2f(INS.Accel[X], INS.Accel[Z]) * 180 / PI;
-        INS.atanyz = atan2f(INS.Accel[Y], INS.Accel[Z]) * 180 / PI;
+        taskENTER_CRITICAL();
 
-        IMU_QuaternionEKF_Update(INS.Gyro[X], INS.Gyro[Y], INS.Gyro[Z], INS.Accel[X], INS.Accel[Y], INS.Accel[Z], dt);
+        dt = DWT_GetDeltaT(&INS_DWT_Count);
+        t += dt;
 
-        memcpy(INS.q, QEKF_INS.q, sizeof(QEKF_INS.q));
+        if (t > 2)
+            ins_ok_flag = 1;
 
-        BodyFrameToEarthFrame(xb, INS.xn, INS.q);
-        BodyFrameToEarthFrame(yb, INS.yn, INS.q);
-        BodyFrameToEarthFrame(zb, INS.zn, INS.q);
+        if ((count % 1) == 0)
+        {
+            BMI088_Read(&BMI088);
+            INS.Accel[X] = BMI088.Accel[X];
+            INS.Accel[Y] = BMI088.Accel[Y];
+            INS.Accel[Z] = BMI088.Accel[Z];
+            INS.Gyro[X] = BMI088.Gyro[X];
+            INS.Gyro[Y] = BMI088.Gyro[Y];
+            INS.Gyro[Z] = BMI088.Gyro[Z];
 
-        fp32 gravity_b[3];
-        EarthFrameToBodyFrame(gravity, gravity_b, INS.q);
-        for (uint8_t i = 0; i < 3; i++)
-            INS.MotionAccel_b[i] = (INS.Accel[i] - gravity_b[i]) * dt / (INS.AccelLPF + dt) + INS.MotionAccel_b[i] * INS.AccelLPF / (INS.AccelLPF + dt);
+            IMU_Param_Correction(&IMU_Param, INS.Gyro, INS.Accel);
+            INS.atanxz = -atan2f(INS.Accel[X], INS.Accel[Z]) * 180 / PI;
+            INS.atanyz = atan2f(INS.Accel[Y], INS.Accel[Z]) * 180 / PI;
 
-        BodyFrameToEarthFrame(INS.MotionAccel_b, INS.MotionAccel_n, INS.q);
+            IMU_QuaternionEKF_Update(INS.Gyro[X], INS.Gyro[Y], INS.Gyro[Z], INS.Accel[X], INS.Accel[Y], INS.Accel[Z], dt);
 
-        INS.Yaw = QEKF_INS.Yaw;
-        INS.Pitch = QEKF_INS.Pitch;
-        INS.Roll = QEKF_INS.Roll;
-        INS.YawTotalAngle = QEKF_INS.YawTotalAngle;
+            memcpy(INS.q, QEKF_INS.q, sizeof(QEKF_INS.q));
 
-        INS_angle[0] = INS.Yaw / 57.295779513f;
-        INS_angle[1] = INS.Pitch / 57.295779513f;
-        INS_angle[2] = INS.Roll / 57.295779513f;
+            BodyFrameToEarthFrame(xb, INS.xn, INS.q);
+            BodyFrameToEarthFrame(yb, INS.yn, INS.q);
+            BodyFrameToEarthFrame(zb, INS.zn, INS.q);
+
+            fp32 gravity_b[3];
+            EarthFrameToBodyFrame(gravity, gravity_b, INS.q);
+            for (uint8_t i = 0; i < 3; i++)
+                INS.MotionAccel_b[i] = (INS.Accel[i] - gravity_b[i]) * dt / (INS.AccelLPF + dt) + INS.MotionAccel_b[i] * INS.AccelLPF / (INS.AccelLPF + dt);
+
+            BodyFrameToEarthFrame(INS.MotionAccel_b, INS.MotionAccel_n, INS.q);
+
+            INS.Yaw = QEKF_INS.Yaw;
+            INS.Pitch = QEKF_INS.Pitch;
+            INS.Roll = QEKF_INS.Roll;
+            INS.YawTotalAngle = QEKF_INS.YawTotalAngle;
+
+            INS_angle[0] = INS.Yaw / 57.295779513f;
+            INS_angle[1] = INS.Pitch / 57.295779513f;
+            INS_angle[2] = INS.Roll / 57.295779513f;
+        }
+
+        if ((count % 2) == 0)
+        {
+            IMU_Temperature_Ctrl();
+        }
+        count++;
+        taskEXIT_CRITICAL();
+        vTaskDelayUntil(&system_clock, 1);
     }
-
-    if ((count % 2) == 0)
-    {
-        IMU_Temperature_Ctrl();
-    }
-    count++;
 }
 
-void QuaternionUpdate(fp32 *q, fp32 gx, fp32 gy, fp32 gz, fp32 dt)
-{
-    float qa, qb, qc;
+// void QuaternionUpdate(fp32 *q, fp32 gx, fp32 gy, fp32 gz, fp32 dt)
+// {
+//     float qa, qb, qc;
 
-    gx *= 0.5f * dt;
-    gy *= 0.5f * dt;
-    gz *= 0.5f * dt;
-    qa = q[0];
-    qb = q[1];
-    qc = q[2];
-    q[0] += (-qb * gx - qc * gy - q[3] * gz);
-    q[1] += (qa * gx + qc * gz - q[3] * gy);
-    q[2] += (qa * gy - qb * gz + q[3] * gx);
-    q[3] += (qa * gz + qb * gy - qc * gx);
-}
+//     gx *= 0.5f * dt;
+//     gy *= 0.5f * dt;
+//     gz *= 0.5f * dt;
+//     qa = q[0];
+//     qb = q[1];
+//     qc = q[2];
+//     q[0] += (-qb * gx - qc * gy - q[3] * gz);
+//     q[1] += (qa * gx + qc * gz - q[3] * gy);
+//     q[2] += (qa * gy - qb * gz + q[3] * gx);
+//     q[3] += (qa * gz + qb * gy - qc * gx);
+// }
 
-void QuaternionToEularAngle(fp32 *q, fp32 *Yaw, fp32 *Pitch, fp32 *Roll)
-{
-    *Yaw = atan2f(2.0f * (q[0] * q[3] + q[1] * q[2]), 2.0f * (q[0] * q[0] + q[1] * q[1]) - 1.0f) * 57.295779513f;
-    *Pitch = atan2f(2.0f * (q[0] * q[1] + q[2] * q[3]), 2.0f * (q[0] * q[0] + q[3] * q[3]) - 1.0f) * 57.295779513f;
-    *Roll = asinf(2.0f * (q[0] * q[2] - q[1] * q[3])) * 57.295779513f;
-}
+// void QuaternionToEularAngle(fp32 *q, fp32 *Yaw, fp32 *Pitch, fp32 *Roll)
+// {
+//     *Yaw = atan2f(2.0f * (q[0] * q[3] + q[1] * q[2]), 2.0f * (q[0] * q[0] + q[1] * q[1]) - 1.0f) * 57.295779513f;
+//     *Pitch = atan2f(2.0f * (q[0] * q[1] + q[2] * q[3]), 2.0f * (q[0] * q[0] + q[3] * q[3]) - 1.0f) * 57.295779513f;
+//     *Roll = asinf(2.0f * (q[0] * q[2] - q[1] * q[3])) * 57.295779513f;
+// }
 
-void EularAngleToQuaternion(fp32 Yaw, fp32 Pitch, fp32 Roll, fp32 *q)
-{
-    float cosPitch, cosYaw, cosRoll, sinPitch, sinYaw, sinRoll;
-    Yaw /= 57.295779513f;
-    Pitch /= 57.295779513f;
-    Roll /= 57.295779513f;
-    cosPitch = arm_cos_f32(Pitch / 2);
-    cosYaw = arm_cos_f32(Yaw / 2);
-    cosRoll = arm_cos_f32(Roll / 2);
-    sinPitch = arm_sin_f32(Pitch / 2);
-    sinYaw = arm_sin_f32(Yaw / 2);
-    sinRoll = arm_sin_f32(Roll / 2);
-    q[0] = cosPitch * cosRoll * cosYaw + sinPitch * sinRoll * sinYaw;
-    q[1] = sinPitch * cosRoll * cosYaw - cosPitch * sinRoll * sinYaw;
-    q[2] = sinPitch * cosRoll * sinYaw + cosPitch * sinRoll * cosYaw;
-    q[3] = cosPitch * cosRoll * sinYaw - sinPitch * sinRoll * cosYaw;
-}
+// void EularAngleToQuaternion(fp32 Yaw, fp32 Pitch, fp32 Roll, fp32 *q)
+// {
+//     float cosPitch, cosYaw, cosRoll, sinPitch, sinYaw, sinRoll;
+//     Yaw /= 57.295779513f;
+//     Pitch /= 57.295779513f;
+//     Roll /= 57.295779513f;
+//     cosPitch = arm_cos_f32(Pitch / 2);
+//     cosYaw = arm_cos_f32(Yaw / 2);
+//     cosRoll = arm_cos_f32(Roll / 2);
+//     sinPitch = arm_sin_f32(Pitch / 2);
+//     sinYaw = arm_sin_f32(Yaw / 2);
+//     sinRoll = arm_sin_f32(Roll / 2);
+//     q[0] = cosPitch * cosRoll * cosYaw + sinPitch * sinRoll * sinYaw;
+//     q[1] = sinPitch * cosRoll * cosYaw - cosPitch * sinRoll * sinYaw;
+//     q[2] = sinPitch * cosRoll * sinYaw + cosPitch * sinRoll * cosYaw;
+//     q[3] = cosPitch * cosRoll * sinYaw - sinPitch * sinRoll * cosYaw;
+// }
 
 void BodyFrameToEarthFrame(const fp32 *vecBF, fp32 *vecEF, fp32 *q)
 {
@@ -246,7 +246,7 @@ extern const fp32 *get_gyro_data_point(void)
 }
 extern const fp32 *get_accel_data_point(void)
 {
-    return INS.BodyAccel_n;
+    return INS.Accel;
 }
 const fp32 *get_angle_data_point(void)
 {
@@ -257,5 +257,5 @@ void IMU_Temperature_Ctrl(void)
 {
     PID_Calculate(&TempCtrl, BMI088.Temperature, RefTemp);
 
-    TIM_Set_PWM(&htim10, TIM_CHANNEL_1, float_constrain(float_rounding(TempCtrl.Output), 0, UINT32_MAX));
+    TIM_Set_PWM(&htim3, TIM_CHANNEL_4, float_constrain(float_rounding(TempCtrl.Output), 0, 1999));
 }

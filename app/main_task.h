@@ -4,6 +4,8 @@
 #include "stdint.h"
 #include "chassis_config.h"
 #include "calculate_task.h"
+#include "remote_control.h"
+#include "ins_task.h"
 typedef enum
 {
     MODE1 = 0, /*no current*/
@@ -71,10 +73,6 @@ typedef struct
     } device_online;
 } init_state_t;
 
-// typedef struct
-// {
-
-// }
 typedef struct
 {
     int ecd;
@@ -98,15 +96,24 @@ typedef struct
     float internal_kd;
 
 } motor_state_t;
+
+typedef struct
+{
+    float *tof_distance;
+    float *ins_angle;
+} sensor_state_t;
+
 typedef struct
 {
     /*assemble state*/
+    const RC_ctrl_t *rc_data;
     rc_mode_t rc_mode;
     chassis_mode_t chassis_mode;
     leg_mode_t leg_mode;
     init_state_t init_state;
     const chassis_config_t chassis_config;
     motor_state_t motor_state[8];
+    sensor_state_t sensor_state;
     /*control*/
     helm_omni_state_t helm_omni_state;
 } assemble_chassis_t;

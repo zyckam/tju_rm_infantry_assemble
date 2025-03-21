@@ -70,6 +70,28 @@ void bsp_fdcan_filterinit(uint8_t dev_id)
 #endif
 #ifdef FDCAN3_DEV
     case FDCAN3_DEV:
+        hfdcan2.Instance = FDCAN3;
+        if (HAL_FDCAN_Init(&hfdcan3) != HAL_OK)
+        {
+            Error_Handler();
+        }
+        if (HAL_FDCAN_ConfigFilter(&hfdcan3, fdcan3_filter_config) != HAL_OK)
+        {
+            Error_Handler();
+        }
+
+        if (HAL_FDCAN_ConfigGlobalFilter(&hfdcan3, FDCAN_REJECT, FDCAN_REJECT, FDCAN_FILTER_REMOTE, FDCAN_FILTER_REMOTE) != HAL_OK)
+        {
+            Error_Handler();
+        }
+        if (HAL_FDCAN_ActivateNotification(&hfdcan3, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0) != HAL_OK)
+        {
+            Error_Handler();
+        }
+        if (HAL_FDCAN_Start(&hfdcan3) != HAL_OK)
+        {
+            Error_Handler();
+        }
         break;
 #endif
     default:
@@ -83,6 +105,7 @@ void bsp_fdcan_send(uint8_t dev_id, uint32_t id, uint8_t *data, uint8_t len)
     {
         if (len <= 8)
         {
+            len = FDCAN_DLC_BYTES_8;
         }
         else if (len <= 12)
         {
@@ -141,6 +164,12 @@ void bsp_fdcan_send(uint8_t dev_id, uint32_t id, uint8_t *data, uint8_t len)
 #endif
 #ifdef FDCAN3_DEV
     case FDCAN3_DEV:
+        fdcan3_tx_config[0].Identifier = id;
+        fdcan3_tx_config[0].DataLength = len;
+        if (HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan3, fdcan3_tx_config, data) != HAL_OK)
+        {
+            Error_Handler();
+        }
         break;
 #endif
     default:
