@@ -251,6 +251,18 @@ device_BINARY_DIR:STATIC=D:/tju_rm/tju_rm_infantry_assemble/build/components/dev
 device_SOURCE_DIR:STATIC=D:/tju_rm/tju_rm_infantry_assemble/components/devices
 
 //Value Computed by CMake
+motor_drv_BINARY_DIR:STATIC=D:/tju_rm/tju_rm_infantry_assemble/build/bsp/motor_driver
+
+//Value Computed by CMake
+motor_drv_SOURCE_DIR:STATIC=D:/tju_rm/tju_rm_infantry_assemble/bsp/motor_driver
+
+//Value Computed by CMake
+referee_BINARY_DIR:STATIC=D:/tju_rm/tju_rm_infantry_assemble/build/bsp/referee
+
+//Value Computed by CMake
+referee_SOURCE_DIR:STATIC=D:/tju_rm/tju_rm_infantry_assemble/bsp/referee
+
+//Value Computed by CMake
 tju_rm_universe_BINARY_DIR:STATIC=D:/tju_rm/tju_rm_infantry_assemble/build
 
 //Value Computed by CMake
@@ -372,7 +384,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=8
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=10
 //ADVANCED property for variable: CMAKE_OBJDUMP
 CMAKE_OBJDUMP-ADVANCED:INTERNAL=1
 //Platform information initialized

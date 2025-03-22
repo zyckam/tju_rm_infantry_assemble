@@ -20,6 +20,11 @@
         "bsp_rc.h": "c",
         "para_config.h": "c",
         "tof_sense.h": "c",
-        "fdcan_task.h": "c"
+        "fdcan_task.h": "c",
+        "dm_motor.h": "c",
+        "unitree_motor.h": "c",
+        "usart.h": "c",
+        "compare": "c",
+        "referee_task.h": "c"
     }
 }

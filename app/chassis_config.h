@@ -2,6 +2,7 @@
 #define CHASSIS_CONFIG_H
 #include "stdint.h"
 #include "pid.h"
+#include "motor_solve.h"
 #define JOINT_LEFT1                 \
     {                               \
         .motor_type = GO_8010,      \
@@ -88,13 +89,6 @@
         .chassis_vy_max = 2.0f,         \
         .chassis_w_max = 2.5f,          \
     }
-/* motor type */
-typedef enum
-{
-    GO_8010 = 0,
-    DM_4310,
-    DJ_3508,
-} motor_type_t;
 
 typedef struct
 {

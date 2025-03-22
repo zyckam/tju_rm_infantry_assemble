@@ -29,6 +29,8 @@ message(STATUS "Build motor: " ${B}${ROBOT_TYPE}${E})
 add_subdirectory(cmake/stm32cubemx)
 add_subdirectory(app)
 add_subdirectory(bsp)
+add_subdirectory(bsp/motor_driver)
+add_subdirectory(bsp/referee)
 add_subdirectory(components/controller)
 add_subdirectory(components/devices)
 add_subdirectory(components/lib)
@@ -59,6 +61,8 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     device
     user_lib
     algorithm
+    motor_drv
+    referee
     ${ARM_M7_MATH_LIBRARY}
 )
 
