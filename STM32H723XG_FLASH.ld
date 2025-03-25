@@ -80,6 +80,15 @@ SECTIONS
     . = ALIGN(4);
   } >FLASH
 
+  .dma_buffer :
+  {
+    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整） */
+    _sdma_buffer = .;         /* 记录DMA缓冲区起始地址 */
+    KEEP(*(.dma_buffer))      /* 保留所有.dma_buffer段的内容 */
+    . = ALIGN(4);
+    _edma_buffer = .;         /* 记录DMA缓冲区结束地址 */
+  } >RAM                      /* 分配到AXI SRAM */
+  
   /* The program code and other data goes into FLASH */
   .text :
   {

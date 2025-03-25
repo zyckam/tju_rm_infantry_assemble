@@ -13,4 +13,5 @@ target_sources(application INTERFACE
     ./ins_task.c
     ./remote_control.c
     ./fdcan_task.c
+    ./referee_task.c
 )

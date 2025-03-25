@@ -31,6 +31,7 @@
 #include "ins_task.h"
 #include "fdcan_task.h"
 #include "bsp_dwt.h"
+#include "referee_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -54,6 +55,7 @@ osThreadId calculateTaskHandle;
 osThreadId mainTaskHandle;
 osThreadId insTaskHandle;
 osThreadId fdcanTaskHandle;
+osThreadId refereeTaskHandle;
 // EventGroupHandle_t chassis_event_group;
 /* USER CODE END Variables */
 osThreadId defaultTaskHandle;
@@ -145,7 +147,8 @@ void MX_FREERTOS_Init(void)
   mainTaskHandle = osThreadCreate(osThread(mainTask), NULL);
   osThreadDef(insTask, ins_task, osPriorityHigh, 0, 1024);
   insTaskHandle = osThreadCreate(osThread(insTask), NULL);
-  DWT_Delay(0.01f);
+  osThreadDef(refereeTask, referee_usart_task, osPriorityAboveNormal, 0, 512);
+  refereeTaskHandle = osThreadCreate(osThread(refereeTask), NULL);
   /* USER CODE END RTOS_THREADS */
 }
 

@@ -121,6 +121,12 @@
 
 {
   "directory": "D:/tju_rm/tju_rm_infantry_assemble/build",
+  "command": "\"D:\\arm_gcc_13_3\\13.3 rel1\\bin\\arm-none-eabi-gcc.exe\" -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/.   -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11 -o CMakeFiles\\tju_rm_universe.dir\\app\\referee_task.c.obj   -c D:\\tju_rm\\tju_rm_infantry_assemble\\app\\referee_task.c",
+  "file": "D:/tju_rm/tju_rm_infantry_assemble/app/referee_task.c"
+},
+
+{
+  "directory": "D:/tju_rm/tju_rm_infantry_assemble/build",
   "command": "\"D:\\arm_gcc_13_3\\13.3 rel1\\bin\\arm-none-eabi-gcc.exe\" -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/.   -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11 -o CMakeFiles\\tju_rm_universe.dir\\components\\controller\\pid.c.obj   -c D:\\tju_rm\\tju_rm_infantry_assemble\\components\\controller\\pid.c",
   "file": "D:/tju_rm/tju_rm_infantry_assemble/components/controller/pid.c"
 },

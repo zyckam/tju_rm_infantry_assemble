@@ -3,14 +3,16 @@
 #include "fifo.h"
 #include "protocol.h"
 #include "referee.h"
+#include "cmsis_os.h"
 static void referee_unpack_fifo_data(void);
 
 extern UART_HandleTypeDef huart1;
 extern DMA_HandleTypeDef hdma_usart1_rx;
 extern DMA_HandleTypeDef hdma_usart1_tx;
-
+/*dma buffer*/
+__attribute__((section(".dma_buffer"), aligned(4)))
 uint8_t referee_buf[2][USART_RX_BUF_LENGHT];
-
+/*fifo buffer*/
 fifo_s_t referee_fifo;
 uint8_t referee_fifo_buf[REFEREE_FIFO_BUF_LENGTH];
 unpack_data_t referee_unpack_obj;
@@ -23,8 +25,9 @@ void referee_usart_task(void const *argument)
     Referee_Init();
     while (1)
     {
+        taskENTER_CRITICAL();
         referee_unpack_fifo_data();
-        referee_send_sentry_decision();
+        taskEXIT_CRITICAL();
         vTaskDelay(10);
     }
 }

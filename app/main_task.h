@@ -39,7 +39,21 @@ typedef enum
     LEG_NORM_UP,
     LEG_OFF,
 } leg_mode_t;
-/** Define the structure for initialization state */
+
+typedef enum
+{
+    GO1_LEFT_1 = 0,
+    GO1_LEFT_2,
+    GO1_RIGHT_1,
+    GO1_RIGHT_2,
+    HELM_LEFT,
+    HELM_RIGHT,
+    WHEEL_LEFT,
+    WHEEL_RIGHT,
+
+} motor_data_addr_t;
+
+/* Define the structure for initialization state */
 typedef struct
 {
     struct
@@ -116,6 +130,7 @@ typedef struct
     sensor_state_t sensor_state;
     /*control*/
     helm_omni_state_t helm_omni_state;
+    leg_caculate_t leg_caculate[2];
 } assemble_chassis_t;
 extern assemble_chassis_t acv;
 void main_task(void const *argument);

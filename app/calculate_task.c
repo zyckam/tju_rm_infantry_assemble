@@ -40,6 +40,30 @@ void assemble_calculate_loop(assemble_chassis_t *A)
     }
 }
 
+void leg_roll_calculate(assemble_chassis_t *A)
+{
+}
+
+void leg_position_control(assemble_chassis_t *A)
+{
+}
+void wheel_leg_calculate(assemble_chassis_t *A)
+{
+    float L1 = A->chassis_config.chassis_para_config->leg_l1_length;
+    float L2 = A->chassis_config.chassis_para_config->leg_l2_length;
+    for (uint8_t i = 0; i < 2; ++i)
+    {
+        float theta_1 = A->motor_state[GO1_LEFT_1].angle;
+        float theta_2 = A->motor_state[GO1_LEFT_2].angle;
+        A->leg_caculate[i].theta_1 = theta_1;
+        A->leg_caculate[i].theta_2 = theta_2;
+        float temp_1 = arm_cos_f32(theta_1) * L1 + arm_cos_f32(theta_1 + theta_2) * L2;
+        if (temp_1 != 0)
+            A->leg_caculate[i].theta_3 = atanf(
+                (arm_sin_f32(theta_1) * L1 + arm_sin_f32(theta_1 + theta_2) * L2) / temp_1);
+        }
+}
+
 void helm_omni_merge_calculate(assemble_chassis_t *A)
 {
     // calculate the helm omni merge
@@ -49,7 +73,7 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
     // go left is y +
     if (H->vx_set == 0)
     {
-        H->vx_set = 0.0001f;
+        H->vx_set = 0.00001f;
     }
     float cnd_s_angle_set = atanf(H->vy_set / H->vx_set);
 

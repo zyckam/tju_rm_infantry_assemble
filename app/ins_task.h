@@ -27,6 +27,10 @@
 #define Y 1
 #define Z 2
 
+#define PITCH_ADDR Y
+#define ROLL_ADDR X
+#define YAW_ADDR Z
+
 #define INS_TASK_PERIOD 1
 
 typedef struct

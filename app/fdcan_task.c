@@ -12,7 +12,7 @@ void fdcan_task(void const *argument)
         taskENTER_CRITICAL();
         // Tof_can_Send_Data();
         taskEXIT_CRITICAL();
-        vTaskDelayUntil(&system_clock, 40);
+        vTaskDelayUntil(&system_clock, 1);
     }
 }
 
