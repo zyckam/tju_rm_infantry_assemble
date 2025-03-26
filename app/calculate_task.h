@@ -3,7 +3,7 @@
 #include "cmsis_os.h"
 #include "task.h"
 #include "stdint.h"
-
+#include "pid.h"
 /*MODE2 control*/
 typedef struct
 {
@@ -22,36 +22,65 @@ typedef struct
 
 typedef struct
 {
+    float leg_height;
     float leg_length;
-    float leg_length_set;
+    float leg_height_set;
 } leg_state_t;
 
 typedef struct
 {
+    float k11;
+    float k12;
+    float k13;
+    float k14;
+    float k15;
+    float k16;
+
+    float k21;
+    float k22;
+    float k23;
+    float k24;
+    float k25;
+    float k26;
+} lqr_para_t;
+
+typedef struct
+{
+    /*input*/
+    float x_err;
+    float v_err;
+    float pitch_err;
+    float pitch_v_err;
+    float alpha_err;
+    float alpha_v_err;
+
+    float output_wheel_torque;
+    float output_joint_torque;
+} lqr_state_t;
+typedef struct
+{
     leg_state_t leg_state;
+    lqr_para_t lqr_para[1];
+    lqr_state_t lqr_state;
+    pid_type_def leg_vertical_pid[1];
+    pid_type_def leg_roll_pid[1];
     /*关节角度  相对摆角*/
     float theta_1;
     float theta_2;
     float theta_3;
 
-    float theta_1_dot;
-    float theta_2_dot;
-    float theta_3_dot;
     /*末端坐标*/
     float G3_x;
     float G3_y;
 
-    float G3_x_dot;
-    float G3_y_dot;
+    /* final matrix*/
+    float matrix_convert[4];
     /*力*/
-    float Fx;
-    float Fy;
-
-    float Fc;
-    float Ft;
-
     float Tp;
     float F;
+    /*output joint torque*/
+    float T1;
+    float T2;
 } leg_caculate_t;
 
 void calculate_task(void const *argument);

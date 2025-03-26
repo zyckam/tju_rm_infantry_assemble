@@ -6,6 +6,7 @@
 #include "calculate_task.h"
 #include "remote_control.h"
 #include "ins_task.h"
+#include "dm_motor.h"
 typedef enum
 {
     MODE1 = 0, /*no current*/
@@ -89,30 +90,6 @@ typedef struct
 
 typedef struct
 {
-    int ecd;
-    int ecd_last;
-
-    float speed;
-    float speed_set;
-    float speed_filter;
-
-    float current;
-    float current_set;
-
-    float angle;
-    float angle_set;
-    float angle_offset;
-
-    float torque;
-    float torque_set;
-
-    float internal_kp;
-    float internal_kd;
-
-} motor_state_t;
-
-typedef struct
-{
     float *tof_distance;
     float *ins_angle;
 } sensor_state_t;
@@ -126,7 +103,7 @@ typedef struct
     leg_mode_t leg_mode;
     init_state_t init_state;
     const chassis_config_t chassis_config;
-    motor_state_t motor_state[8];
+
     sensor_state_t sensor_state;
     /*control*/
     helm_omni_state_t helm_omni_state;

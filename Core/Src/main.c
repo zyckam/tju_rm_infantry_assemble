@@ -110,9 +110,7 @@ int main(void)
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
   remote_control_init();
-  bsp_fdcan_filterinit(FDCAN1_DEV);
-  bsp_fdcan_filterinit(FDCAN2_DEV);
-  bsp_fdcan_filterinit(FDCAN3_DEV);
+
   while (BMI088_init(&hspi2, 0) != BMI088_NO_ERROR)
   {
   };

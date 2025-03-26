@@ -11,5 +11,6 @@ target_sources(motor_drv INTERFACE
     ./dji_motor.c
     ./dm_motor.c
     ./unitree_motor.c
+    ./crc_ccitt.c
     ./motor_solve.c
 )

@@ -1,7 +1,7 @@
 #include "dm_motor.h"
-
 #include "arm_math.h"
 
+dm_motor_state_t dm_motor_state[2];
 float Hex_To_Float(uint32_t *Byte, int num)
 {
     return *((float *)Byte);
@@ -156,4 +156,30 @@ void dm_speed_ctrl(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, float vel)
     data[3] = *(vbuf + 3);
 
     canx_send_data(hcan, id, data, 4);
+}
+
+/*only dm*/
+uint8_t canx_send_data(FDCAN_HandleTypeDef *hcan, uint16_t id, uint8_t *data, uint32_t len)
+{
+    FDCAN_TxHeaderTypeDef TxHeader;
+
+    TxHeader.Identifier = id;
+    TxHeader.IdType = FDCAN_STANDARD_ID;
+    TxHeader.TxFrameType = FDCAN_DATA_FRAME;
+    if (len <= 8)
+    {
+        TxHeader.DataLength = FDCAN_DLC_BYTES_8;
+    }
+    else
+    {
+        return 0;
+    }
+    TxHeader.ErrorStateIndicator = FDCAN_ESI_ACTIVE;
+    TxHeader.BitRateSwitch = FDCAN_BRS_OFF;
+    TxHeader.FDFormat = FDCAN_CLASSIC_CAN;
+    TxHeader.TxEventFifoControl = FDCAN_NO_TX_EVENTS;
+    TxHeader.MessageMarker = 0;
+
+    HAL_FDCAN_AddMessageToTxFifoQ(hcan, &TxHeader, data);
+    return 0;
 }

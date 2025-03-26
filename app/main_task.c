@@ -17,7 +17,11 @@ assemble_chassis_t acv =
         .chassis_config.chassis_para_config = {CHASSIS_PARA_CONFIG},
         .chassis_config.pid_config.helm_pid_config = {HELM_LEFT1_PID, HELM_RIGHT1_PID},
         .chassis_config.pid_config.wheel_pid_config = {WHEEL_LEFT1_PID, WHEEL_RIGHT1_PID},
-
+        .leg_caculate[0].lqr_para = {LQR_PARA_CONFIG},
+        .leg_caculate[1].lqr_para = {LQR_PARA_CONFIG},
+        .leg_caculate[0].leg_vertical_pid = {LEG_VERTICAL_PID},
+        .leg_caculate[1].leg_vertical_pid = {LEG_VERTICAL_PID},
+        .leg_caculate[0].leg_roll_pid = {LEG_ROLL_PID},
 };
 
 void main_task(void const *argument)

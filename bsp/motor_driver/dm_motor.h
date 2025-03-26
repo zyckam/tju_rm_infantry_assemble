@@ -16,6 +16,14 @@
 #define KD_MAX_4310 5.0f
 #define T_MIN_4310 -10.0f
 #define T_MAX_4310 10.0f
+typedef struct
+{
+    float kp;
+    float kd;
+    float pos;
+    float vel;
+    float t_ff;
+} dm_motor_ctrpara_t;
 
 typedef struct
 {
@@ -36,6 +44,16 @@ typedef struct
     float Tcoil;
 } dm_motor_feedback_t;
 
+typedef struct
+{
+    uint8_t id;
+    uint16_t mode;
+    FDCAN_HandleTypeDef *hcan;
+    dm_motor_ctrpara_t dm_motor_ctrpara;
+    dm_motor_feedback_t dm_motor_feedback;
+} dm_motor_state_t;
+
+extern dm_motor_state_t dm_motor_state[2];
 void dm4310_fbdata(dm_motor_feedback_t *motor, uint8_t *rx_data, uint32_t data_len);
 void dm_enable_motor_mode(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, uint16_t mode_id);
 void dm_save_motor_zero(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, uint16_t mode_id);
@@ -43,4 +61,5 @@ void dm_disable_motor_mode(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, uint16_
 void dm_mit_ctrl(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, float pos, float vel, float kp, float kd, float torq);
 void dm_pos_speed_ctrl(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, float pos, float vel);
 void dm_speed_ctrl(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, float vel);
+uint8_t canx_send_data(FDCAN_HandleTypeDef *hcan, uint16_t id, uint8_t *data, uint32_t len);
 #endif

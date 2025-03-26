@@ -25,6 +25,9 @@
         "unitree_motor.h": "c",
         "usart.h": "c",
         "compare": "c",
-        "referee_task.h": "c"
+        "referee_task.h": "c",
+        "stdlib.h": "c",
+        "main.h": "c",
+        "dji_motor.h": "c"
     }
 }

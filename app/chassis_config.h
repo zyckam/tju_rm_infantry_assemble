@@ -81,7 +81,7 @@
         .chassis_width = 0.6f,          \
         .leg_l1_length = 0.25f,         \
         .leg_l2_length = 0.35f,         \
-        .chassis_weight = 15,           \
+        .chassis_weight = 10,           \
         .chassis_min_height = 0.15f,    \
         .chassis_max_height = 0.45f,    \
         .chassis_offset_height = 0.20f, \
