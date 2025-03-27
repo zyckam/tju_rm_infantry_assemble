@@ -40,6 +40,8 @@
 #define LEFT_ROCKONG_PARALLEL 3
 #define ROLLER_ROCKONG_CHANNEL 4
 
+#define ROCKONG_REUCTION 0.00606f // max: 4.0f
+
 #define RC_SW_UP ((uint16_t)1)
 #define RC_SW_MID ((uint16_t)3)
 #define RC_SW_DOWN ((uint16_t)2)

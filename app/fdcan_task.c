@@ -19,7 +19,10 @@ void fdcan_task(void const *argument)
     rs485_uart_init();
     helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
     helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
-
+    while (acv.init_state.device_online.rc_online == 0)
+    {
+        vTaskDelay(1);
+    };
     vTaskDelay(10);
     uint32_t system_clock = osKernelSysTick();
     while (1)
@@ -70,16 +73,30 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             switch (RxHeader.Identifier)
             {
             case (REC_DM_LEFT):
-
+                dm4310_fbdata(&dm_motor_state[0].dm_motor_feedback, RxData, 8);
+                acv.helm_omni_state.helm_angle[0] = dm_motor_state[0].dm_motor_feedback.pos - acv.chassis_config.helm_config[0].angle_offset;
                 break;
             case (REC_DM_RIGHT):
-
+                dm4310_fbdata(&dm_motor_state[1].dm_motor_feedback, RxData, 8);
+                acv.helm_omni_state.helm_angle[1] = dm_motor_state[1].dm_motor_feedback.pos - acv.chassis_config.helm_config[1].angle_offset;
                 break;
             case (REC_WHEEL_LEFT):
+                get_dji_motor_measure(&dj_motor_state[0].dji_motor_feedback, RxData);
+                if (dj_motor_state[0].dji_motor_feedback.ecd - dj_motor_state[0].dji_motor_feedback.last_ecd > acv.chassis_config.wheel_config[0].encode_max / 2)
+                    dj_motor_state[0].count--;
+                else if (dj_motor_state[0].dji_motor_feedback.ecd - dj_motor_state[0].dji_motor_feedback.last_ecd < -acv.chassis_config.wheel_config[0].encode_max / 2)
+                    dj_motor_state[0].count++;
 
+                dj_motor_state[0].x = (dj_motor_state[0].count + dj_motor_state[0].dji_motor_feedback.ecd / acv.chassis_config.wheel_config[0].encode_max) * acv.chassis_config.wheel_config[0].wheel_perimeter;
                 break;
             case (REC_WHEEL_RIGHT):
+                get_dji_motor_measure(&dj_motor_state[1].dji_motor_feedback, RxData);
+                if (dj_motor_state[1].dji_motor_feedback.ecd - dj_motor_state[1].dji_motor_feedback.last_ecd > acv.chassis_config.wheel_config[1].encode_max / 2)
+                    dj_motor_state[1].count--;
+                else if (dj_motor_state[1].dji_motor_feedback.ecd - dj_motor_state[1].dji_motor_feedback.last_ecd < -acv.chassis_config.wheel_config[1].encode_max / 2)
+                    dj_motor_state[1].count++;
 
+                dj_motor_state[1].x = (dj_motor_state[1].count + dj_motor_state[1].dji_motor_feedback.ecd / acv.chassis_config.wheel_config[1].encode_max) * acv.chassis_config.wheel_config[1].wheel_perimeter;
                 break;
 
             default:

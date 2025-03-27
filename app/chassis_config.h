@@ -6,72 +6,90 @@
 #define JOINT_LEFT1                 \
     {                               \
         .motor_type = GO_8010,      \
-        .encode_max = 65535,        \
+        .encode_max = 32767,        \
+        .poly_angle = 0,            \
         .min_angle = -3.14159,      \
         .max_angle = 3.14159,       \
         .min_safe_angle = -3.14159, \
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
+        .linear_torque = 0.63895f,  \
+        .reduction_ratio = 6.33f,   \
     }
 
 #define JOINT_LEFT2                 \
     {                               \
         .motor_type = GO_8010,      \
-        .encode_max = 65535,        \
+        .encode_max = 32767,        \
+        .poly_angle = 1,            \
         .min_angle = -3.14159,      \
         .max_angle = 3.14159,       \
         .min_safe_angle = -3.14159, \
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
+        .linear_torque = 0.63895f,  \
+        .reduction_ratio = 6.33f,   \
     }
 #define JOINT_RIGHT1                \
     {                               \
         .motor_type = GO_8010,      \
-        .encode_max = 65535,        \
+        .encode_max = 32767,        \
+        .poly_angle = 0,            \
         .min_angle = -3.14159,      \
         .max_angle = 3.14159,       \
         .min_safe_angle = -3.14159, \
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
+        .linear_torque = 0.63895f,  \
+        .reduction_ratio = 6.33f,   \
     }
 
 #define JOINT_RIGHT2                \
     {                               \
         .motor_type = GO_8010,      \
-        .encode_max = 65535,        \
+        .encode_max = 32767,        \
+        .poly_angle = 1,            \
         .min_angle = -3.14159,      \
         .max_angle = 3.14159,       \
         .min_safe_angle = -3.14159, \
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
+        .linear_torque = 0.63895f,  \
+        .reduction_ratio = 6.33f,   \
     }
 
 #define HELM_LEFT1             \
     {                          \
         .motor_type = DM_4310, \
-        .encode_max = 65535,   \
+        .encode_max = 16383,   \
         .angle_offset = 0,     \
+        .reduction_ratio = 10, \
     }
 
 #define HELM_RIGHT1            \
     {                          \
         .motor_type = DM_4310, \
-        .encode_max = 65535,   \
+        .encode_max = 16383,   \
         .angle_offset = 0,     \
+        .reduction_ratio = 10, \
     }
 
-#define WHEEL_LEFT1            \
-    {                          \
-        .motor_type = DJ_3508, \
-        .encode_max = 8192,    \
-        .wheel_radius = 0.076, \
+#define WHEEL_LEFT1                 \
+    {                               \
+        .motor_type = DJ_3508,      \
+        .encode_max = 8191,         \
+        .wheel_radius = 0.076,      \
+        .wheel_perimeter = 0.4775f, \
+        .reduction_ratio = 14,      \
     }
 
-#define WHEEL_RIGHT1           \
-    {                          \
-        .motor_type = DJ_3508, \
-        .encode_max = 8192,    \
-        .wheel_radius = 0.076, \
+#define WHEEL_RIGHT1                \
+    {                               \
+        .motor_type = DJ_3508,      \
+        .encode_max = 8191,         \
+        .wheel_radius = 0.076,      \
+        .wheel_perimeter = 0.4775f, \
+        .reduction_ratio = 14,      \
     }
 
 #define CHASSIS_PARA_CONFIG             \
@@ -94,17 +112,21 @@ typedef struct
 {
     motor_type_t motor_type;
     uint64_t encode_max;
+    uint8_t poly_angle;
     float min_angle; // after calibration
     float max_angle;
     float min_safe_angle;
     float max_safe_angle;
     float angle_offset;
+    float linear_torque;
+    float reduction_ratio;
 } joint_motor_config_t;
 
 typedef struct
 {
     motor_type_t motor_type;
     int encode_max;
+    float reduction_ratio;
     float angle_offset;
 } helm_motor_config_t;
 
@@ -113,6 +135,8 @@ typedef struct
     motor_type_t motor_type;
     int encode_max;
     float wheel_radius; // m
+    float wheel_perimeter;
+    float reduction_ratio;
 } wheel_motor_config_t;
 
 typedef struct

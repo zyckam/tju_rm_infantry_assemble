@@ -13,6 +13,7 @@
 extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
 
+__attribute__((section(".dma_buffer"), aligned(4)))
 MotorCmd_t GO_8010_send[4] =
     {
         {.id = 0,
@@ -24,6 +25,7 @@ MotorCmd_t GO_8010_send[4] =
         {.id = 1,
          .rs485_bus = &huart3},
 };
+__attribute__((section(".dma_buffer"), aligned(4)))
 uint8_t RxBuffer[2][16] = {0};
 MotorData_t GO_8010_recv[4] = {0};
 
@@ -96,8 +98,8 @@ void unitree_motor_send_data(MotorCmd_t *motor_s)
     motor_s->motor_send_data.mode.status = motor_s->mode;
     motor_s->motor_send_data.comd.k_pos = motor_s->K_P / 25.6f * 32768.0f;
     motor_s->motor_send_data.comd.k_spd = motor_s->K_W / 25.6f * 32768.0f;
-    motor_s->motor_send_data.comd.pos_des = motor_s->Pos / 6.28318f * 32768.0f;
-    motor_s->motor_send_data.comd.spd_des = motor_s->W / 6.28318f * 256.0f;
+    motor_s->motor_send_data.comd.pos_des = motor_s->Pos / 6.28318f * 32768.0f * REDUCTION_RATIO;
+    motor_s->motor_send_data.comd.spd_des = motor_s->W / 6.28318f * 256.0f * REDUCTION_RATIO;
     motor_s->motor_send_data.comd.tor_des = motor_s->T * 256.0f;
     motor_s->motor_send_data.CRC16 = crc_ccitt(0, (uint8_t *)&motor_s->motor_send_data, sizeof(RIS_ControlData_t) - sizeof(motor_s->motor_send_data.CRC16));
 

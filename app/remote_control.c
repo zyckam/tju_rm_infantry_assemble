@@ -12,7 +12,8 @@ static int16_t RC_abs(int16_t value);
 static void sbus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl);
 
 RC_ctrl_t rc_ctrl;
-static uint8_t sbus_rx_buf[2][SBUS_RX_BUF_NUM];
+
+__attribute__((section(".dma_buffer"), aligned(4))) static uint8_t sbus_rx_buf[2][SBUS_RX_BUF_NUM];
 
 void remote_control_init(void)
 {

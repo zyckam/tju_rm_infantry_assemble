@@ -22,13 +22,6 @@ typedef struct
 
 typedef struct
 {
-    float leg_height;
-    float leg_length;
-    float leg_height_set;
-} leg_state_t;
-
-typedef struct
-{
     float k11;
     float k12;
     float k13;
@@ -46,42 +39,57 @@ typedef struct
 
 typedef struct
 {
-    /*input*/
+    float chassis_height;
+    float leg_height[2];
+    float leg_height_set[2];
+    float leg_length[2];
+
+    float x_set;
+    float w_set;
+    float vx_set;
+    float vy_set;
+
+    float x;
+    float v;
     float x_err;
     float v_err;
     float pitch_err;
     float pitch_v_err;
-    float alpha_err;
-    float alpha_v_err;
+    float alpha_err[2];
+    float alpha_v_err[2];
 
-    float output_wheel_torque;
-    float output_joint_torque;
-} lqr_state_t;
+    float output_joint_torque[2];
+    float output_wheel_torque[2];
+} leg_wheel_state_t;
 typedef struct
 {
-    leg_state_t leg_state;
+
+    leg_wheel_state_t leg_wheel_state;
     lqr_para_t lqr_para[1];
-    lqr_state_t lqr_state;
     pid_type_def leg_vertical_pid[1];
     pid_type_def leg_roll_pid[1];
     /*关节角度  相对摆角*/
-    float theta_1;
-    float theta_2;
-    float theta_3;
+    float theta_1[2];
+    float theta_2[2];
+    float theta_3[2];
 
+    float theta_3_last[2];
+    float theta_3_dot[2];
     /*末端坐标*/
-    float G3_x;
-    float G3_y;
+    float G3_x[2];
+    float G3_y[2];
 
+    float G3_x_dot[2];
+    float G3_y_dot[2];
     /* final matrix*/
-    float matrix_convert[4];
+    float matrix_convert[2][4];
     /*力*/
-    float Tp;
-    float F;
+    float Tp[2];
+    float F[2];
     /*output joint torque*/
-    float T1;
-    float T2;
-} leg_caculate_t;
+    float T1[2];
+    float T2[2];
+} leg_wheel_caculate_t;
 
 void calculate_task(void const *argument);
 

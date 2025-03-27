@@ -17,29 +17,27 @@ assemble_chassis_t acv =
         .chassis_config.chassis_para_config = {CHASSIS_PARA_CONFIG},
         .chassis_config.pid_config.helm_pid_config = {HELM_LEFT1_PID, HELM_RIGHT1_PID},
         .chassis_config.pid_config.wheel_pid_config = {WHEEL_LEFT1_PID, WHEEL_RIGHT1_PID},
-        .leg_caculate[0].lqr_para = {LQR_PARA_CONFIG},
-        .leg_caculate[1].lqr_para = {LQR_PARA_CONFIG},
-        .leg_caculate[0].leg_vertical_pid = {LEG_VERTICAL_PID},
-        .leg_caculate[1].leg_vertical_pid = {LEG_VERTICAL_PID},
-        .leg_caculate[0].leg_roll_pid = {LEG_ROLL_PID},
+        .leg_wheel_caculate.lqr_para = {LQR_PARA_CONFIG},
+        .leg_wheel_caculate.leg_vertical_pid = {LEG_VERTICAL_PID},
+        .leg_wheel_caculate.leg_roll_pid = {LEG_ROLL_PID},
 };
 
 void main_task(void const *argument)
 {
+
+    control_init(&acv);
     while (acv.init_state.device_online.rc_online == 0)
     {
         vTaskDelay(1);
     };
 
-    control_init(&acv);
     uint32_t system_clock = osKernelSysTick();
     while (1)
     {
         taskENTER_CRITICAL();
 
         rc_mode_update(&acv);
-        acv_feedback_update(&acv);
-        acv_controlset_update(&acv);
+        acv_control_set(&acv);
         taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock, 1);
     }
@@ -48,7 +46,9 @@ void control_init(assemble_chassis_t *A)
 {
     A->rc_data = get_remote_control_point();
     A->sensor_state.ins_angle = get_angle_data_point();
-    A->sensor_state.tof_distance = get_tof_distance_point(7 - 1);
+    A->sensor_state.ins_gyro = get_gyro_data_point();
+    A->sensor_state.ins_accl = get_accel_data_point();
+    A->sensor_state.tof_distance = get_tof_distance_point(TOF_ID - 1);
 }
 void rc_mode_update(assemble_chassis_t *A)
 {
@@ -94,7 +94,7 @@ void rc_mode_update(assemble_chassis_t *A)
         break;
         /*spin mode normal car*/
     case MODE3:
-        A->chassis_mode = CHASSIS_FOLLOW;
+        A->chassis_mode = CHASSIS_SPIN;
         A->chassis_mode = LEG_POSITION;
         if (rc_mode_last != A->rc_mode)
         {
@@ -110,7 +110,7 @@ void rc_mode_update(assemble_chassis_t *A)
         break;
         /*wheel leg spin mode*/
     case MODE5:
-        A->chassis_mode = CHASSIS_WHEEL_LEG_FOLLOW;
+        A->chassis_mode = CHASSIS_WHEEL_LEG_SPIN;
         A->chassis_mode = LEG_NORM;
         if (rc_mode_last != A->rc_mode)
         {
@@ -140,10 +140,37 @@ void rc_mode_update(assemble_chassis_t *A)
     rc_mode_last = A->rc_mode;
 }
 
-void acv_feedback_update(assemble_chassis_t *A)
+void acv_control_set(assemble_chassis_t *A)
 {
-}
+    switch (A->chassis_mode)
+    {
+    case CHASSIS_NONE:
 
-void acv_controlset_update(assemble_chassis_t *A)
-{
+        break;
+    case CHASSIS_NORM:
+        A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+        A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+
+        break;
+    case CHASSIS_WHEEL_LEG:
+        A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+        A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+        break;
+    case CHASSIS_WHEEL_LEG_SPIN:
+
+        break;
+    case CHASSIS_STOP:
+        A->helm_omni_state.vx_set = 0;
+        A->helm_omni_state.vy_set = 0;
+        break;
+    case CHASSIS_SPIN:
+        A->helm_omni_state.w_set = 2.0f;
+        break;
+    case CHASSIS_TEST:
+
+        break;
+    default:
+
+        break;
+    }
 }

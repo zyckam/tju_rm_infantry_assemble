@@ -24,9 +24,9 @@ typedef enum
     CHASSIS_NONE = 0,
     CHASSIS_NORM,
     CHASSIS_WHEEL_LEG,
-    CHASSIS_WHEEL_LEG_FOLLOW,
+    CHASSIS_WHEEL_LEG_SPIN,
     CHASSIS_STOP,
-    CHASSIS_FOLLOW,
+    CHASSIS_SPIN,
     CHASSIS_TEST,
 
 } chassis_mode_t;
@@ -92,6 +92,8 @@ typedef struct
 {
     float *tof_distance;
     float *ins_angle;
+    float *ins_gyro;
+    float *ins_accl;
 } sensor_state_t;
 
 typedef struct
@@ -107,7 +109,7 @@ typedef struct
     sensor_state_t sensor_state;
     /*control*/
     helm_omni_state_t helm_omni_state;
-    leg_caculate_t leg_caculate[2];
+    leg_wheel_caculate_t leg_wheel_caculate;
 } assemble_chassis_t;
 extern assemble_chassis_t acv;
 void main_task(void const *argument);

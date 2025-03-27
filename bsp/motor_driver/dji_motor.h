@@ -2,6 +2,16 @@
 #define DJI_MOTOR_H
 #include "stdint.h"
 #include "fdcan.h"
+
+#define get_dji_motor_measure(ptr, data)                                  \
+    {                                                                     \
+        (ptr)->last_ecd = (ptr)->ecd;                                     \
+        (ptr)->ecd = (uint16_t)((data)[0] << 8 | (data)[1]);              \
+        (ptr)->speed_rpm = (uint16_t)((data)[2] << 8 | (data)[3]);        \
+        (ptr)->feedback_current = (uint16_t)((data)[4] << 8 | (data)[5]); \
+        (ptr)->temperate = (data)[6];                                     \
+    }
+
 typedef struct
 {
     int ecd;
@@ -22,6 +32,10 @@ typedef struct
 {
     dji_motor_ctrpara_t dji_motor_ctrpara;
     dji_motor_feedback_t dji_motor_feedback;
+    float x; // m
+    float v; // rad/s
+    float v_fliter;
+    int count;
 } dj_motor_state_t;
 extern dj_motor_state_t dj_motor_state[2];
 void dj_motor_send_current(FDCAN_HandleTypeDef *hcan, uint16_t can_id, int16_t current1, int16_t current2, int16_t current3, int16_t current4);

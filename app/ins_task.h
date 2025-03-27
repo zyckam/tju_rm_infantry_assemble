@@ -19,9 +19,9 @@
 #include "struct_typedef.h"
 #include "Butterworth_Filter.h"
 
-#define h723_x INS_angle[1]
-#define h723_y INS_angle[2]
-#define h723_z INS_angle[0]
+#define ANGLE_X_ADDR 1
+#define ANGLE_Y_ADDR 2
+#define ANGLE_Z_ADDR 0
 
 #define X 0
 #define Y 1

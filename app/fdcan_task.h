@@ -16,6 +16,7 @@ typedef enum
 typedef enum
 {
     /* data */
+    SED_TOF_ID = 0X402,
     REC_TOF_ID = 0X207,
 
 } fdcan3_id_t;
