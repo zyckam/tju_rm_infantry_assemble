@@ -32,10 +32,10 @@ void fdcan_task(void const *argument)
         {
             dm_mit_ctrl(dm_motor_state[i].hcan,
                         dm_motor_state[i].id,
-                        acv.helm_omni_state.helm_angle_set[i],
+                        dm_motor_state[i].dm_motor_ctrpara.pos,
                         0,
-                        acv.chassis_config.pid_config.helm_pid_config[i].Kp,
-                        acv.chassis_config.pid_config.helm_pid_config[i].Kd,
+                        acv.chassis_config.pid_config.helm_pid_config[i].Kp * dm_motor_state->motor_para_enable,
+                        acv.chassis_config.pid_config.helm_pid_config[i].Kd * dm_motor_state->motor_para_enable,
                         0);
         }
 

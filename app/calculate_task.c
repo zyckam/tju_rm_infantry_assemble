@@ -29,28 +29,34 @@ void assemble_calculate_loop(assemble_chassis_t *A)
     switch (A->rc_mode)
     {
     case MODE1:
+        for (uint8_t i = 0; i < 2; ++i)
+        {
+            A->helm_omni_state.output_wheel_current[i] = 0;
+            A->leg_wheel_caculate.T1[i] = 0.0f;
+            A->leg_wheel_caculate.T2[i] = 0.0f;
+            A->leg_wheel_caculate.F[i] = 0.0f;
+            A->leg_wheel_caculate.leg_wheel_state.output_joint_torque[i] = 0;
+            A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i] = 0;
+            A->leg_wheel_caculate.leg_wheel_state.x = 0;
+            dj_motor_state[i].count = 0;
+        }
+
         break;
     case MODE2:
+    case MODE3:
         helm_omni_merge_calculate(A);
         break;
-    case MODE3:
-        break;
     case MODE4:
-        wheel_leg_calculate(A);
-        break;
     case MODE5:
-        break;
     case MODE6:
+        wheel_leg_calculate(A);
+
         break;
     case MODE7:
         break;
     default:
         break;
     }
-}
-
-void leg_roll_calculate(assemble_chassis_t *A)
-{
 }
 
 void leg_position_control(assemble_chassis_t *A)
@@ -69,7 +75,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
     A->leg_wheel_caculate.leg_wheel_state.v_err = A->leg_wheel_caculate.leg_wheel_state.vx_set - A->leg_wheel_caculate.leg_wheel_state.v;
     A->leg_wheel_caculate.leg_wheel_state.x_err = A->leg_wheel_caculate.leg_wheel_state.x_set - A->leg_wheel_caculate.leg_wheel_state.x;
     A->leg_wheel_caculate.leg_wheel_state.pitch_err = 0 - A->sensor_state.ins_angle[ANGLE_Y_ADDR];
-    A->leg_wheel_caculate.leg_wheel_state.pitch_v_err = 0 - A->sensor_state.ins_angle[ANGLE_Y_ADDR];
+    A->leg_wheel_caculate.leg_wheel_state.pitch_v_err = 0 - A->sensor_state.ins_gyro[ANGLE_Y_ADDR];
     for (uint8_t i = 0; i < 2; ++i)
     { /*1.get  theta_3   leg_height  matrix_convert*/
         float theta_1 = GO_8010_recv[GO1_LEFT_1 + i * 2].Pos;
@@ -134,7 +140,8 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             A->leg_wheel_caculate.lqr_para[0].k13 * A->leg_wheel_caculate.leg_wheel_state.pitch_err +
             A->leg_wheel_caculate.lqr_para[0].k14 * A->leg_wheel_caculate.leg_wheel_state.pitch_v_err +
             A->leg_wheel_caculate.lqr_para[0].k15 * A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] +
-            A->leg_wheel_caculate.lqr_para[0].k16 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i];
+            A->leg_wheel_caculate.lqr_para[0].k16 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] +
+            A->leg_wheel_caculate.leg_wheel_state.w_set;
 
         A->leg_wheel_caculate.leg_wheel_state.output_joint_torque[i] =
             A->leg_wheel_caculate.lqr_para[0].k21 * A->leg_wheel_caculate.leg_wheel_state.x_err +
@@ -142,7 +149,8 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             A->leg_wheel_caculate.lqr_para[0].k23 * A->leg_wheel_caculate.leg_wheel_state.pitch_err +
             A->leg_wheel_caculate.lqr_para[0].k24 * A->leg_wheel_caculate.leg_wheel_state.pitch_v_err +
             A->leg_wheel_caculate.lqr_para[0].k25 * A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] +
-            A->leg_wheel_caculate.lqr_para[0].k26 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i];
+            A->leg_wheel_caculate.lqr_para[0].k26 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] -
+            A->leg_wheel_caculate.leg_wheel_state.w_set;
         A->leg_wheel_caculate.Tp[i] = A->leg_wheel_caculate.leg_wheel_state.output_joint_torque[i];
         /*3. vertical calculate*/
         PID_calc(&A->leg_wheel_caculate.leg_roll_pid[0], A->sensor_state.ins_angle[ANGLE_X_ADDR], 0);
@@ -166,20 +174,21 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
     {
         H->vx_set = 0.00001f;
     }
-    float cnd_s_angle_set = atanf(H->vy_set / H->vx_set);
+    float cnd_s_angle_set = atanf(H->vy_set / H->vx_set); // clockwise is +
 
     for (uint8_t i = 0; i < 2; i++)
     {
-        H->helm_angle_set[i] = cnd_s_angle_set + H->chassis_angle;
+        H->helm_angle_set[i] = cnd_s_angle_set + H->chassis_angle; // chassis angle anticlockwise is +
         H->wheel_degrade_gain[i] = 1 - fabs(H->helm_angle_set[i] - H->helm_angle[i]);
         if (H->wheel_degrade_gain[i] < 0.4f)
         {
             H->wheel_degrade_gain[i] = 0.4f;
         }
-    }
-    H->wheel_speed_set[0] = H->vx_set * arm_cos_f32(H->helm_angle_set[0]) + H->vy_set * arm_sin_f32(H->helm_angle_set[0]) + H->w_set;
-    H->wheel_speed_set[1] = H->vx_set * arm_cos_f32(H->helm_angle_set[1]) + H->vy_set * arm_sin_f32(H->helm_angle_set[1]) - H->w_set;
+        H->wheel_speed_set[i] = H->vx_set * arm_cos_f32(H->helm_angle_set[i]) + H->vy_set * arm_sin_f32(H->helm_angle_set[i]) + (2 * i - 1) * H->w_set;
+        H->wheel_speed_set[i] *= H->wheel_degrade_gain[i];
 
-    H->wheel_speed_set[0] *= H->wheel_degrade_gain[0];
-    H->wheel_speed_set[1] *= H->wheel_degrade_gain[1];
+        H->output_wheel_current[i] = PID_calc(&H->wheel_speed_pid[i], dj_motor_state[i].v, H->wheel_speed_set[i]);
+        dm_motor_state[i].dm_motor_ctrpara.pos = H->helm_angle_set[i] - A->chassis_config.helm_config[i].angle_offset;
+        dj_motor_state[i].dji_motor_ctrpara.current_set = H->output_wheel_current[i];
+    }
 }

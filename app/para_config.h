@@ -18,6 +18,35 @@
         .k26 = 1.0f,    \
     }
 
+#define CHASSIS_FOLLOW_PID    \
+    {                         \
+        .mode = PID_POSITION, \
+        .Kp = 0.0f,           \
+        .Ki = 0.0f,           \
+        .Kd = 0.0f,           \
+        .max_out = 0.0f,      \
+        .max_iout = 0.0f,     \
+    }
+
+#define LEFT_WHEEL_PID        \
+    {                         \
+        .mode = PID_POSITION, \
+        .Kp = 0.0f,           \
+        .Ki = 0.0f,           \
+        .Kd = 0.0f,           \
+        .max_out = 0.0f,      \
+        .max_iout = 0.0f,     \
+    }
+
+#define RIGHT_WHEEL_PID       \
+    {                         \
+        .mode = PID_POSITION, \
+        .Kp = 0.0f,           \
+        .Ki = 0.0f,           \
+        .Kd = 0.0f,           \
+        .max_out = 0.0f,      \
+        .max_iout = 0.0f,     \
+    }
 #define LEG_VERTICAL_PID      \
     {                         \
         .mode = PID_POSITION, \

@@ -18,6 +18,9 @@ typedef struct
 
     float wheel_speed_set[2];
     float wheel_degrade_gain[2];
+
+    pid_type_def wheel_speed_pid[2];
+    int16_t output_wheel_current[2];
 } helm_omni_state_t;
 
 typedef struct
@@ -40,6 +43,7 @@ typedef struct
 typedef struct
 {
     float chassis_height;
+    float chassis_angle;
     float leg_height[2];
     float leg_height_set[2];
     float leg_length[2];

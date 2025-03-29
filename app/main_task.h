@@ -98,6 +98,7 @@ typedef struct
 
 typedef struct
 {
+    uint8_t debug_mode;
     /*assemble state*/
     const RC_ctrl_t *rc_data;
     rc_mode_t rc_mode;
@@ -105,11 +106,11 @@ typedef struct
     leg_mode_t leg_mode;
     init_state_t init_state;
     const chassis_config_t chassis_config;
-
     sensor_state_t sensor_state;
     /*control*/
     helm_omni_state_t helm_omni_state;
     leg_wheel_caculate_t leg_wheel_caculate;
+    pid_type_def chassis_follow_pid[1];
 } assemble_chassis_t;
 extern assemble_chassis_t acv;
 void main_task(void const *argument);

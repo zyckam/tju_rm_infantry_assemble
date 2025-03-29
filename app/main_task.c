@@ -20,6 +20,8 @@ assemble_chassis_t acv =
         .leg_wheel_caculate.lqr_para = {LQR_PARA_CONFIG},
         .leg_wheel_caculate.leg_vertical_pid = {LEG_VERTICAL_PID},
         .leg_wheel_caculate.leg_roll_pid = {LEG_ROLL_PID},
+        .helm_omni_state.wheel_speed_pid = {LEFT_WHEEL_PID, RIGHT_WHEEL_PID},
+        .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
 };
 
 void main_task(void const *argument)
@@ -35,9 +37,10 @@ void main_task(void const *argument)
     while (1)
     {
         taskENTER_CRITICAL();
-
+        /*account to */
         rc_mode_update(&acv);
         acv_control_set(&acv);
+
         taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock, 1);
     }
@@ -53,23 +56,26 @@ void control_init(assemble_chassis_t *A)
 void rc_mode_update(assemble_chassis_t *A)
 {
 
-    if (switch_is_down(A->rc_data->rc.s[RIGHT_CHANNEL])) // no current mode
+    if (A->debug_mode == 0)
     {
-        A->rc_mode = MODE1;
-    }
-    else if (switch_is_mid(A->rc_data->rc.s[RIGHT_CHANNEL])) // four wheel normal car
-    {
-        A->rc_mode = MODE2;
-        if (roller_is_down(A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL]))
-            A->rc_mode = MODE3;
-    }
-    else if (switch_is_up(A->rc_data->rc.s[RIGHT_CHANNEL])) // wheel leg mode
-    {
-        A->rc_mode = MODE4;
-    }
-    else
-    {
-        A->rc_mode = MODE1;
+        if (switch_is_down(A->rc_data->rc.s[RIGHT_CHANNEL])) // no current mode
+        {
+            A->rc_mode = MODE1;
+        }
+        else if (switch_is_mid(A->rc_data->rc.s[RIGHT_CHANNEL])) // four wheel normal car
+        {
+            A->rc_mode = MODE2;
+            if (roller_is_down(A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL]))
+                A->rc_mode = MODE3;
+        }
+        else if (switch_is_up(A->rc_data->rc.s[RIGHT_CHANNEL])) // wheel leg mode
+        {
+            A->rc_mode = MODE4;
+        }
+        else
+        {
+            A->rc_mode = MODE1;
+        }
     }
 
     /*UPDATE THE CONTROL MODE*/
@@ -82,6 +88,7 @@ void rc_mode_update(assemble_chassis_t *A)
         A->chassis_mode = LEG_NONE;
         if (rc_mode_last != A->rc_mode)
         {
+            dm_motor_state->motor_para_enable = 0;
         }
         break;
         /*four wheel normal car*/
@@ -90,6 +97,7 @@ void rc_mode_update(assemble_chassis_t *A)
         A->chassis_mode = LEG_POSITION;
         if (rc_mode_last != A->rc_mode)
         {
+            dm_motor_state->motor_para_enable = 1;
         }
         break;
         /*spin mode normal car*/
@@ -98,6 +106,7 @@ void rc_mode_update(assemble_chassis_t *A)
         A->chassis_mode = LEG_POSITION;
         if (rc_mode_last != A->rc_mode)
         {
+            dm_motor_state->motor_para_enable = 1;
         }
         break;
         /*wheel leg mode*/
@@ -106,6 +115,7 @@ void rc_mode_update(assemble_chassis_t *A)
         A->chassis_mode = LEG_NORM;
         if (rc_mode_last != A->rc_mode)
         {
+            dm_motor_state->motor_para_enable = 1;
         }
         break;
         /*wheel leg spin mode*/
@@ -114,6 +124,7 @@ void rc_mode_update(assemble_chassis_t *A)
         A->chassis_mode = LEG_NORM;
         if (rc_mode_last != A->rc_mode)
         {
+            dm_motor_state->motor_para_enable = 1;
         }
         break;
         /*wheel leg upstair*/
@@ -122,6 +133,7 @@ void rc_mode_update(assemble_chassis_t *A)
         A->chassis_mode = LEG_NORM_UP;
         if (rc_mode_last != A->rc_mode)
         {
+            dm_motor_state->motor_para_enable = 1;
         }
         break;
         /*lift off mode*/
@@ -130,6 +142,7 @@ void rc_mode_update(assemble_chassis_t *A)
         A->chassis_mode = LEG_OFF;
         if (rc_mode_last != A->rc_mode)
         {
+            dm_motor_state->motor_para_enable = 1;
         }
         break;
     default:
@@ -142,35 +155,48 @@ void rc_mode_update(assemble_chassis_t *A)
 
 void acv_control_set(assemble_chassis_t *A)
 {
-    switch (A->chassis_mode)
+    if (A->debug_mode == 0)
     {
-    case CHASSIS_NONE:
 
-        break;
-    case CHASSIS_NORM:
-        A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
-        A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+        switch (A->chassis_mode)
+        {
+        case CHASSIS_NONE:
 
-        break;
-    case CHASSIS_WHEEL_LEG:
-        A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
-        A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
-        break;
-    case CHASSIS_WHEEL_LEG_SPIN:
+            break;
+        case CHASSIS_NORM:
+            A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+            A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->helm_omni_state.w_set = PID_calc(&A->chassis_follow_pid[0], A->helm_omni_state.chassis_angle, 0);
 
-        break;
-    case CHASSIS_STOP:
-        A->helm_omni_state.vx_set = 0;
-        A->helm_omni_state.vy_set = 0;
-        break;
-    case CHASSIS_SPIN:
-        A->helm_omni_state.w_set = 2.0f;
-        break;
-    case CHASSIS_TEST:
+        case CHASSIS_SPIN:
+            A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+            A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->helm_omni_state.w_set = 2.0f;
+            break;
+            break;
+        case CHASSIS_WHEEL_LEG:
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.w_set = PID_calc(&A->chassis_follow_pid[0], A->leg_wheel_caculate.leg_wheel_state.chassis_angle, 0);
+            break;
+        case CHASSIS_WHEEL_LEG_SPIN:
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.w_set = 2.0f;
+            break;
+        case CHASSIS_STOP:
+            A->helm_omni_state.vx_set = 0;
+            A->helm_omni_state.vy_set = 0;
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = 0;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = 0;
+            break;
 
-        break;
-    default:
+        case CHASSIS_TEST:
 
-        break;
+            break;
+        default:
+
+            break;
+        }
     }
 }
