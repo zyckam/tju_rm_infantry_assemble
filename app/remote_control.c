@@ -13,7 +13,8 @@ static void sbus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl);
 
 RC_ctrl_t rc_ctrl;
 
-__attribute__((section(".dma_buffer"), aligned(4))) static uint8_t sbus_rx_buf[2][SBUS_RX_BUF_NUM];
+__attribute__((section(".dma_buffer"), aligned(4)))
+uint8_t sbus_rx_buf[2][SBUS_RX_BUF_NUM];
 
 void remote_control_init(void)
 {
@@ -88,16 +89,16 @@ void UART5_IRQHandler(void)
     }
     else if (UART5->ISR & UART_FLAG_IDLE)
     {
-        static uint16_t this_time_rx_len = 0;
+        uint16_t this_time_rx_len = 0;
 
         __HAL_UART_CLEAR_IDLEFLAG(&huart5);
 
-        if ((((DMA_Stream_TypeDef *)hdma_uart5_rx.Instance)->CR & DMA_SxCR_CT) == RESET)
+        if ((((DMA_Stream_TypeDef *)(hdma_uart5_rx.Instance))->CR & DMA_SxCR_CT) == RESET)
         {
             __HAL_DMA_DISABLE(&hdma_uart5_rx);
-            this_time_rx_len = SBUS_RX_BUF_NUM - ((DMA_Stream_TypeDef *)hdma_uart5_rx.Instance)->NDTR;
-            ((DMA_Stream_TypeDef *)hdma_uart5_rx.Instance)->NDTR = SBUS_RX_BUF_NUM;
-            ((DMA_Stream_TypeDef *)hdma_uart5_rx.Instance)->CR |= DMA_SxCR_CT;
+            this_time_rx_len = SBUS_RX_BUF_NUM - ((DMA_Stream_TypeDef *)(hdma_uart5_rx.Instance))->NDTR;
+            ((DMA_Stream_TypeDef *)(hdma_uart5_rx.Instance))->NDTR = SBUS_RX_BUF_NUM;
+            ((DMA_Stream_TypeDef *)(hdma_uart5_rx.Instance))->CR |= DMA_SxCR_CT;
             __HAL_DMA_ENABLE(&hdma_uart5_rx);
 
             if (this_time_rx_len == RC_FRAME_LENGTH)

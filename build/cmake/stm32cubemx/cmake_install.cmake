@@ -1,4 +1,4 @@
-# Install script for directory: D:/tju_rm/tju_rm_infantry_assemble/cmake/stm32cubemx
+# Install script for directory: D:/tjurm/tju_rm_infantry_assemble/cmake/stm32cubemx
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

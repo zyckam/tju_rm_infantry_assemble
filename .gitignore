@@ -21,6 +21,7 @@
 *.json
 /build/*
 /cmake/*
+./vscode/*
 *.log
 *.obj
 *.json

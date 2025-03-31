@@ -1,4 +1,4 @@
-# Install script for directory: D:/tju_rm/tju_rm_infantry_assemble/components/controller
+# Install script for directory: D:/tjurm/tju_rm_infantry_assemble/components/controller
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

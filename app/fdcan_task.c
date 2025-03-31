@@ -1,5 +1,5 @@
 /*
-主要是fdcan线上的电机和传感器，以及额外的rs485电机
+主�?�是fdcan线上的电机和传感�?，以及�?��?�的rs485电机
 */
 
 #include "fdcan_task.h"
@@ -16,6 +16,8 @@ void fdcan_task(void const *argument)
     bsp_fdcan_filterinit(FDCAN1_DEV);
     bsp_fdcan_filterinit(FDCAN2_DEV);
     bsp_fdcan_filterinit(FDCAN3_DEV);
+    HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
+    HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
     rs485_uart_init();
     helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
     helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
@@ -38,19 +40,26 @@ void fdcan_task(void const *argument)
                         acv.chassis_config.pid_config.helm_pid_config[i].Kd * dm_motor_state->motor_para_enable,
                         0);
         }
-
+        // RS485_TxMode1();
+        // RS485_TxMode2();
         unitree_motor_send_data(&GO_8010_send[LEFT_OUT_MOTOR]);
         unitree_motor_send_data(&GO_8010_send[RIGHT_OUT_MOTOR]);
+        // RS485_RxMode1();
+        // RS485_RxMode2();
         taskEXIT_CRITICAL();
-        DWT_Delay(0.00035f);
+        DWT_Delay(0.00055f);
         taskENTER_CRITICAL();
+        // RS485_TxMode1();
+        // RS485_TxMode2();
         unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);
         unitree_motor_send_data(&GO_8010_send[RIGHT_IN_MOTOR]);
+        // RS485_RxMode1();
+        // RS485_RxMode2();
         dj_motor_send_current(&hfdcan1, SED_WHEEL, 0, 0,
                               dj_motor_state[0].dji_motor_ctrpara.current_set,
                               dj_motor_state[1].dji_motor_ctrpara.current_set);
         taskEXIT_CRITICAL();
-        vTaskDelayUntil(&system_clock, 1);
+        vTaskDelayUntil(&system_clock, 2);
     }
 }
 

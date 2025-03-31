@@ -394,7 +394,7 @@ build tju_rm_universe.elf: C_EXECUTABLE_LINKER__tju_rm_universe_ cmake/stm32cube
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections
   LINK_LIBRARIES = ../components/lib/libarm_cortexM7lfsp_math.a
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
-  POST_BUILD = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build && arm-none-eabi-objcopy -O ihex D:/tju_rm/tju_rm_infantry_assemble/build/tju_rm_universe.elf tju_rm_universe.hex && cd /D D:\tju_rm\tju_rm_infantry_assemble\build && arm-none-eabi-objcopy -O binary D:/tju_rm/tju_rm_infantry_assemble/build/tju_rm_universe.elf tju_rm_universe.bin"
+  POST_BUILD = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build && arm-none-eabi-objcopy -O ihex D:/tjurm/tju_rm_infantry_assemble/build/tju_rm_universe.elf tju_rm_universe.hex && cd /D D:\tjurm\tju_rm_infantry_assemble\build && arm-none-eabi-objcopy -O binary D:/tjurm/tju_rm_infantry_assemble/build/tju_rm_universe.elf tju_rm_universe.bin"
   PRE_LINK = cd .
   TARGET_FILE = tju_rm_universe.elf
   TARGET_PDB = tju_rm_universe.elf.dbg
@@ -404,7 +404,7 @@ build tju_rm_universe.elf: C_EXECUTABLE_LINKER__tju_rm_universe_ cmake/stm32cube
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -416,7 +416,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -425,7 +425,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -433,7 +433,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 # Utility command for edit_cache
 
 build cmake/stm32cubemx/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\cmake\stm32cubemx && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\cmake\stm32cubemx && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -749,7 +749,7 @@ build cmake/stm32cubemx/FreeRTOS: phony cmake/stm32cubemx/CMakeFiles/FreeRTOS.di
 # Utility command for rebuild_cache
 
 build cmake/stm32cubemx/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\cmake\stm32cubemx && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\cmake\stm32cubemx && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -758,7 +758,7 @@ build cmake/stm32cubemx/rebuild_cache: phony cmake/stm32cubemx/CMakeFiles/rebuil
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -766,7 +766,7 @@ build cmake/stm32cubemx/rebuild_cache: phony cmake/stm32cubemx/CMakeFiles/rebuil
 # Utility command for rebuild_cache
 
 build app/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\app && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\app && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -778,7 +778,7 @@ build app/rebuild_cache: phony app/CMakeFiles/rebuild_cache.util
 # Utility command for edit_cache
 
 build app/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\app && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\app && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -787,7 +787,7 @@ build app/edit_cache: phony app/CMakeFiles/edit_cache.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -795,7 +795,7 @@ build app/edit_cache: phony app/CMakeFiles/edit_cache.util
 # Utility command for edit_cache
 
 build bsp/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\bsp && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -807,7 +807,7 @@ build bsp/edit_cache: phony bsp/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build bsp/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\bsp && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -816,7 +816,7 @@ build bsp/rebuild_cache: phony bsp/CMakeFiles/rebuild_cache.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -824,7 +824,7 @@ build bsp/rebuild_cache: phony bsp/CMakeFiles/rebuild_cache.util
 # Utility command for rebuild_cache
 
 build bsp/motor_driver/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp\motor_driver && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\bsp\motor_driver && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -836,7 +836,7 @@ build bsp/motor_driver/rebuild_cache: phony bsp/motor_driver/CMakeFiles/rebuild_
 # Utility command for edit_cache
 
 build bsp/motor_driver/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp\motor_driver && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\bsp\motor_driver && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -845,7 +845,7 @@ build bsp/motor_driver/edit_cache: phony bsp/motor_driver/CMakeFiles/edit_cache.
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -853,7 +853,7 @@ build bsp/motor_driver/edit_cache: phony bsp/motor_driver/CMakeFiles/edit_cache.
 # Utility command for edit_cache
 
 build bsp/referee/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp\referee && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\bsp\referee && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -865,7 +865,7 @@ build bsp/referee/edit_cache: phony bsp/referee/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build bsp/referee/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\bsp\referee && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\bsp\referee && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -874,7 +874,7 @@ build bsp/referee/rebuild_cache: phony bsp/referee/CMakeFiles/rebuild_cache.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -882,7 +882,7 @@ build bsp/referee/rebuild_cache: phony bsp/referee/CMakeFiles/rebuild_cache.util
 # Utility command for edit_cache
 
 build components/controller/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\controller && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\controller && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -894,7 +894,7 @@ build components/controller/edit_cache: phony components/controller/CMakeFiles/e
 # Utility command for rebuild_cache
 
 build components/controller/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\controller && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\controller && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -903,7 +903,7 @@ build components/controller/rebuild_cache: phony components/controller/CMakeFile
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -911,7 +911,7 @@ build components/controller/rebuild_cache: phony components/controller/CMakeFile
 # Utility command for edit_cache
 
 build components/devices/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\devices && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\devices && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -923,7 +923,7 @@ build components/devices/edit_cache: phony components/devices/CMakeFiles/edit_ca
 # Utility command for rebuild_cache
 
 build components/devices/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\devices && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\devices && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -932,7 +932,7 @@ build components/devices/rebuild_cache: phony components/devices/CMakeFiles/rebu
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -940,7 +940,7 @@ build components/devices/rebuild_cache: phony components/devices/CMakeFiles/rebu
 # Utility command for edit_cache
 
 build components/lib/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\lib && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\lib && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -952,7 +952,7 @@ build components/lib/edit_cache: phony components/lib/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build components/lib/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\lib && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\lib && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -961,7 +961,7 @@ build components/lib/rebuild_cache: phony components/lib/CMakeFiles/rebuild_cach
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/tju_rm/tju_rm_infantry_assemble/CMakeLists.txt
+# D:/tjurm/tju_rm_infantry_assemble/CMakeLists.txt
 # =============================================================================
 
 
@@ -969,7 +969,7 @@ build components/lib/rebuild_cache: phony components/lib/CMakeFiles/rebuild_cach
 # Utility command for edit_cache
 
 build components/algorithm/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\algorithm && "C:\Program Files\CMake_3_17\bin\cmake-gui.exe" -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\algorithm && "D:\software learn\cmake\bin\cmake-gui.exe" -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -981,7 +981,7 @@ build components/algorithm/edit_cache: phony components/algorithm/CMakeFiles/edi
 # Utility command for rebuild_cache
 
 build components/algorithm/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\tju_rm\tju_rm_infantry_assemble\build\components\algorithm && "C:\Program Files\CMake_3_17\bin\cmake.exe" --regenerate-during-build -SD:\tju_rm\tju_rm_infantry_assemble -BD:\tju_rm\tju_rm_infantry_assemble\build"
+  COMMAND = cmd.exe /C "cd /D D:\tjurm\tju_rm_infantry_assemble\build\components\algorithm && "D:\software learn\cmake\bin\cmake.exe" --regenerate-during-build -SD:\tjurm\tju_rm_infantry_assemble -BD:\tjurm\tju_rm_infantry_assemble\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -1003,70 +1003,70 @@ build tju_rm_universe: phony tju_rm_universe.elf
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build
 
 build all: phony tju_rm_universe.elf cmake/stm32cubemx/all app/all bsp/all bsp/motor_driver/all bsp/referee/all components/controller/all components/devices/all components/lib/all components/algorithm/all
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/app
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/app
 
 build app/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/bsp
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/bsp
 
 build bsp/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/bsp/motor_driver
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/bsp/motor_driver
 
 build bsp/motor_driver/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/bsp/referee
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/bsp/referee
 
 build bsp/referee/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/cmake/stm32cubemx
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/cmake/stm32cubemx
 
 build cmake/stm32cubemx/all: phony cmake/stm32cubemx/STM32_Drivers cmake/stm32cubemx/FreeRTOS
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/components/algorithm
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/components/algorithm
 
 build components/algorithm/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/components/controller
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/components/controller
 
 build components/controller/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/components/devices
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/components/devices
 
 build components/devices/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: D:/tju_rm/tju_rm_infantry_assemble/build/components/lib
+# Folder: D:/tjurm/tju_rm_infantry_assemble/build/components/lib
 
 build components/lib/all: phony
 
@@ -1077,14 +1077,14 @@ build components/lib/all: phony
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | ../CMakeLists.txt ../app/CMakeLists.txt ../bsp/CMakeLists.txt ../bsp/motor_driver/CMakeLists.txt ../bsp/referee/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/algorithm/CMakeLists.txt ../components/controller/CMakeLists.txt ../components/devices/CMakeLists.txt ../components/lib/CMakeLists.txt C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeASMInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.17.4/CMakeASMCompiler.cmake CMakeFiles/3.17.4/CMakeCCompiler.cmake CMakeFiles/3.17.4/CMakeCXXCompiler.cmake CMakeFiles/3.17.4/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | ../CMakeLists.txt ../app/CMakeLists.txt ../bsp/CMakeLists.txt ../bsp/motor_driver/CMakeLists.txt ../bsp/referee/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/algorithm/CMakeLists.txt ../components/controller/CMakeLists.txt ../components/devices/CMakeLists.txt ../components/lib/CMakeLists.txt CMakeCache.txt CMakeFiles/3.17.2/CMakeASMCompiler.cmake CMakeFiles/3.17.2/CMakeCCompiler.cmake CMakeFiles/3.17.2/CMakeCXXCompiler.cmake CMakeFiles/3.17.2/CMakeSystem.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeASMInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCXXInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeGenericSystem.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU-C.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Platform/Generic.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build ../CMakeLists.txt ../app/CMakeLists.txt ../bsp/CMakeLists.txt ../bsp/motor_driver/CMakeLists.txt ../bsp/referee/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/algorithm/CMakeLists.txt ../components/controller/CMakeLists.txt ../components/devices/CMakeLists.txt ../components/lib/CMakeLists.txt C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeASMInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/Program$ Files/CMake_3_17/share/cmake-3.17/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.17.4/CMakeASMCompiler.cmake CMakeFiles/3.17.4/CMakeCCompiler.cmake CMakeFiles/3.17.4/CMakeCXXCompiler.cmake CMakeFiles/3.17.4/CMakeSystem.cmake: phony
+build ../CMakeLists.txt ../app/CMakeLists.txt ../bsp/CMakeLists.txt ../bsp/motor_driver/CMakeLists.txt ../bsp/referee/CMakeLists.txt ../cmake/gcc-arm-none-eabi.cmake ../cmake/stm32cubemx/CMakeLists.txt ../components/algorithm/CMakeLists.txt ../components/controller/CMakeLists.txt ../components/devices/CMakeLists.txt ../components/lib/CMakeLists.txt CMakeCache.txt CMakeFiles/3.17.2/CMakeASMCompiler.cmake CMakeFiles/3.17.2/CMakeCCompiler.cmake CMakeFiles/3.17.2/CMakeCXXCompiler.cmake CMakeFiles/3.17.2/CMakeSystem.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeASMInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCXXInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeCommonLanguageInclude.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeGenericSystem.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeInitializeConfigs.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeLanguageInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeSystemSpecificInformation.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/CMakeSystemSpecificInitialize.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/CMakeCommonCompilerMacros.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU-ASM.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU-C.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU-CXX.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Compiler/GNU.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Internal/CMakeCheckCompilerFlag.cmake D$:/software$ learn/cmake/share/cmake-3.17/Modules/Platform/Generic.cmake: phony
 
 
 #############################################

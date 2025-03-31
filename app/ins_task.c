@@ -32,9 +32,9 @@ void INS_Init(void)
     IMU_Param.Roll = 0;
     IMU_Param.flag = 1;
     IMU_QuaternionEKF_Init(10, 0.001, 10000000, 1, 0);
-
-    PID_Init(&TempCtrl, 2000, 260, 0, 1000, 30, 0.1f, 0, 0, 0, 0, 0, 0);
-    HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
+    vTaskDelay(100);
+    // PID_Init(&TempCtrl, 90, 1, 0, 10, 3, 0.0f, 0, 0, 0, 0, 0, 0);
+    // HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
 
     INS.AccelLPF = 0.0085;
 

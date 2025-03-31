@@ -28,6 +28,7 @@
         "referee_task.h": "c",
         "stdlib.h": "c",
         "main.h": "c",
-        "dji_motor.h": "c"
+        "dji_motor.h": "c",
+        "bsp_remote_handler.h": "c"
     }
 }
