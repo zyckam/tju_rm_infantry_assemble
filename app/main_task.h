@@ -9,37 +9,15 @@
 #include "dm_motor.h"
 typedef enum
 {
-    MODE1 = 0, /*no current*/
-    MODE2,     /*four wheel normal car*/
-    MODE3,     /*spin mode normal car*/
-    MODE4,     /*wheel leg mode*/
-    MODE5,     /*wheel leg spin mode*/
-    MODE6,     /*wheel leg upstair*/
-    MODE7,     /*lift off mode*/
+    NO_CURRENT_MODE = 0, /*no current*/
+    WHEEL_NORMAL_MODE,   /*four wheel normal car*/
+    SPIN_NORMAL_MODE,    /*spin mode normal car*/
+    WHEEL_LEG_MODE,      /*wheel leg mode*/
+    SPIN_LEG_MODE,       /*wheel leg spin mode*/
+    UPSTAIR_LEG_MODE,    /*wheel leg upstair*/
+    LIFT_LEG_MODE,       /*lift off mode*/
 
 } rc_mode_t;
-
-typedef enum
-{
-    CHASSIS_NONE = 0,
-    CHASSIS_NORM,
-    CHASSIS_WHEEL_LEG,
-    CHASSIS_WHEEL_LEG_SPIN,
-    CHASSIS_STOP,
-    CHASSIS_SPIN,
-    CHASSIS_TEST,
-
-} chassis_mode_t;
-
-typedef enum
-{
-    LEG_NONE = 0,
-    LEG_INIT,
-    LEG_POSITION, /* the leg gain should not be so hard*/
-    LEG_NORM,
-    LEG_NORM_UP,
-    LEG_OFF,
-} leg_mode_t;
 
 typedef enum
 {
@@ -102,8 +80,6 @@ typedef struct
     /*assemble state*/
     const RC_ctrl_t *rc_data;
     rc_mode_t rc_mode;
-    chassis_mode_t chassis_mode;
-    leg_mode_t leg_mode;
     init_state_t init_state;
     const chassis_config_t chassis_config;
     sensor_state_t sensor_state;

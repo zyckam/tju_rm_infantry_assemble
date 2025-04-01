@@ -4,7 +4,7 @@
 #include "task.h"
 #include "stdint.h"
 #include "pid.h"
-/*MODE2 control*/
+/*WHEEL_NORMAL_MODE control*/
 typedef struct
 {
     /* data */
@@ -72,14 +72,14 @@ typedef struct
     lqr_para_t lqr_para[1];
     pid_type_def leg_vertical_pid[1];
     pid_type_def leg_roll_pid[1];
-    /*关节角度  相对摆角*/
+    /*关节角度  相�?�摆�?*/
     float theta_1[2];
     float theta_2[2];
     float theta_3[2];
 
     float theta_3_last[2];
     float theta_3_dot[2];
-    /*末端坐标*/
+    /*�?�?坐标*/
     float G3_x[2];
     float G3_y[2];
 
@@ -87,7 +87,7 @@ typedef struct
     float G3_y_dot[2];
     /* final matrix*/
     float matrix_convert[2][4];
-    /*力*/
+    /*�?*/
     float Tp[2];
     float F[2];
     /*output joint torque*/

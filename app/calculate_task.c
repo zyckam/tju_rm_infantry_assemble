@@ -28,7 +28,7 @@ void assemble_calculate_loop(assemble_chassis_t *A)
 {
     switch (A->rc_mode)
     {
-    case MODE1:
+    case NO_CURRENT_MODE:
         for (uint8_t i = 0; i < 2; ++i)
         {
             A->helm_omni_state.output_wheel_current[i] = 0;
@@ -42,17 +42,17 @@ void assemble_calculate_loop(assemble_chassis_t *A)
         }
 
         break;
-    case MODE2:
-    case MODE3:
+    case WHEEL_NORMAL_MODE:
+    case SPIN_NORMAL_MODE:
         helm_omni_merge_calculate(A);
         break;
-    case MODE4:
-    case MODE5:
-    case MODE6:
+    case WHEEL_LEG_MODE:
+    case SPIN_LEG_MODE:
+    case UPSTAIR_LEG_MODE:
         wheel_leg_calculate(A);
 
         break;
-    case MODE7:
+    case LIFT_LEG_MODE:
         break;
     default:
         break;
@@ -175,7 +175,10 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         H->vx_set = 0.00001f;
     }
     float cnd_s_angle_set = atanf(H->vy_set / H->vx_set); // clockwise is +
-
+    if (H->vx_set < 0)
+        cnd_s_angle_set += 3.1415926f;
+    else if (H->vy_set < 0 && H->vx_set > 0)
+        cnd_s_angle_set += 6.283184f;
     for (uint8_t i = 0; i < 2; i++)
     {
         H->helm_angle_set[i] = cnd_s_angle_set + H->chassis_angle; // chassis angle anticlockwise is +

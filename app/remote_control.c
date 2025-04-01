@@ -3,6 +3,7 @@
 #include "main.h"
 #include "stm32h723xx.h"
 #include "usart.h"
+#include "main_task.h"
 #define RC_CHANNAL_ERROR_VALUE 700
 
 extern UART_HandleTypeDef huart5;
@@ -103,6 +104,7 @@ void UART5_IRQHandler(void)
 
             if (this_time_rx_len == RC_FRAME_LENGTH)
             {
+                acv.init_state.device_online.rc_online = 1;
                 sbus_to_rc(sbus_rx_buf[0], &rc_ctrl);
                 // detect_hook(DBUS_TOE);
             }
@@ -117,6 +119,7 @@ void UART5_IRQHandler(void)
 
             if (this_time_rx_len == RC_FRAME_LENGTH)
             {
+                acv.init_state.device_online.rc_online = 1;
                 sbus_to_rc(sbus_rx_buf[1], &rc_ctrl);
                 // detect_hook(DBUS_TOE);
             }
