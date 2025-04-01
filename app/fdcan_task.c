@@ -11,22 +11,58 @@
 #include "bsp_dwt.h"
 #include "dm_motor.h"
 #include "dji_motor.h"
+#include "unitree_motor.h"
 void fdcan_task(void const *argument)
 {
-    bsp_fdcan_filterinit(FDCAN1_DEV);
-    bsp_fdcan_filterinit(FDCAN2_DEV);
-    bsp_fdcan_filterinit(FDCAN3_DEV);
-    HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
-    HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
-    rs485_uart_init();
-    helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
-    helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
+
     while (acv.init_state.device_online.rc_online == 0)
     {
         vTaskDelay(1);
     };
+    rs485_uart_init();
+    HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer_2, sizeof(RxBuffer_2));
+    HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer_1, sizeof(RxBuffer_1));
+    vTaskDelay(300);
+
+    // GO_8010_send[0].W = 1.2f;
+    // GO_8010_send[0].K_W = 0.1f;
+    // GO_8010_send[4].W = 1.2f;
+    // GO_8010_send[4].K_W = 0.1f;
+    // for (uint16_t i = 0; i < 50; ++i)
+    // {
+    //     for (uint8_t j = 0; j < 4; ++j)
+    //     {
+    //         unitree_motor_send_data(&GO_8010_send[j]);
+    //         GO_8010_recv[j].init_pos_offset += GO_8010_recv[j].Pos;
+    //         vTaskDelay(1);
+    //     }
+    // }
+
+        for (uint16_t i = 0; i < 50; ++i)
+    {
+        for (uint8_t j = 0; j < 4; ++j)
+        {
+            unitree_motor_send_data(&GO_8010_send[j]);
+            GO_8010_recv[j].init_pos_offset += GO_8010_recv[j].Pos;
+            vTaskDelay(1);
+        }
+    }
+    for (uint8_t i = 0; i < 4; ++i)
+    {
+        GO_8010_recv[i].init_pos_offset /= 50;
+    }
+
+    acv.init_state.state_init.leg_init = 1;
+    vTaskDelay(400);
+    bsp_fdcan_filterinit(FDCAN1_DEV);
+    bsp_fdcan_filterinit(FDCAN2_DEV);
+    bsp_fdcan_filterinit(FDCAN3_DEV);
+
+    helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
+    helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
     vTaskDelay(10);
     uint32_t system_clock = osKernelSysTick();
+    acv.init_state.device_online.chassis_online = 1;
     while (1)
     {
         taskENTER_CRITICAL();
@@ -34,31 +70,29 @@ void fdcan_task(void const *argument)
         {
             dm_mit_ctrl(dm_motor_state[i].hcan,
                         dm_motor_state[i].id,
-                        dm_motor_state[i].dm_motor_ctrpara.pos,
                         0,
-                        acv.chassis_config.pid_config.helm_pid_config[i].Kp * dm_motor_state->motor_para_enable,
-                        acv.chassis_config.pid_config.helm_pid_config[i].Kd * dm_motor_state->motor_para_enable,
-                        0);
+                        0,
+                        0,
+                        0,
+                        dm_motor_state[i].dm_motor_ctrpara.t_ff);
         }
-        // RS485_TxMode1();
-        // RS485_TxMode2();
-        unitree_motor_send_data(&GO_8010_send[LEFT_OUT_MOTOR]);
+        /*usart3 must before usart2*/
         unitree_motor_send_data(&GO_8010_send[RIGHT_OUT_MOTOR]);
-        // RS485_RxMode1();
-        // RS485_RxMode2();
+        unitree_motor_send_data(&GO_8010_send[LEFT_OUT_MOTOR]);
+
         taskEXIT_CRITICAL();
-        DWT_Delay(0.00055f);
+        DWT_Delay(0.0005f);
         taskENTER_CRITICAL();
-        // RS485_TxMode1();
-        // RS485_TxMode2();
-        unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);
         unitree_motor_send_data(&GO_8010_send[RIGHT_IN_MOTOR]);
-        // RS485_RxMode1();
-        // RS485_RxMode2();
-        dj_motor_send_current(&hfdcan1, SED_WHEEL, 0, 0,
+        unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);
+
+        dj_motor_send_current(&hfdcan1, SED_WHEEL,
                               dj_motor_state[0].dji_motor_ctrpara.current_set,
-                              dj_motor_state[1].dji_motor_ctrpara.current_set);
+                              dj_motor_state[1].dji_motor_ctrpara.current_set,
+                              0,
+                              0);
         taskEXIT_CRITICAL();
+        DWT_Delay(0.0005f);
         vTaskDelayUntil(&system_clock, 2);
     }
 }
@@ -68,6 +102,17 @@ void helm_motor_init(dm_motor_state_t *motor, FDCAN_HandleTypeDef *hcan, uint8_t
     motor->id = id;
     motor->mode = mode;
     motor->hcan = hcan;
+    // if (id == REC_DM_LEFT)
+    // {
+    //     motor->dm_motor_ctrpara.kp = acv.chassis_config.pid_config.helm_pid_config[0].Kp;
+    //     motor->dm_motor_ctrpara.kd = acv.chassis_config.pid_config.helm_pid_config[0].Kd;
+    // }
+    // else if (id == REC_DM_RIGHT)
+    // {
+    //     motor->dm_motor_ctrpara.kp = acv.chassis_config.pid_config.helm_pid_config[1].Kp;
+    //     motor->dm_motor_ctrpara.kd = acv.chassis_config.pid_config.helm_pid_config[1].Kd;
+    // }
+
     dm_enable_motor_mode(motor->hcan, motor->id, motor->mode);
 }
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
@@ -96,7 +141,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                 else if (dj_motor_state[0].dji_motor_feedback.ecd - dj_motor_state[0].dji_motor_feedback.last_ecd < -acv.chassis_config.wheel_config[0].encode_max / 2)
                     dj_motor_state[0].count++;
 
-                dj_motor_state[0].x = (dj_motor_state[0].count + dj_motor_state[0].dji_motor_feedback.ecd / acv.chassis_config.wheel_config[0].encode_max) * acv.chassis_config.wheel_config[0].wheel_perimeter;
+                dj_motor_state[0].v = (float)dj_motor_state[0].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[0].wheel_perimeter / 19;
                 break;
             case (REC_WHEEL_RIGHT):
                 get_dji_motor_measure(&dj_motor_state[1].dji_motor_feedback, RxData);
@@ -105,7 +150,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                 else if (dj_motor_state[1].dji_motor_feedback.ecd - dj_motor_state[1].dji_motor_feedback.last_ecd < -acv.chassis_config.wheel_config[1].encode_max / 2)
                     dj_motor_state[1].count++;
 
-                dj_motor_state[1].x = (dj_motor_state[1].count + dj_motor_state[1].dji_motor_feedback.ecd / acv.chassis_config.wheel_config[1].encode_max) * acv.chassis_config.wheel_config[1].wheel_perimeter;
+                dj_motor_state[1].v = (float)dj_motor_state[1].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[1].wheel_perimeter / 19;
                 break;
 
             default:

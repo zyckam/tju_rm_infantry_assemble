@@ -97,8 +97,8 @@
         .chassis_angle_offset = 0,      \
         .chassis_length = 0.6f,         \
         .chassis_width = 0.6f,          \
-        .leg_l1_length = 0.25f,         \
-        .leg_l2_length = 0.35f,         \
+        .leg_l1_length = 0.180f,        \
+        .leg_l2_length = 0.26806f,      \
         .chassis_weight = 10,           \
         .chassis_min_height = 0.15f,    \
         .chassis_max_height = 0.45f,    \
@@ -157,11 +157,6 @@ typedef struct
     float chassis_w_max;  // rad/s
 
 } chassis_para_config_t;
-typedef struct
-{
-    pid_type_def helm_pid_config[2];
-    pid_type_def wheel_pid_config[2];
-} pid_config_t;
 
 typedef struct
 {
@@ -170,7 +165,7 @@ typedef struct
     helm_motor_config_t helm_config[2];
     wheel_motor_config_t wheel_config[2];
     chassis_para_config_t chassis_para_config[1];
-    pid_config_t pid_config;
+
 } chassis_config_t;
 
 #endif // MOTOR_CONFIG_H

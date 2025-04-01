@@ -20,7 +20,10 @@ typedef struct
     float wheel_degrade_gain[2];
 
     pid_type_def wheel_speed_pid[2];
+    pid_type_def helm_angle_pid[2];
+
     int16_t output_wheel_current[2];
+    float output_helm_torque[2];
 } helm_omni_state_t;
 
 typedef struct

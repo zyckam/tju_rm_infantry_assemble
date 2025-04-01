@@ -29,15 +29,15 @@ The CXX compiler identification is GNU, found in "D:/tjurm/tju_rm_infantry_assem
 Determining if the C compiler works passed with the following output:
 Change Dir: D:/tjurm/tju_rm_infantry_assemble/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):D:/ninja/ninja.exe cmTC_5714b && [1/2] Building C object CMakeFiles/cmTC_5714b.dir/testCCompiler.c.obj
-[2/2] Linking C static library libcmTC_5714b.a
+Run Build Command(s):D:/ninja/ninja.exe cmTC_9e849 && [1/2] Building C object CMakeFiles/cmTC_9e849.dir/testCCompiler.c.obj
+[2/2] Linking C static library libcmTC_9e849.a
 
 
 
 Detecting C compiler ABI info compiled with the following output:
 Change Dir: D:/tjurm/tju_rm_infantry_assemble/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):D:/ninja/ninja.exe cmTC_07d2e && [1/2] Building C object CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj
+Run Build Command(s):D:/ninja/ninja.exe cmTC_2add4 && [1/2] Building C object CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj
 Using built-in specs.
 COLLECT_GCC=D:\arm_gcc\13.3 rel1\bin\arm-none-eabi-gcc.exe
 Target: arm-none-eabi
@@ -45,8 +45,8 @@ Configured with: /data/jenkins/workspace/GNU-toolchain/arm-13/src/gcc/configure 
 Thread model: single
 Supported LTO compression algorithms: zlib
 gcc version 13.3.1 20240614 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 
-COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_07d2e.dir/'
- D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_07d2e.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -std=gnu11 -version -fdata-sections -ffunction-sections -o C:\Users\86136\AppData\Local\Temp\ccaToy00.s
+COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_2add4.dir/'
+ D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_2add4.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -std=gnu11 -version -fdata-sections -ffunction-sections -o C:\Users\86136\AppData\Local\Temp\ccYruluP.s
 GNU C11 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) version 13.3.1 20240614 (arm-none-eabi)
 	compiled by GNU C version 9.3-win32 20200320, GMP version 6.2.1, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.15-1-g835ea3a-GMP
 
@@ -63,13 +63,13 @@ ignoring duplicate directory "D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/include"
  D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/include
 End of search list.
 Compiler executable checksum: d51ba7f24bad5b83998bb941572c85c4
-COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_07d2e.dir/'
- D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj C:\Users\86136\AppData\Local\Temp\ccaToy00.s
+COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_2add4.dir/'
+ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj C:\Users\86136\AppData\Local\Temp\ccYruluP.s
 GNU assembler version 2.42.0 (arm-none-eabi) using BFD version (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 2.42.0.20240614
 COMPILER_PATH=D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/;D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/
 LIBRARY_PATH=D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/;D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/lib/thumb/v7e-m+dp/hard/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/;D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/lib/
-COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.'
-[2/2] Linking C static library libcmTC_07d2e.a
+COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.'
+[2/2] Linking C static library libcmTC_2add4.a
 
 
 
@@ -90,7 +90,7 @@ Parsed C implicit link information from above output:
   link line regex: [^( *|.*[/\])(arm-none-eabi-g\+\+\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
   ignore line: [Change Dir: D:/tjurm/tju_rm_infantry_assemble/build/CMakeFiles/CMakeTmp]
   ignore line: []
-  ignore line: [Run Build Command(s):D:/ninja/ninja.exe cmTC_07d2e && [1/2] Building C object CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj]
+  ignore line: [Run Build Command(s):D:/ninja/ninja.exe cmTC_2add4 && [1/2] Building C object CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj]
   ignore line: [Using built-in specs.]
   ignore line: [COLLECT_GCC=D:\arm_gcc\13.3 rel1\bin\arm-none-eabi-gcc.exe]
   ignore line: [Target: arm-none-eabi]
@@ -98,8 +98,8 @@ Parsed C implicit link information from above output:
   ignore line: [Thread model: single]
   ignore line: [Supported LTO compression algorithms: zlib]
   ignore line: [gcc version 13.3.1 20240614 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) ]
-  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_07d2e.dir/']
-  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_07d2e.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -std=gnu11 -version -fdata-sections -ffunction-sections -o C:\Users\86136\AppData\Local\Temp\ccaToy00.s]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_2add4.dir/']
+  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_2add4.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -std=gnu11 -version -fdata-sections -ffunction-sections -o C:\Users\86136\AppData\Local\Temp\ccYruluP.s]
   ignore line: [GNU C11 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) version 13.3.1 20240614 (arm-none-eabi)]
   ignore line: [	compiled by GNU C version 9.3-win32 20200320  GMP version 6.2.1  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.15-1-g835ea3a-GMP]
   ignore line: []
@@ -116,8 +116,8 @@ Parsed C implicit link information from above output:
   ignore line: [ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/include]
   ignore line: [End of search list.]
   ignore line: [Compiler executable checksum: d51ba7f24bad5b83998bb941572c85c4]
-  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_07d2e.dir/']
-  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj C:\Users\86136\AppData\Local\Temp\ccaToy00.s]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_2add4.dir/']
+  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj C:\Users\86136\AppData\Local\Temp\ccYruluP.s]
   ignore line: [GNU assembler version 2.42.0 (arm-none-eabi) using BFD version (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 2.42.0.20240614]
   ignore line: [COMPILER_PATH=D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/]
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/]
@@ -129,8 +129,8 @@ Parsed C implicit link information from above output:
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../lib/gcc/]
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/]
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/lib/]
-  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_07d2e.dir/CMakeCCompilerABI.c.']
-  ignore line: [[2/2] Linking C static library libcmTC_07d2e.a]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_2add4.dir/CMakeCCompilerABI.c.']
+  ignore line: [[2/2] Linking C static library libcmTC_2add4.a]
   ignore line: []
   ignore line: []
   implicit libs: []
@@ -141,15 +141,15 @@ Parsed C implicit link information from above output:
 Determining if the CXX compiler works passed with the following output:
 Change Dir: D:/tjurm/tju_rm_infantry_assemble/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):D:/ninja/ninja.exe cmTC_210a1 && [1/2] Building CXX object CMakeFiles/cmTC_210a1.dir/testCXXCompiler.cxx.obj
-[2/2] Linking CXX static library libcmTC_210a1.a
+Run Build Command(s):D:/ninja/ninja.exe cmTC_05a4a && [1/2] Building CXX object CMakeFiles/cmTC_05a4a.dir/testCXXCompiler.cxx.obj
+[2/2] Linking CXX static library libcmTC_05a4a.a
 
 
 
 Detecting CXX compiler ABI info compiled with the following output:
 Change Dir: D:/tjurm/tju_rm_infantry_assemble/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):D:/ninja/ninja.exe cmTC_3530b && [1/2] Building CXX object CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj
+Run Build Command(s):D:/ninja/ninja.exe cmTC_235a1 && [1/2] Building CXX object CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj
 Using built-in specs.
 COLLECT_GCC=D:\arm_gcc\13.3 rel1\bin\arm-none-eabi-g++.exe
 Target: arm-none-eabi
@@ -157,8 +157,8 @@ Configured with: /data/jenkins/workspace/GNU-toolchain/arm-13/src/gcc/configure 
 Thread model: single
 Supported LTO compression algorithms: zlib
 gcc version 13.3.1 20240614 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 
-COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_3530b.dir/'
- D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1plus.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_3530b.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -version -fdata-sections -ffunction-sections -fno-rtti -fno-exceptions -fno-threadsafe-statics -o C:\Users\86136\AppData\Local\Temp\cc0IkdT0.s
+COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_235a1.dir/'
+ D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1plus.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_235a1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -version -fdata-sections -ffunction-sections -fno-rtti -fno-exceptions -fno-threadsafe-statics -o C:\Users\86136\AppData\Local\Temp\ccxQH0iX.s
 GNU C++17 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) version 13.3.1 20240614 (arm-none-eabi)
 	compiled by GNU C version 9.3-win32 20200320, GMP version 6.2.1, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.15-1-g835ea3a-GMP
 
@@ -181,13 +181,13 @@ ignoring duplicate directory "D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/include"
  D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/include
 End of search list.
 Compiler executable checksum: 056642460f9d295d75af1469d5c76882
-COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_3530b.dir/'
- D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj C:\Users\86136\AppData\Local\Temp\cc0IkdT0.s
+COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_235a1.dir/'
+ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj C:\Users\86136\AppData\Local\Temp\ccxQH0iX.s
 GNU assembler version 2.42.0 (arm-none-eabi) using BFD version (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 2.42.0.20240614
 COMPILER_PATH=D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/;D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/
 LIBRARY_PATH=D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/;D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/lib/thumb/v7e-m+dp/hard/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/;D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/;D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/lib/
-COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.'
-[2/2] Linking CXX static library libcmTC_3530b.a
+COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.'
+[2/2] Linking CXX static library libcmTC_235a1.a
 
 
 
@@ -214,7 +214,7 @@ Parsed CXX implicit link information from above output:
   link line regex: [^( *|.*[/\])(arm-none-eabi-g\+\+\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
   ignore line: [Change Dir: D:/tjurm/tju_rm_infantry_assemble/build/CMakeFiles/CMakeTmp]
   ignore line: []
-  ignore line: [Run Build Command(s):D:/ninja/ninja.exe cmTC_3530b && [1/2] Building CXX object CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj]
+  ignore line: [Run Build Command(s):D:/ninja/ninja.exe cmTC_235a1 && [1/2] Building CXX object CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj]
   ignore line: [Using built-in specs.]
   ignore line: [COLLECT_GCC=D:\arm_gcc\13.3 rel1\bin\arm-none-eabi-g++.exe]
   ignore line: [Target: arm-none-eabi]
@@ -222,8 +222,8 @@ Parsed CXX implicit link information from above output:
   ignore line: [Thread model: single]
   ignore line: [Supported LTO compression algorithms: zlib]
   ignore line: [gcc version 13.3.1 20240614 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) ]
-  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_3530b.dir/']
-  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1plus.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_3530b.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -version -fdata-sections -ffunction-sections -fno-rtti -fno-exceptions -fno-threadsafe-statics -o C:\Users\86136\AppData\Local\Temp\cc0IkdT0.s]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_235a1.dir/']
+  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/cc1plus.exe -quiet -v -imultilib thumb/v7e-m+dp/hard -iprefix D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/ -isysroot D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi -dD -D__USES_INITFINI__ D:/software learn/cmake/share/cmake-3.17/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_235a1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -mlibarch=armv7e-m+fp.dp -march=armv7e-m+fp.dp -g3 -gdwarf-4 -O1 -Wall -Wextra -Wpedantic -w -version -fdata-sections -ffunction-sections -fno-rtti -fno-exceptions -fno-threadsafe-statics -o C:\Users\86136\AppData\Local\Temp\ccxQH0iX.s]
   ignore line: [GNU C++17 (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) version 13.3.1 20240614 (arm-none-eabi)]
   ignore line: [	compiled by GNU C version 9.3-win32 20200320  GMP version 6.2.1  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.15-1-g835ea3a-GMP]
   ignore line: []
@@ -246,8 +246,8 @@ Parsed CXX implicit link information from above output:
   ignore line: [ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/include]
   ignore line: [End of search list.]
   ignore line: [Compiler executable checksum: 056642460f9d295d75af1469d5c76882]
-  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_3530b.dir/']
-  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj C:\Users\86136\AppData\Local\Temp\cc0IkdT0.s]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_235a1.dir/']
+  ignore line: [ D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/as.exe -v -W -march=armv7e-m+fp.dp -mfloat-abi=hard -mfpu=fpv5-d16 -meabi=5 -o CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj C:\Users\86136\AppData\Local\Temp\ccxQH0iX.s]
   ignore line: [GNU assembler version 2.42.0 (arm-none-eabi) using BFD version (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 2.42.0.20240614]
   ignore line: [COMPILER_PATH=D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/arm-none-eabi/13.3.1/]
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../libexec/gcc/]
@@ -259,8 +259,8 @@ Parsed CXX implicit link information from above output:
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../lib/gcc/]
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/]
   ignore line: [D:/arm_gcc/13.3 rel1/bin/../arm-none-eabi/lib/]
-  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_3530b.dir/CMakeCXXCompilerABI.cpp.']
-  ignore line: [[2/2] Linking CXX static library libcmTC_3530b.a]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m7' '-mfpu=fpv5-d16' '-mfloat-abi=hard' '-O1' '-g3' '-w' '-gdwarf-4' '-Wall' '-Wextra' '-Wpedantic' '-fdata-sections' '-ffunction-sections' '-fno-rtti' '-fno-exceptions' '-fno-threadsafe-statics' '-v' '-o' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mthumb' '-mlibarch=armv7e-m+fp.dp' '-march=armv7e-m+fp.dp' '-dumpdir' 'CMakeFiles/cmTC_235a1.dir/CMakeCXXCompilerABI.cpp.']
+  ignore line: [[2/2] Linking CXX static library libcmTC_235a1.a]
   ignore line: []
   ignore line: []
   implicit libs: []

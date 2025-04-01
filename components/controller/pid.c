@@ -1,6 +1,6 @@
 #include "pid.h"
 #include "main.h"
-
+#include "user_lib.h"
 #define LimitMax(input, max) \
   {                          \
     if (input > max)         \

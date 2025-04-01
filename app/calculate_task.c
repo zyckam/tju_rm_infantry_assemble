@@ -9,19 +9,26 @@ calculate task code there
 #include "dji_motor.h"
 #include "dm_motor.h"
 #include "bsp_dwt.h"
+#include "user_lib.h"
 static uint32_t dwt_count;
 static float dwt_period;
 extern MotorData_t GO_8010_recv[4];
 void calculate_task(void const *argument)
 {
-    uint32_t system_clock = osKernelSysTick();
+
+    while (acv.init_state.device_online.chassis_online == 0)
+    {
+        vTaskDelay(1);
+    }
+    // uint32_t system_clock = osKernelSysTick();
     while (1)
     {
         taskENTER_CRITICAL();
         dwt_period = DWT_GetDeltaT(&dwt_count);
         assemble_calculate_loop(&acv);
         taskEXIT_CRITICAL();
-        vTaskDelayUntil(&system_clock, 1);
+        // vTaskDelayUntil(&system_clock, 1);
+        vTaskDelay(1);
     }
 }
 void assemble_calculate_loop(assemble_chassis_t *A)
@@ -78,11 +85,24 @@ void wheel_leg_calculate(assemble_chassis_t *A)
     A->leg_wheel_caculate.leg_wheel_state.pitch_v_err = 0 - A->sensor_state.ins_gyro[ANGLE_Y_ADDR];
     for (uint8_t i = 0; i < 2; ++i)
     { /*1.get  theta_3   leg_height  matrix_convert*/
-        float theta_1 = GO_8010_recv[GO1_LEFT_1 + i * 2].Pos;
-        float theta_2 = GO_8010_recv[GO1_LEFT_2 + i * 2].Pos;
-
-        float theta_1_dot = GO_8010_recv[GO1_LEFT_1 + i * 2].W;
-        float theta_2_dot = GO_8010_recv[GO1_LEFT_2 + i * 2].W;
+        float theta_1;
+        float theta_2;
+        float theta_1_dot;
+        float theta_2_dot;
+        if (i < 2)
+        {
+            theta_1 = -GO_8010_recv[GO1_LEFT_1 + i * 2].Pos + 1.53f;
+            theta_2 = -GO_8010_recv[GO1_LEFT_2 + i * 2].Pos + 1.5708f + 1.54f;
+            theta_1_dot = GO_8010_recv[GO1_LEFT_1 + i * 2].W;
+            theta_2_dot = -GO_8010_recv[GO1_LEFT_2 + i * 2].W;
+        }
+        else
+        {
+            theta_1 = -GO_8010_recv[GO1_LEFT_1 + i * 2].Pos + 1.53f;
+            theta_2 = GO_8010_recv[GO1_LEFT_2 + i * 2].Pos + 1.5708f + 1.54f;
+            theta_1_dot = -GO_8010_recv[GO1_LEFT_1 + i * 2].W;
+            theta_2_dot = GO_8010_recv[GO1_LEFT_2 + i * 2].W;
+        }
 
         float sin_theta_1 = arm_sin_f32(theta_1);
         float cos_theta_1 = arm_cos_f32(theta_1);
@@ -102,7 +122,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
 
         A->leg_wheel_caculate.theta_1[i] = theta_1;
         A->leg_wheel_caculate.theta_2[i] = theta_2;
-        float temp_1 = sin_theta_1 * L1 + cos_theta_1_2 * L2;
+        float temp_1 = cos_theta_1 * L1 + cos_theta_1_2 * L2;
         if (temp_1 != 0)
         {
             A->leg_wheel_caculate.theta_3[i] = atanf((sin_theta_1 * L1 + sin_theta_1_2 * L2) / temp_1);
@@ -174,6 +194,7 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
     {
         H->vx_set = 0.00001f;
     }
+
     float cnd_s_angle_set = atanf(H->vy_set / H->vx_set); // clockwise is +
     if (H->vx_set < 0)
         cnd_s_angle_set += 3.1415926f;
@@ -181,17 +202,41 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         cnd_s_angle_set += 6.283184f;
     for (uint8_t i = 0; i < 2; i++)
     {
+        H->helm_angle[i] = dm_motor_state[i].dm_motor_feedback.pos;
         H->helm_angle_set[i] = cnd_s_angle_set + H->chassis_angle; // chassis angle anticlockwise is +
-        H->wheel_degrade_gain[i] = 1 - fabs(H->helm_angle_set[i] - H->helm_angle[i]);
+
+        dm_motor_state[i].dm_motor_ctrpara.pos = H->helm_angle_set[i];
+
+        H->wheel_speed_set[i] = H->vx_set * arm_cos_f32(H->helm_angle_set[i]) + H->vy_set * arm_sin_f32(H->helm_angle_set[i]) + (2 * i - 1) * H->w_set;
+
+        if (rad_format(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos) > 3.14159f)
+        {
+            H->helm_angle_set[i] = -H->helm_angle_set[i];
+            H->wheel_speed_set[i] = -H->wheel_speed_set[i];
+            dm_motor_state[i].dm_motor_ctrpara.pos -= 3.14159f;
+        }
+        else if (rad_format(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos) < -3.14159f)
+        {
+            H->helm_angle_set[i] = -H->helm_angle_set[i];
+            H->wheel_speed_set[i] = -H->wheel_speed_set[i];
+            dm_motor_state[i].dm_motor_ctrpara.pos += 3.14159f;
+        }
+
+        H->wheel_degrade_gain[i] = 1 - fabs(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos);
         if (H->wheel_degrade_gain[i] < 0.4f)
         {
             H->wheel_degrade_gain[i] = 0.4f;
         }
-        H->wheel_speed_set[i] = H->vx_set * arm_cos_f32(H->helm_angle_set[i]) + H->vy_set * arm_sin_f32(H->helm_angle_set[i]) + (2 * i - 1) * H->w_set;
         H->wheel_speed_set[i] *= H->wheel_degrade_gain[i];
 
         H->output_wheel_current[i] = PID_calc(&H->wheel_speed_pid[i], dj_motor_state[i].v, H->wheel_speed_set[i]);
-        dm_motor_state[i].dm_motor_ctrpara.pos = H->helm_angle_set[i] - A->chassis_config.helm_config[i].angle_offset;
+
+        H->output_helm_torque[i] = circle_PID_calc(&H->helm_angle_pid[i],
+                                                   dm_motor_state[i].dm_motor_feedback.pos,
+                                                   dm_motor_state[i].dm_motor_ctrpara.pos);
+
+        /*output*/
+        dm_motor_state[i].dm_motor_ctrpara.t_ff = H->output_helm_torque[i];
         dj_motor_state[i].dji_motor_ctrpara.current_set = H->output_wheel_current[i];
     }
 }

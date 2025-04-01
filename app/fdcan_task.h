@@ -5,11 +5,11 @@
 typedef enum
 {
     /* data */
-    REC_DM_LEFT = 0X005,
-    REC_DM_RIGHT = 0X006,
-    SED_WHEEL = 0X1FF, /*0x1ff control 5 6 7 8*/
-    REC_WHEEL_LEFT = 0X207,
-    REC_WHEEL_RIGHT = 0X208,
+    REC_DM_LEFT = 0X001,
+    REC_DM_RIGHT = 0X002,
+    SED_WHEEL = 0X200, /*0x1ff control 5 6 7 8*/
+    REC_WHEEL_LEFT = 0X201,
+    REC_WHEEL_RIGHT = 0X202,
 
 } fdcan1_id_t;
 

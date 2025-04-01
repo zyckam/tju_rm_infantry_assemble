@@ -5,29 +5,18 @@
 #include "dma.h"
 #include "user_lib.h"
 #include "crc_ccitt.h"
+#include "main_task.h"
 // two rs485 four motor
 
 extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
 
 __attribute__((section(".dma_buffer"), aligned(4)))
-MotorCmd_t GO_8010_send[4] =
-    {
-        {.id = 0,
-         .mode = 1,
-         .rs485_bus = &huart2},
-        {.id = 1,
-         .mode = 1,
-         .rs485_bus = &huart2},
-        {.id = 0,
-         .mode = 1,
-         .rs485_bus = &huart3},
-        {.id = 1,
-         .mode = 1,
-         .rs485_bus = &huart3},
-};
+MotorCmd_t GO_8010_send[4];
 __attribute__((section(".dma_buffer"), aligned(4)))
-uint8_t RxBuffer[2][16] = {0};
+uint8_t RxBuffer_1[16] = {0};
+__attribute__((section(".dma_buffer"), aligned(4)))
+uint8_t RxBuffer_2[16] = {0};
 MotorData_t GO_8010_recv[4] = {0};
 
 void rs485_uart_init(void)
@@ -40,13 +29,11 @@ void rs485_uart_init(void)
             GO_8010_send[i].rs485_bus = &huart2;
         else
             GO_8010_send[i].rs485_bus = &huart3;
-
-        if (i % 2 == 0)
-            GO_8010_send[i].id = 0;
-        else
-            GO_8010_send[i].id = 1;
     }
-
+    GO_8010_send[0].id = 3;
+    GO_8010_send[1].id = 4;
+    GO_8010_send[2].id = 0;
+    GO_8010_send[3].id = 2;
     __HAL_UART_CLEAR_IDLEFLAG(&huart2);
     __HAL_UART_ENABLE_IT(&huart2, UART_IT_IDLE);
 
@@ -63,15 +50,15 @@ void USART2_IRQHandler(void)
 {
     if (__HAL_UART_GET_FLAG(&huart2, UART_FLAG_IDLE))
     {
-        HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
-        if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
+        HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer_1, sizeof(RxBuffer_1));
+        if ((RxBuffer_1[2] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer_1, sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
         }
-        else if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
+        else if ((RxBuffer_1[2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer_1, sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
         }
         __HAL_UART_CLEAR_IDLEFLAG(&huart2);
@@ -83,15 +70,15 @@ void USART3_IRQHandler(void)
 {
     if (__HAL_UART_GET_FLAG(&huart3, UART_FLAG_IDLE))
     {
-        HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
-        if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
+        HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer_2, sizeof(RxBuffer_2));
+        if ((RxBuffer_2[2] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer_2, sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
         }
-        else if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+        else if ((RxBuffer_2[2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer_2, sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
         }
         __HAL_UART_CLEAR_IDLEFLAG(&huart3);
@@ -150,9 +137,13 @@ void extract_data(MotorData_t *motor_r)
         motor_r->mode = motor_r->motor_recv_data.mode.status;
         motor_r->Temp = motor_r->motor_recv_data.fbk.temp;
         motor_r->MError = motor_r->motor_recv_data.fbk.MError;
-        motor_r->W = ((float)motor_r->motor_recv_data.fbk.speed / 256.0f) * 6.28318f;
+        motor_r->W = ((float)motor_r->motor_recv_data.fbk.speed / 256.0f) * 6.28318f / REDUCTION_RATIO;
         motor_r->T = ((float)motor_r->motor_recv_data.fbk.torque) / 256.0f;
-        motor_r->Pos = 6.28318f * ((float)motor_r->motor_recv_data.fbk.pos) / 32768.0f;
+        motor_r->Pos = 6.28318f * ((float)motor_r->motor_recv_data.fbk.pos) / 32768.0f / REDUCTION_RATIO;
+        if (acv.init_state.state_init.leg_init == 1)
+        {
+            motor_r->Pos -= motor_r->init_pos_offset;
+        }
         motor_r->footForce = motor_r->motor_recv_data.fbk.force;
         motor_r->correct = 1;
         return;

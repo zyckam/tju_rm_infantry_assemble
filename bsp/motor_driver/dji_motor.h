@@ -14,11 +14,11 @@
 
 typedef struct
 {
-    int ecd;
-    int last_ecd;
-    int speed_rpm;
-    int feedback_current;
-    int temperate;
+    uint16_t ecd;
+    uint16_t last_ecd;
+    int16_t speed_rpm;
+    int16_t feedback_current;
+    uint8_t temperate;
 
 } dji_motor_feedback_t;
 

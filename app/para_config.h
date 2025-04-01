@@ -31,21 +31,21 @@
 #define LEFT_WHEEL_PID        \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.0f,           \
-        .Ki = 0.0f,           \
-        .Kd = 0.0f,           \
-        .max_out = 0.0f,      \
-        .max_iout = 0.0f,     \
+        .Kp = 200.0f,         \
+        .Ki = 1.0f,           \
+        .Kd = 0.1f,           \
+        .max_out = 1000.0f,   \
+        .max_iout = 30.0f,    \
     }
 
 #define RIGHT_WHEEL_PID       \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.0f,           \
-        .Ki = 0.0f,           \
-        .Kd = 0.0f,           \
-        .max_out = 0.0f,      \
-        .max_iout = 0.0f,     \
+        .Kp = 200.0f,         \
+        .Ki = 1.0f,           \
+        .Kd = 0.1f,           \
+        .max_out = 1000.0f,   \
+        .max_iout = 30.0f,    \
     }
 #define LEG_VERTICAL_PID      \
     {                         \
@@ -67,40 +67,23 @@
         .max_iout = 0.0f,     \
     }
 
-#define HELM_LEFT1_PID        \
+#define LEFT_HELM_PID         \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.0f,           \
-        .Ki = 0.0f,           \
-        .Kd = 0.0f,           \
-        .max_out = 0.0f,      \
-        .max_iout = 0.0f,     \
+        .Kp = 0.9f,           \
+        .Ki = 0.001f,         \
+        .Kd = 50.1f,          \
+        .max_out = 9.0f,      \
+        .max_iout = 0.01f,    \
     }
-#define HELM_RIGHT1_PID       \
+#define RIGHT_HELM_PID        \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.0f,           \
-        .Ki = 0.0f,           \
-        .Kd = 0.0f,           \
-        .max_out = 0.0f,      \
-        .max_iout = 0.0f,     \
+        .Kp = 0.9f,           \
+        .Ki = 0.001f,         \
+        .Kd = 50.1f,          \
+        .max_out = 9.0f,      \
+        .max_iout = 0.01f,    \
     }
-#define WHEEL_LEFT1_PID       \
-    {                         \
-        .mode = PID_POSITION, \
-        .Kp = 0.0f,           \
-        .Ki = 0.0f,           \
-        .Kd = 0.0f,           \
-        .max_out = 0.0f,      \
-        .max_iout = 0.0f,     \
-    }
-#define WHEEL_RIGHT1_PID      \
-    {                         \
-        .mode = PID_POSITION, \
-        .Kp = 0.0f,           \
-        .Ki = 0.0f,           \
-        .Kd = 0.0f,           \
-        .max_out = 0.0f,      \
-        .max_iout = 0.0f,     \
-    }
+
 #endif // PARA_CONFIG_H

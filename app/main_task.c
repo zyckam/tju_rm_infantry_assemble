@@ -13,12 +13,11 @@ assemble_chassis_t acv =
         .chassis_config.helm_config = {HELM_LEFT1, HELM_RIGHT1},
         .chassis_config.wheel_config = {WHEEL_LEFT1, WHEEL_RIGHT1},
         .chassis_config.chassis_para_config = {CHASSIS_PARA_CONFIG},
-        .chassis_config.pid_config.helm_pid_config = {HELM_LEFT1_PID, HELM_RIGHT1_PID},
-        .chassis_config.pid_config.wheel_pid_config = {WHEEL_LEFT1_PID, WHEEL_RIGHT1_PID},
         .leg_wheel_caculate.lqr_para = {LQR_PARA_CONFIG},
         .leg_wheel_caculate.leg_vertical_pid = {LEG_VERTICAL_PID},
         .leg_wheel_caculate.leg_roll_pid = {LEG_ROLL_PID},
         .helm_omni_state.wheel_speed_pid = {LEFT_WHEEL_PID, RIGHT_WHEEL_PID},
+        .helm_omni_state.helm_angle_pid = {LEFT_HELM_PID, RIGHT_HELM_PID},
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
 };
 
@@ -50,6 +49,10 @@ void control_init(assemble_chassis_t *A)
     A->sensor_state.ins_gyro = get_gyro_data_point();
     A->sensor_state.ins_accl = get_accel_data_point();
     A->sensor_state.tof_distance = get_tof_distance_point(TOF_ID - 1);
+}
+
+void control_data_update(assemble_chassis_t *A)
+{
 }
 void rc_mode_update(assemble_chassis_t *A)
 {
