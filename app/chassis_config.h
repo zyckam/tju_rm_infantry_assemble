@@ -94,21 +94,23 @@
 
 #define CHASSIS_PARA_CONFIG               \
     {                                     \
-        .joint1_3_forward_torque = -0.2f, \
+        .joint1_3_forward_torque = -0.1f, \
         .chassis_angle_offset = 0,        \
         .chassis_length = 0.6f,           \
         .chassis_width = 0.6f,            \
         .leg_l1_length = 0.180f,          \
-        .leg_l2_length = 0.26806f,        \
+        .leg_l2_length = 0.240f,          \
         .chassis_weight = 0,              \
+        .wheel_weight_kj = 1,             \
         .chassis_min_height = 0.15f,      \
         .chassis_max_height = 0.45f,      \
-        .chassis_offset_height = 0.20f,   \
+        .chassis_offset_height = 0.175f,  \
         .chassis_vx_max = 2.0f,           \
         .chassis_vy_max = 2.0f,           \
         .chassis_w_max = 2.5f,            \
     }
-
+// .leg_l1_length = 0.180f,
+// .leg_l2_length = 0.26806f,
 typedef struct
 {
     motor_type_t motor_type;
@@ -148,6 +150,7 @@ typedef struct
     float chassis_length;
     float chassis_width;
     float chassis_weight;
+    float wheel_weight_kj;
 
     float chassis_min_height;
     float chassis_max_height;

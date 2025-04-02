@@ -15,6 +15,7 @@ typedef enum
     WHEEL_LEG_MODE,      /*wheel leg mode*/
     SPIN_LEG_MODE,       /*wheel leg spin mode*/
     UPSTAIR_LEG_MODE,    /*wheel leg upstair*/
+    TURN_AROUND_MODE,    /*joint spin*/
     LIFT_LEG_MODE,       /*lift off mode*/
 
 } rc_mode_t;
@@ -34,6 +35,7 @@ typedef enum
 typedef struct
 {
     uint8_t leg_output : 1;
+    uint8_t turn_around : 1;
 } test_flag_t;
 /* Define the structure for initialization state */
 typedef struct

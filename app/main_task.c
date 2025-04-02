@@ -66,13 +66,24 @@ void rc_mode_update(assemble_chassis_t *A)
         }
         else if (switch_is_mid(A->rc_data->rc.s[RIGHT_CHANNEL])) // four wheel normal car
         {
-            A->rc_mode = WHEEL_NORMAL_MODE;
-            if (roller_is_down(A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL]))
-                A->rc_mode = SPIN_NORMAL_MODE;
+
+            if (A->test_flag.turn_around == 0)
+            {
+                A->rc_mode = WHEEL_NORMAL_MODE;
+                if (roller_is_down(A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL]))
+                    A->rc_mode = SPIN_NORMAL_MODE;
+            }
+            else
+            {
+                A->rc_mode = TURN_AROUND_MODE;
+            }
         }
         else if (switch_is_up(A->rc_data->rc.s[RIGHT_CHANNEL])) // wheel leg mode
         {
-            A->rc_mode = WHEEL_LEG_MODE;
+            if (A->test_flag.turn_around == 0)
+                A->rc_mode = WHEEL_LEG_MODE;
+            else
+                A->rc_mode = TURN_AROUND_MODE;
         }
         else
         {
@@ -165,6 +176,8 @@ void acv_control_set(assemble_chassis_t *A)
             A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 2;
             A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 2;
             A->leg_wheel_caculate.leg_wheel_state.w_set = PID_calc(&A->chassis_follow_pid[0], A->leg_wheel_caculate.leg_wheel_state.chassis_angle, 0);
+            A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.leg_height_set[1] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
             break;
         case SPIN_LEG_MODE:
             A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 2;

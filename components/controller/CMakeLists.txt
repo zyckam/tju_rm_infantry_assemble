@@ -11,4 +11,5 @@ target_sources(controller INTERFACE
     ./pid.c
     ./controller.c
     ./TD.c
+    ./Average_Filter.c
 )

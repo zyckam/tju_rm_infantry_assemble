@@ -102,7 +102,7 @@ void fdcan_task(void const *argument)
         unitree_motor_send_data(&GO_8010_send[LEFT_OUT_MOTOR]);
 
         taskEXIT_CRITICAL();
-        DWT_Delay(0.0003f);
+        DWT_Delay(0.0005f);
         taskENTER_CRITICAL();
         unitree_motor_send_data(&GO_8010_send[RIGHT_IN_MOTOR]);
         unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);

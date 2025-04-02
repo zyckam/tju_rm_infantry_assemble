@@ -32,6 +32,7 @@
         "bsp_remote_handler.h": "c",
         "cstdlib": "c",
         "bit": "c",
-        "new": "c"
+        "new": "c",
+        "average_filter.h": "c"
     }
 }

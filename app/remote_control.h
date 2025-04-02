@@ -3,7 +3,7 @@
   * @file       remote_control.c/h
   * @brief      ң����������ң������ͨ������SBUS��Э�鴫�䣬����DMA���䷽ʽ��ԼCPU
   *             ��Դ�����ô��ڿ����ж���������������ͬʱ�ṩһЩ��������DMA������
-  *             �ķ�ʽ��֤�Ȳ�ε��ȶ��ԡ�
+  *             �ķ�ʽ��֤�Ȳ�ε��ȶ��ԡ�?
   * @note
   * @history
   *  Version    Date            Author          Modification
@@ -41,6 +41,7 @@
 #define ROLLER_ROCKONG_CHANNEL 4
 
 #define ROCKONG_REUCTION 0.00606f // max: 4.0f
+#define ROLLER_REUCTION 0.000126f
 
 #define RC_SW_UP ((uint16_t)1)
 #define RC_SW_MID ((uint16_t)3)

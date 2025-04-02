@@ -109,9 +109,20 @@ void unitree_motor_send_data(MotorCmd_t *motor_s)
     motor_s->motor_send_data.mode.reserve = 0;
     motor_s->motor_send_data.comd.k_pos = motor_s->K_P / 25.6f * 32768.0f;
     motor_s->motor_send_data.comd.k_spd = motor_s->K_W / 25.6f * 32768.0f;
-    motor_s->motor_send_data.comd.pos_des = (motor_s->Pos + motor_s->motor_rx->init_pos_offset) / 6.28318f * 32768.0f * REDUCTION_RATIO;
-    motor_s->motor_send_data.comd.spd_des = motor_s->W / 6.28318f * 256.0f * REDUCTION_RATIO;
-    motor_s->motor_send_data.comd.tor_des = motor_s->T * 256.0f;
+
+    if (motor_s == &GO_8010_send[0])
+    {
+        motor_s->motor_send_data.comd.pos_des = (-motor_s->Pos + motor_s->motor_rx->init_pos_offset) / 6.28318f * 32768.0f * REDUCTION_RATIO;
+        motor_s->motor_send_data.comd.spd_des = -motor_s->W / 6.28318f * 256.0f * REDUCTION_RATIO;
+        motor_s->motor_send_data.comd.tor_des = -motor_s->T * 256.0f;
+    }
+    else
+    {
+        motor_s->motor_send_data.comd.pos_des = (motor_s->Pos + motor_s->motor_rx->init_pos_offset) / 6.28318f * 32768.0f * REDUCTION_RATIO;
+        motor_s->motor_send_data.comd.spd_des = motor_s->W / 6.28318f * 256.0f * REDUCTION_RATIO;
+        motor_s->motor_send_data.comd.tor_des = motor_s->T * 256.0f;
+    }
+
     motor_s->motor_send_data.CRC16 = crc_ccitt(0, (uint8_t *)&motor_s->motor_send_data, sizeof(RIS_ControlData_t) - sizeof(motor_s->motor_send_data.CRC16));
     debug_m = sizeof(motor_s->motor_send_data);
     HAL_UART_Transmit_DMA(motor_s->rs485_bus, (uint8_t *)&motor_s->motor_send_data, sizeof(motor_s->motor_send_data));
@@ -138,9 +149,20 @@ void extract_data(MotorData_t *motor_r)
         motor_r->mode = motor_r->motor_recv_data.mode.status;
         motor_r->Temp = motor_r->motor_recv_data.fbk.temp;
         motor_r->MError = motor_r->motor_recv_data.fbk.MError;
-        motor_r->W = ((float)motor_r->motor_recv_data.fbk.speed / 256.0f) * 6.28318f / REDUCTION_RATIO;
-        motor_r->T = ((float)motor_r->motor_recv_data.fbk.torque) / 256.0f;
-        motor_r->Pos = 6.28318f * ((float)motor_r->motor_recv_data.fbk.pos) / 32768.0f / REDUCTION_RATIO;
+
+        if (motor_r == &GO_8010_recv[0])
+        {
+            motor_r->W = -((float)motor_r->motor_recv_data.fbk.speed / 256.0f) * 6.28318f / REDUCTION_RATIO;
+            motor_r->T = -((float)motor_r->motor_recv_data.fbk.torque) / 256.0f;
+            motor_r->Pos = -6.28318f * ((float)motor_r->motor_recv_data.fbk.pos) / 32768.0f / REDUCTION_RATIO;
+        }
+        else
+        {
+            motor_r->W = ((float)motor_r->motor_recv_data.fbk.speed / 256.0f) * 6.28318f / REDUCTION_RATIO;
+            motor_r->T = ((float)motor_r->motor_recv_data.fbk.torque) / 256.0f;
+            motor_r->Pos = 6.28318f * ((float)motor_r->motor_recv_data.fbk.pos) / 32768.0f / REDUCTION_RATIO;
+        }
+
         if (acv.init_state.state_init.init_pos == 1)
         {
             motor_r->Pos -= motor_r->init_pos_offset;

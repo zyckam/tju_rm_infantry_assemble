@@ -4,6 +4,7 @@
 #include "task.h"
 #include "stdint.h"
 #include "pid.h"
+#include "Average_Filter.h"
 /*WHEEL_NORMAL_MODE control*/
 typedef struct
 {
@@ -48,8 +49,14 @@ typedef struct
     float chassis_height;
     float chassis_angle;
     float leg_height[2];
+
     float leg_height_set[2];
     float leg_length[2];
+    //
+    float leg_length_last[2];
+    float leg_length_v[2];
+    float leg_length_v_last[2];
+    float leg_length_acc[2];
 
     float x_set;
     float w_set;
@@ -68,6 +75,22 @@ typedef struct
     float output_joint_torque[2];
     float output_wheel_torque[2];
 } leg_wheel_state_t;
+
+typedef struct
+{
+    float joint1_pos_set[2];
+    float joint1_pos_target[2];
+    uint8_t state[2];
+} leg_wheel_turn_around_t;
+
+typedef struct
+{
+    Average_Filter_t leg_length_v[2];
+    Average_Filter_t leg_length_acc[2];
+
+    Average_Filter_t theta3_dot[2];
+    Average_Filter_t theta3_acc[2];
+} filter_user_t;
 typedef struct
 {
 
@@ -82,6 +105,8 @@ typedef struct
 
     float theta_3_last[2];
     float theta_3_dot[2];
+    float theta_3_dot_last[2];
+    float theta_3_acc[2];
     /*Êú?Á´?ÂùêÊ†á*/
     float G3_x[2];
     float G3_y[2];
@@ -96,6 +121,10 @@ typedef struct
     /*output joint torque*/
     float T1[2];
     float T2[2];
+    /*N calculate*/
+    float Pn[2];
+    float Acc_Z_Mw[2];
+    float Fn[2];
 } leg_wheel_caculate_t;
 
 void calculate_task(void const *argument);

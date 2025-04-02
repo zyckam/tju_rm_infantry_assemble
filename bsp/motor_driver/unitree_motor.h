@@ -14,7 +14,7 @@ typedef int16_t q15_t;
 #define CriticalVelocity (1.5f)
 #define CriticalTorque 0.01f
 
-#define StartupTorque_0 0.035f // 0.070f//60
+#define StartupTorque_0 0.000035f // 0.070f//60
 
 #define CHUAN_FORWARD_JOINT1_3 0.5f
 #define LEFT_OUT_MOTOR 0
