@@ -47,7 +47,7 @@ void ins_task(void const *argument)
     static uint32_t count = 0;
     const fp32 gravity[3] = {0, 0, 9.81f};
     INS_Init();
-    uint32_t system_clock = osKernelSysTick();
+    uint32_t system_clock_imu = osKernelSysTick();
     while (1)
     {
 
@@ -104,7 +104,7 @@ void ins_task(void const *argument)
         }
         count++;
         taskEXIT_CRITICAL();
-        vTaskDelayUntil(&system_clock, 1);
+        vTaskDelayUntil(&system_clock_imu, 1);
     }
 }
 

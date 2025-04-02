@@ -14,8 +14,9 @@ assemble_chassis_t acv =
         .chassis_config.wheel_config = {WHEEL_LEFT1, WHEEL_RIGHT1},
         .chassis_config.chassis_para_config = {CHASSIS_PARA_CONFIG},
         .leg_wheel_caculate.lqr_para = {LQR_PARA_CONFIG},
-        .leg_wheel_caculate.leg_vertical_pid = {LEG_VERTICAL_PID},
+        .leg_wheel_caculate.leg_vertical_pid = {LEFT_LEG_VERTICAL_PID, RIGHT_LEG_VERTICAL_PID},
         .leg_wheel_caculate.leg_roll_pid = {LEG_ROLL_PID},
+        .leg_wheel_caculate.leg_wheel_state.leg_height_set = {0.15f, 0.15f},
         .helm_omni_state.wheel_speed_pid = {LEFT_WHEEL_PID, RIGHT_WHEEL_PID},
         .helm_omni_state.helm_angle_pid = {LEFT_HELM_PID, RIGHT_HELM_PID},
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
@@ -161,13 +162,13 @@ void acv_control_set(assemble_chassis_t *A)
 
             break;
         case WHEEL_LEG_MODE:
-            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
-            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 2;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 2;
             A->leg_wheel_caculate.leg_wheel_state.w_set = PID_calc(&A->chassis_follow_pid[0], A->leg_wheel_caculate.leg_wheel_state.chassis_angle, 0);
             break;
         case SPIN_LEG_MODE:
-            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
-            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 2;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 2;
             A->leg_wheel_caculate.leg_wheel_state.w_set = 2.0f;
             break;
         case UPSTAIR_LEG_MODE:

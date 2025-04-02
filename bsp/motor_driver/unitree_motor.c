@@ -29,6 +29,7 @@ void rs485_uart_init(void)
             GO_8010_send[i].rs485_bus = &huart2;
         else
             GO_8010_send[i].rs485_bus = &huart3;
+        GO_8010_send[i].motor_rx = &GO_8010_recv[i];
     }
     GO_8010_send[0].id = 3;
     GO_8010_send[1].id = 4;
@@ -108,7 +109,7 @@ void unitree_motor_send_data(MotorCmd_t *motor_s)
     motor_s->motor_send_data.mode.reserve = 0;
     motor_s->motor_send_data.comd.k_pos = motor_s->K_P / 25.6f * 32768.0f;
     motor_s->motor_send_data.comd.k_spd = motor_s->K_W / 25.6f * 32768.0f;
-    motor_s->motor_send_data.comd.pos_des = motor_s->Pos / 6.28318f * 32768.0f * REDUCTION_RATIO;
+    motor_s->motor_send_data.comd.pos_des = (motor_s->Pos + motor_s->motor_rx->init_pos_offset) / 6.28318f * 32768.0f * REDUCTION_RATIO;
     motor_s->motor_send_data.comd.spd_des = motor_s->W / 6.28318f * 256.0f * REDUCTION_RATIO;
     motor_s->motor_send_data.comd.tor_des = motor_s->T * 256.0f;
     motor_s->motor_send_data.CRC16 = crc_ccitt(0, (uint8_t *)&motor_s->motor_send_data, sizeof(RIS_ControlData_t) - sizeof(motor_s->motor_send_data.CRC16));
@@ -140,7 +141,7 @@ void extract_data(MotorData_t *motor_r)
         motor_r->W = ((float)motor_r->motor_recv_data.fbk.speed / 256.0f) * 6.28318f / REDUCTION_RATIO;
         motor_r->T = ((float)motor_r->motor_recv_data.fbk.torque) / 256.0f;
         motor_r->Pos = 6.28318f * ((float)motor_r->motor_recv_data.fbk.pos) / 32768.0f / REDUCTION_RATIO;
-        if (acv.init_state.state_init.leg_init == 1)
+        if (acv.init_state.state_init.init_pos == 1)
         {
             motor_r->Pos -= motor_r->init_pos_offset;
         }
@@ -148,4 +149,12 @@ void extract_data(MotorData_t *motor_r)
         motor_r->correct = 1;
         return;
     }
+}
+
+float GO1_Friction_Compensation(MotorData_t *motor, float torque)
+{
+    if (fabsf(torque) > 0.03f && fabsf(torque) < 0.1f)
+        torque += StartupTorque_0 * sign(torque);
+
+    return torque;
 }

@@ -92,20 +92,21 @@
         .reduction_ratio = 14,      \
     }
 
-#define CHASSIS_PARA_CONFIG             \
-    {                                   \
-        .chassis_angle_offset = 0,      \
-        .chassis_length = 0.6f,         \
-        .chassis_width = 0.6f,          \
-        .leg_l1_length = 0.180f,        \
-        .leg_l2_length = 0.26806f,      \
-        .chassis_weight = 10,           \
-        .chassis_min_height = 0.15f,    \
-        .chassis_max_height = 0.45f,    \
-        .chassis_offset_height = 0.20f, \
-        .chassis_vx_max = 2.0f,         \
-        .chassis_vy_max = 2.0f,         \
-        .chassis_w_max = 2.5f,          \
+#define CHASSIS_PARA_CONFIG               \
+    {                                     \
+        .joint1_3_forward_torque = -0.2f, \
+        .chassis_angle_offset = 0,        \
+        .chassis_length = 0.6f,           \
+        .chassis_width = 0.6f,            \
+        .leg_l1_length = 0.180f,          \
+        .leg_l2_length = 0.26806f,        \
+        .chassis_weight = 0,              \
+        .chassis_min_height = 0.15f,      \
+        .chassis_max_height = 0.45f,      \
+        .chassis_offset_height = 0.20f,   \
+        .chassis_vx_max = 2.0f,           \
+        .chassis_vy_max = 2.0f,           \
+        .chassis_w_max = 2.5f,            \
     }
 
 typedef struct
@@ -141,6 +142,8 @@ typedef struct
 
 typedef struct
 {
+    float joint1_3_forward_torque;
+
     float chassis_angle_offset;
     float chassis_length;
     float chassis_width;

@@ -31,13 +31,18 @@ typedef enum
     WHEEL_RIGHT,
 
 } motor_data_addr_t;
-
+typedef struct
+{
+    uint8_t leg_output : 1;
+} test_flag_t;
 /* Define the structure for initialization state */
 typedef struct
 {
     struct
     {
-        uint8_t leg_init : 1;
+        uint16_t leg_init_count[4];
+        uint8_t leg_init[4];
+        uint8_t init_pos;
     } state_init;
     struct
     {
@@ -77,6 +82,7 @@ typedef struct
 typedef struct
 {
     uint8_t debug_mode;
+    test_flag_t test_flag;
     /*assemble state*/
     const RC_ctrl_t *rc_data;
     rc_mode_t rc_mode;

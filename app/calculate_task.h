@@ -73,7 +73,7 @@ typedef struct
 
     leg_wheel_state_t leg_wheel_state;
     lqr_para_t lqr_para[1];
-    pid_type_def leg_vertical_pid[1];
+    pid_type_def leg_vertical_pid[2];
     pid_type_def leg_roll_pid[1];
     /*关节角度  相�?�摆�?*/
     float theta_1[2];

@@ -139,15 +139,15 @@ void MX_FREERTOS_Init(void)
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
-  osThreadDef(fdcanTask, fdcan_task, osPriorityAboveNormal, 0, 1024);
+  osThreadDef(fdcanTask, fdcan_task, osPriorityNormal, 0, 1024);
   fdcanTaskHandle = osThreadCreate(osThread(fdcanTask), NULL);
   osThreadDef(calculateTask, calculate_task, osPriorityAboveNormal, 0, 1024);
   calculateTaskHandle = osThreadCreate(osThread(calculateTask), NULL);
-  osThreadDef(mainTask, main_task, osPriorityAboveNormal, 0, 1024);
+  osThreadDef(mainTask, main_task, osPriorityAboveNormal, 0, 512);
   mainTaskHandle = osThreadCreate(osThread(mainTask), NULL);
-  osThreadDef(insTask, ins_task, osPriorityHigh, 0, 1024);
+  osThreadDef(insTask, ins_task, osPriorityRealtime, 0, 512);
   insTaskHandle = osThreadCreate(osThread(insTask), NULL);
-  osThreadDef(refereeTask, referee_usart_task, osPriorityAboveNormal, 0, 512);
+  osThreadDef(refereeTask, referee_usart_task, osPriorityBelowNormal, 0, 512);
   refereeTaskHandle = osThreadCreate(osThread(refereeTask), NULL);
   /* USER CODE END RTOS_THREADS */
 }

@@ -47,16 +47,34 @@
         .max_out = 1000.0f,   \
         .max_iout = 30.0f,    \
     }
-#define LEG_VERTICAL_PID      \
+
+#define LEFT_LEG_VERTICAL_PID \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.0f,           \
-        .Ki = 0.0f,           \
-        .Kd = 0.0f,           \
-        .max_out = 0.0f,      \
-        .max_iout = 0.0f,     \
+        .Kp = 16.0f,          \
+        .Ki = 0.05f,          \
+        .Kd = 200.0f,         \
+        .max_out = 20.0f,     \
+        .max_iout = 0.2f,     \
+    }
+#define RIGHT_LEG_VERTICAL_PID \
+    {                          \
+        .mode = PID_POSITION,  \
+        .Kp = 20.0f,           \
+        .Ki = 0.05f,           \
+        .Kd = 200.0f,          \
+        .max_out = 20.0f,      \
+        .max_iout = 0.2f,      \
     }
 
+// {
+//     .mode = PID_POSITION,
+//     .Kp = 40.0f,
+//     .Ki = 0.05f,
+//     .Kd = 200.0f,
+//     .max_out = 20.0f,
+//     .max_iout = 0.2f,
+// }
 #define LEG_ROLL_PID          \
     {                         \
         .mode = PID_POSITION, \

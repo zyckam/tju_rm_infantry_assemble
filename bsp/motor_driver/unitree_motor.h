@@ -11,6 +11,12 @@ typedef int16_t q15_t;
 // #define RS485_TxMode2() (HAL_GPIO_WritePin(USART3_DE_GPIO_Port, USART3_DE_Pin, GPIO_PIN_SET))
 
 #define REDUCTION_RATIO 6.33f
+#define CriticalVelocity (1.5f)
+#define CriticalTorque 0.01f
+
+#define StartupTorque_0 0.035f // 0.070f//60
+
+#define CHUAN_FORWARD_JOINT1_3 0.5f
 #define LEFT_OUT_MOTOR 0
 #define LEFT_IN_MOTOR 1
 #define RIGHT_OUT_MOTOR 2
@@ -83,22 +89,6 @@ typedef struct
 } RIS_MotorData_t; // 电机返回数据     16Byte
 #pragma pack()     // 取消指定对齐，恢复缺省�?�齐
 
-/// @brief 电机指令结构�???
-typedef struct
-{
-    UART_HandleTypeDef *rs485_bus;
-    unsigned short id;   // 电机ID�???15代表广播数据�???
-    unsigned short mode; // 0:空闲 1:FOC控制 2:电机标定
-    float T;             // 期望关节的输出力�???(电机�???�???的力�???)(Nm)
-    float W;             // 期望关节速度(电机�???�???的速度)(rad/s)
-    float Pos;           // 期望关节位置(rad)
-    float K_P;           // 关节刚度系数(0-25.599)
-    float K_W;           // 关节速度系数(0-25.599)
-
-    RIS_ControlData_t motor_send_data;
-
-} MotorCmd_t;
-
 /// @brief 电机反�?�结构体
 typedef struct
 {
@@ -121,6 +111,23 @@ typedef struct
     RIS_MotorData_t motor_recv_data; // 电机接收数据结构�???
 
 } MotorData_t;
+/// @brief 电机指令结构�???
+typedef struct
+{
+    UART_HandleTypeDef *rs485_bus;
+    MotorData_t *motor_rx;
+    unsigned short id;   // 电机ID�???15代表广播数据�???
+    unsigned short mode; // 0:空闲 1:FOC控制 2:电机标定
+    float T;             // 期望关节的输出力�???(电机�???�???的力�???)(Nm)
+    float W;             // 期望关节速度(电机�???�???的速度)(rad/s)
+    float Pos;           // 期望关节位置(rad)
+    float K_P;           // 关节刚度系数(0-25.599)
+    float K_W;           // 关节速度系数(0-25.599)
+
+    RIS_ControlData_t motor_send_data;
+
+} MotorCmd_t;
+
 extern MotorCmd_t GO_8010_send[4];
 extern uint8_t RxBuffer_1[16];
 extern uint8_t RxBuffer_2[16];
@@ -128,4 +135,5 @@ extern MotorData_t GO_8010_recv[4];
 void unitree_motor_send_data(MotorCmd_t *motor_s);
 void extract_data(MotorData_t *motor_r);
 void rs485_uart_init(void);
+float GO1_Friction_Compensation(MotorData_t *motor, float torque);
 #endif
