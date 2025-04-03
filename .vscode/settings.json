@@ -33,6 +33,7 @@
         "cstdlib": "c",
         "bit": "c",
         "new": "c",
-        "average_filter.h": "c"
+        "average_filter.h": "c",
+        "robot_capability.h": "c"
     }
 }

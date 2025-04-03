@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.17)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
-string(ASCII 27 Esc)  # 定义转义字符
+string(ASCII 27 Esc)  # 定义�?义字�?
 set(R "${Esc}[0;31m")   # 红色
 set(G "${Esc}[0;32m")   # 绿色
 set(B "${Esc}[0;34m")   # 蓝色
@@ -24,7 +24,7 @@ message("${G}+++++++++++++++++++Start Build++++++++++++++++++++++${E}")
 message(STATUS "Build add: " ${B}${USER_CMAKE_FLAGS}${E})
 message(STATUS "Build project: " ${B}${CMAKE_PROJECT_NAME}${E})
 message(STATUS "Build mcu: " ${B}${MCU_TYPE}${E})
-message(STATUS "Build motor: " ${B}${ROBOT_TYPE}${E})
+message(STATUS "Build robot: " ${B}${ROBOT_TYPE}${E})
 #######################################children cmake
 add_subdirectory(cmake/stm32cubemx)
 add_subdirectory(app)

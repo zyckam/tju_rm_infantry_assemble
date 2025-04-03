@@ -18,20 +18,26 @@ float dwt_period_fdcan;
 void fdcan_task(void const *argument)
 {
 
+    bsp_fdcan_filterinit(FDCAN1_DEV);
+    bsp_fdcan_filterinit(FDCAN2_DEV);
+    bsp_fdcan_filterinit(FDCAN3_DEV);
     while (acv.init_state.device_online.rc_online == 0)
     {
-        vTaskDelay(1);
+        helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
+        helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
+        vTaskDelay(200);
     };
     rs485_uart_init();
     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer_2, sizeof(RxBuffer_2));
     HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer_1, sizeof(RxBuffer_1));
     vTaskDelay(100);
 
-    GO_8010_send[1].W = 1.2f;
-    GO_8010_send[1].K_W = 0.08f;
-    GO_8010_send[3].W = 1.2f;
-    GO_8010_send[3].K_W = 0.08f;
+    GO_8010_send[1].W = 1.4f;
+    GO_8010_send[1].K_W = 0.12f;
+    GO_8010_send[3].W = 1.4f;
+    GO_8010_send[3].K_W = 0.12f;
     /*init 200ms*/
+    vTaskDelay(300);
     while (
         // (acv.init_state.state_init.leg_init[0] == 0) ||
         (acv.init_state.state_init.leg_init[1] == 0) ||
@@ -42,11 +48,11 @@ void fdcan_task(void const *argument)
         {
             unitree_motor_send_data(&GO_8010_send[j]);
             vTaskDelay(1);
-            if (fabs(GO_8010_recv[j].W - GO_8010_send[j].W) > 0.9f)
+            if (fabs(GO_8010_recv[j].W - GO_8010_send[j].W) > 1.1f)
             {
 
                 acv.init_state.state_init.leg_init_count[j]++;
-                if (acv.init_state.state_init.leg_init_count[j] > 100)
+                if (acv.init_state.state_init.leg_init_count[j] > 50)
                 {
                     acv.init_state.state_init.leg_init[j] = 1;
                 }
@@ -67,22 +73,25 @@ void fdcan_task(void const *argument)
     for (uint8_t i = 0; i < 4; ++i)
     {
         GO_8010_recv[i].init_pos_offset /= 50;
+        GO_8010_send[i].W = 0.0f;
+        GO_8010_send[i].K_W = 0.04f;
+        unitree_motor_send_data(&GO_8010_send[i]);
+        vTaskDelay(1);
     }
     acv.init_state.state_init.init_pos = 1;
-    vTaskDelay(200);
+
     GO_8010_send[1].W = 0.0f;
-    GO_8010_send[1].K_W = 0.0f;
+    GO_8010_send[1].K_W = 0.04f;
     GO_8010_send[3].W = 0.0f;
-    GO_8010_send[3].K_W = 0.0f;
-    bsp_fdcan_filterinit(FDCAN1_DEV);
-    bsp_fdcan_filterinit(FDCAN2_DEV);
-    bsp_fdcan_filterinit(FDCAN3_DEV);
+    GO_8010_send[3].K_W = 0.04f;
+
+    vTaskDelay(200);
 
     helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
     helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
-    vTaskDelay(10);
+    vTaskDelay(1);
     uint32_t system_clock_fdcan = osKernelSysTick();
-    acv.init_state.device_online.chassis_online = 1;
+    // acv.init_state.device_online.chassis_online = 1;
     while (1)
     {
         taskENTER_CRITICAL();
@@ -108,9 +117,9 @@ void fdcan_task(void const *argument)
         unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);
 
         dj_motor_send_current(&hfdcan1, SED_WHEEL,
+                              0,
                               dj_motor_state[0].dji_motor_ctrpara.current_set,
                               dj_motor_state[1].dji_motor_ctrpara.current_set,
-                              0,
                               0);
         taskEXIT_CRITICAL();
 

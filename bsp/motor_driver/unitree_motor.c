@@ -112,7 +112,7 @@ void unitree_motor_send_data(MotorCmd_t *motor_s)
 
     if (motor_s == &GO_8010_send[0])
     {
-        motor_s->motor_send_data.comd.pos_des = (-motor_s->Pos + motor_s->motor_rx->init_pos_offset) / 6.28318f * 32768.0f * REDUCTION_RATIO;
+        motor_s->motor_send_data.comd.pos_des = (-motor_s->Pos - motor_s->motor_rx->init_pos_offset) / 6.28318f * 32768.0f * REDUCTION_RATIO;
         motor_s->motor_send_data.comd.spd_des = -motor_s->W / 6.28318f * 256.0f * REDUCTION_RATIO;
         motor_s->motor_send_data.comd.tor_des = -motor_s->T * 256.0f;
     }
@@ -126,6 +126,7 @@ void unitree_motor_send_data(MotorCmd_t *motor_s)
     motor_s->motor_send_data.CRC16 = crc_ccitt(0, (uint8_t *)&motor_s->motor_send_data, sizeof(RIS_ControlData_t) - sizeof(motor_s->motor_send_data.CRC16));
     debug_m = sizeof(motor_s->motor_send_data);
     HAL_UART_Transmit_DMA(motor_s->rs485_bus, (uint8_t *)&motor_s->motor_send_data, sizeof(motor_s->motor_send_data));
+    motor_s->motor_rx->timeout++;
 }
 
 void extract_data(MotorData_t *motor_r)
