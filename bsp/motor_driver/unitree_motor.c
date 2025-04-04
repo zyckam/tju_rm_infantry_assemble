@@ -6,10 +6,14 @@
 #include "user_lib.h"
 #include "crc_ccitt.h"
 #include "main_task.h"
+#include "bsp_dwt.h"
 // two rs485 four motor
 
 extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
+
+float go_8010_period[4];
+uint32_t go_8010_count[4];
 
 __attribute__((section(".dma_buffer"), aligned(4)))
 MotorCmd_t GO_8010_send[4];
@@ -56,11 +60,13 @@ void USART2_IRQHandler(void)
         {
             memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer_1, sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
+            go_8010_period[LEFT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_OUT_MOTOR]);
         }
         else if ((RxBuffer_1[2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
         {
             memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer_1, sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
+            go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
         }
         __HAL_UART_CLEAR_IDLEFLAG(&huart2);
     }
@@ -76,11 +82,13 @@ void USART3_IRQHandler(void)
         {
             memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer_2, sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
+            go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
         }
         else if ((RxBuffer_2[2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
         {
             memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer_2, sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
+            go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
         }
         __HAL_UART_CLEAR_IDLEFLAG(&huart3);
     }
@@ -136,6 +144,7 @@ void extract_data(MotorData_t *motor_r)
         motor_r->correct = 0;
         return;
     }
+    motor_r->timeout--;
     motor_r->calc_crc = crc_ccitt(0, (uint8_t *)&motor_r->motor_recv_data, sizeof(RIS_MotorData_t) - sizeof(motor_r->motor_recv_data.CRC16));
     if (motor_r->motor_recv_data.CRC16 != motor_r->calc_crc)
     {

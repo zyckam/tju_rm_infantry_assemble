@@ -11,10 +11,10 @@ calculate task code there
 #include "bsp_dwt.h"
 #include "user_lib.h"
 #include "Average_Filter.h"
-#define L2_INIT_ANGLE_OFFSET 1.3708f
+#define L2_INIT_ANGLE_OFFSET 1.068f
 #define L1_UP_LIMIT 0.2f
 #define L1_LOW_LIMIT 1.57f
-#define L1_UNIVERSE_OFFSET 1.47f
+#define L1_UNIVERSE_OFFSET 0.7f
 uint32_t dwt_count;
 float dwt_period;
 // filter_user_t filter_user;
@@ -39,10 +39,10 @@ void calculate_task(void const *argument)
     uint32_t system_clock_calculate = osKernelSysTick();
     while (1)
     {
-        taskENTER_CRITICAL();
+
         dwt_period = DWT_GetDeltaT(&dwt_count);
         assemble_calculate_loop(&acv);
-        taskEXIT_CRITICAL();
+
         vTaskDelayUntil(&system_clock_calculate, 1);
         vTaskDelay(1);
     }
@@ -353,7 +353,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             GO_8010_send[i * 2].Pos = 0.0f;
             GO_8010_send[i * 2].K_P = 0.0f;
-            GO_8010_send[i * 2].K_W = 0.0045f;
+            GO_8010_send[i * 2].K_W = 0.01f;
         }
         /*L2关节机械结构要求不能超过限位*/
         if (GO_8010_recv[i * 2 + 1].Pos < -L2_INIT_ANGLE_OFFSET)
@@ -366,7 +366,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             GO_8010_send[i * 2 + 1].Pos = 0.0f;
             GO_8010_send[i * 2 + 1].K_P = 0.0f;
-            GO_8010_send[i * 2 + 1].K_W = 0.05f;
+            GO_8010_send[i * 2 + 1].K_W = 0.04f;
         }
         VAL_LIMIT(GO_8010_send[i * 2].K_W, 0, 0.5f);
         VAL_LIMIT(GO_8010_send[i * 2 + 1].K_W, 0, 0.5f);
@@ -411,13 +411,13 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         // {
         GO_8010_send[i * 2 + 1].W = 0;
         GO_8010_send[i * 2 + 1].T = 0;
-        GO_8010_send[i * 2 + 1].Pos = -L2_INIT_ANGLE_OFFSET + 0.6f;
+        GO_8010_send[i * 2 + 1].Pos = -L2_INIT_ANGLE_OFFSET + 0.88f;
         GO_8010_send[i * 2 + 1].K_P = 0.3f;
         GO_8010_send[i * 2 + 1].K_W = 0.04f;
 
         GO_8010_send[i * 2].W = 0;
         GO_8010_send[i * 2].T = 0;
-        GO_8010_send[i * 2].Pos = -1.4f;
+        GO_8010_send[i * 2].Pos = -0.7f;
         GO_8010_send[i * 2].K_P = 0.2f;
         GO_8010_send[i * 2].K_W = 0.04f;
         // }
