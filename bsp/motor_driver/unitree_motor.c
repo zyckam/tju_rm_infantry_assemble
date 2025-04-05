@@ -8,9 +8,12 @@
 #include "main_task.h"
 #include "bsp_dwt.h"
 // two rs485 four motor
-
+/*
+1. 若id冲突，则rs485在逻辑分析仪上出现断断续续的数据，表现为随机进空闲中断
+*/
 extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
+extern DMA_HandleTypeDef hdma_usart2_rx;
 extern DMA_HandleTypeDef hdma_usart3_rx;
 
 float go_8010_period[4];
@@ -37,8 +40,8 @@ void rs485_uart_init(void)
     }
     GO_8010_send[0].id = 3;
     GO_8010_send[1].id = 4;
-    GO_8010_send[2].id = 0;
-    GO_8010_send[3].id = 2;
+    GO_8010_send[2].id = 3;
+    GO_8010_send[3].id = 0;
     __HAL_UART_CLEAR_IDLEFLAG(&huart2);
     __HAL_UART_ENABLE_IT(&huart2, UART_IT_IDLE);
 
@@ -56,18 +59,42 @@ void USART2_IRQHandler(void)
     if (__HAL_UART_GET_FLAG(&huart2, UART_FLAG_IDLE))
     {
         HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
+        if ((RxBuffer[0][0] == 0xfd && RxBuffer[0][1] == 0xee) || (RxBuffer[0][16] == 0xfd && RxBuffer[0][17] == 0xee))
+        {
+            if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
+                memset(&RxBuffer[0][0], 0, sizeof(RxBuffer[0]) / 2);
+                extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
+                go_8010_period[LEFT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_OUT_MOTOR]);
+            }
 
-        if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id || (RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
-        {
-            memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
-            extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
-            go_8010_period[LEFT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_OUT_MOTOR]);
+            else if ((RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer[0][16], sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
+                memset(&RxBuffer[0][16], 0, sizeof(RxBuffer[0]) / 2);
+                extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
+                go_8010_period[LEFT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_OUT_MOTOR]);
+            }
+            else if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
+                memset(&RxBuffer[0][0], 0, sizeof(RxBuffer[0]) / 2);
+                extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
+                go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
+            }
+            else if ((RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer[0][16], sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
+                memset(&RxBuffer[0][16], 0, sizeof(RxBuffer[0]) / 2);
+                extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
+                go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
+            }
         }
-        if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id || (RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
+        else
         {
-            memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
-            extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
-            go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
+            memset(&RxBuffer[0][0], 0, sizeof(RxBuffer[0]));
+            ((DMA_Stream_TypeDef *)hdma_usart2_rx.Instance)->NDTR = sizeof(RxBuffer[0]);
         }
         __HAL_UART_CLEAR_IDLEFLAG(&huart2);
     }
@@ -99,21 +126,45 @@ void USART3_IRQHandler(void)
     //     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
     // }
 
-    go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
     if (__HAL_UART_GET_FLAG(&huart3, UART_FLAG_IDLE))
     {
         __HAL_UART_CLEAR_IDLEFLAG(&huart3);
         HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
-        if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id || (RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
+        if ((RxBuffer[1][0] == 0xfd && RxBuffer[1][1] == 0xee) || (RxBuffer[1][16] == 0xfd && RxBuffer[1][17] == 0xee))
         {
-            memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
-            extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
+            if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
+                memset(&RxBuffer[1][0], 0, sizeof(RxBuffer[1]) / 2);
+                extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
+                go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
+            }
+            else if ((RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer[1][16], sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
+                memset(&RxBuffer[1][16], 0, sizeof(RxBuffer[1]) / 2);
+                extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
+                go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
+            }
+            else if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+                memset(&RxBuffer[1][0], 0, sizeof(RxBuffer[1]) / 2);
+                extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
+                go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
+            }
+            else if ((RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1][16], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+                memset(&RxBuffer[1][16], 0, sizeof(RxBuffer[1]) / 2);
+                extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
+                go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
+            }
         }
-        if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id || (RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+        else
         {
-            memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
-            extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
-            go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
+            memset(&RxBuffer[1][0], 0, sizeof(RxBuffer[1]));
+            ((DMA_Stream_TypeDef *)hdma_usart3_rx.Instance)->NDTR = sizeof(RxBuffer[1]);
         }
     }
 
@@ -180,6 +231,7 @@ void extract_data(MotorData_t *motor_r)
     }
     else
     {
+        motor_r->period_time = DWT_GetDeltaT(&motor_r->period_count);
         motor_r->motor_id = motor_r->motor_recv_data.mode.id;
         motor_r->mode = motor_r->motor_recv_data.mode.status;
         motor_r->Temp = motor_r->motor_recv_data.fbk.temp;

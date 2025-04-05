@@ -31,21 +31,21 @@
 #define LEFT_WHEEL_PID        \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 200.0f,         \
+        .Kp = 1500.0f,        \
         .Ki = 1.0f,           \
-        .Kd = 0.1f,           \
-        .max_out = 1000.0f,   \
-        .max_iout = 30.0f,    \
+        .Kd = 0.5f,           \
+        .max_out = 5000.0f,   \
+        .max_iout = 300.0f,   \
     }
 
 #define RIGHT_WHEEL_PID       \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 200.0f,         \
+        .Kp = 1500.0f,        \
         .Ki = 1.0f,           \
-        .Kd = 0.1f,           \
-        .max_out = 1000.0f,   \
-        .max_iout = 30.0f,    \
+        .Kd = 0.5f,           \
+        .max_out = 5000.0f,   \
+        .max_iout = 300.0f,   \
     }
 
 #define LEFT_LEG_VERTICAL_PID \
@@ -88,20 +88,20 @@
 #define LEFT_HELM_PID         \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.9f,           \
-        .Ki = 0.001f,         \
-        .Kd = 50.1f,          \
+        .Kp = 1.1f,           \
+        .Ki = 0.01f,          \
+        .Kd = 90.1f,          \
         .max_out = 9.0f,      \
-        .max_iout = 0.01f,    \
+        .max_iout = 0.1f,     \
     }
 #define RIGHT_HELM_PID        \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.9f,           \
-        .Ki = 0.001f,         \
-        .Kd = 50.1f,          \
+        .Kp = 1.1f,           \
+        .Ki = 0.01f,          \
+        .Kd = 90.1f,          \
         .max_out = 9.0f,      \
-        .max_iout = 0.01f,    \
+        .max_iout = 0.1f,     \
     }
 
 #endif // PARA_CONFIG_H

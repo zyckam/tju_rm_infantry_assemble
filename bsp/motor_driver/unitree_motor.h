@@ -104,7 +104,8 @@ typedef struct
     float Pos;              // 当前电机位置(rad)
     int correct;            // 接收数据�???否完�???(1完整�???0不完�???)
     int footForce;          // 足�??力传感器原�?�数�???
-
+    uint32_t period_count;
+    float period_time; // 反�?�结构体内存时间�???(ms)
     uint16_t calc_crc;
     uint32_t timeout;                // 通�??超时 数量
     uint32_t bad_msg;                // CRC校验错�?? 数量

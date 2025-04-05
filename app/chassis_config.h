@@ -80,7 +80,7 @@
         .encode_max = 8191,         \
         .wheel_radius = 0.076,      \
         .wheel_perimeter = 0.4775f, \
-        .reduction_ratio = 14,      \
+        .reduction_ratio = 19,      \
     }
 
 #define WHEEL_RIGHT1                \
@@ -89,7 +89,7 @@
         .encode_max = 8191,         \
         .wheel_radius = 0.076,      \
         .wheel_perimeter = 0.4775f, \
-        .reduction_ratio = 14,      \
+        .reduction_ratio = 19,      \
     }
 
 #define CHASSIS_PARA_CONFIG               \

@@ -388,7 +388,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
 
     A->leg_wheel_caculate.leg_wheel_state.chassis_height = (A->leg_wheel_caculate.leg_wheel_state.leg_length[0] + A->leg_wheel_caculate.leg_wheel_state.leg_length[1]) / 2;
 }
-
+float angle_diff[2] = {0};
 void helm_omni_merge_calculate(assemble_chassis_t *A)
 {
     // calculate the helm omni merge
@@ -412,7 +412,7 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         // {
         GO_8010_send[i * 2 + 1].W = 0;
         GO_8010_send[i * 2 + 1].T = 0;
-        GO_8010_send[i * 2 + 1].Pos = -L2_INIT_ANGLE_OFFSET + 0.88f;
+        GO_8010_send[i * 2 + 1].Pos = -L2_INIT_ANGLE_OFFSET + 0.98f;
         GO_8010_send[i * 2 + 1].K_P = 0.3f;
         GO_8010_send[i * 2 + 1].K_W = 0.04f;
 
@@ -422,31 +422,29 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         GO_8010_send[i * 2].K_P = 0.2f;
         GO_8010_send[i * 2].K_W = 0.04f;
         // }
-        H->helm_angle[i] = dm_motor_state[i].dm_motor_feedback.pos;
-        H->helm_angle_set[i] = cnd_s_angle_set + H->chassis_angle; // chassis angle anticlockwise is +
+        H->helm_angle_set[i] = loop_float_constrain(cnd_s_angle_set + H->chassis_angle, 0, 6.283185f); // chassis angle anticlockwise is +
+        H->helm_angle_set[i] = -H->helm_angle_set[i];
 
         dm_motor_state[i].dm_motor_ctrpara.pos = H->helm_angle_set[i];
+        H->wheel_speed_set[i] = sqrt(H->vx_set * H->vx_set + H->vy_set * H->vy_set) + (2 * i - 1) * H->w_set;
 
-        H->wheel_speed_set[i] = H->vx_set * arm_cos_f32(H->helm_angle_set[i]) + H->vy_set * arm_sin_f32(H->helm_angle_set[i]) + (2 * i - 1) * H->w_set;
-
-        if (rad_format(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos) > 3.14159f)
+        angle_diff[i] = loop_float_constrain(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos, 0, 6.283185f);
+        if (angle_diff[i] > 3.14159f / 2 && angle_diff[i] < 3.14159f * 3 / 2)
         {
-            H->helm_angle_set[i] = -H->helm_angle_set[i];
             H->wheel_speed_set[i] = -H->wheel_speed_set[i];
-            dm_motor_state[i].dm_motor_ctrpara.pos -= 3.14159f;
-        }
-        else if (rad_format(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos) < -3.14159f)
-        {
-            H->helm_angle_set[i] = -H->helm_angle_set[i];
-            H->wheel_speed_set[i] = -H->wheel_speed_set[i];
-            dm_motor_state[i].dm_motor_ctrpara.pos += 3.14159f;
+            dm_motor_state[i].dm_motor_ctrpara.pos += 3.1415926f;
         }
 
-        H->wheel_degrade_gain[i] = 1 - fabs(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos);
-        if (H->wheel_degrade_gain[i] < 0.4f)
+        if (i == 0)
         {
-            H->wheel_degrade_gain[i] = 0.4f;
+            H->wheel_speed_set[i] = -H->wheel_speed_set[i];
         }
+        H->wheel_degrade_gain[i] = 1;
+        // H->wheel_degrade_gain[i] = 1 - loop_float_constrain(dm_motor_state[i].dm_motor_ctrpara.pos - dm_motor_state[i].dm_motor_feedback.pos, 0, 0.7753f);
+        // if (H->wheel_degrade_gain[i] < 0.5f)
+        // {
+        //     H->wheel_degrade_gain[i] = 0.5f;
+        // }
         H->wheel_speed_set[i] *= H->wheel_degrade_gain[i];
 
         H->output_wheel_current[i] = PID_calc(&H->wheel_speed_pid[i], dj_motor_state[i].v, H->wheel_speed_set[i]);

@@ -23,8 +23,8 @@ void fdcan_task(void const *argument)
     bsp_fdcan_filterinit(FDCAN3_DEV);
     while (acv.init_state.device_online.rc_online == 0)
     {
-        helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
-        helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
+        // helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
+        // helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
         vTaskDelay(200);
     };
     rs485_uart_init();
@@ -32,33 +32,33 @@ void fdcan_task(void const *argument)
     HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
     vTaskDelay(100);
 
-    // GO_8010_send[1].W = 1.4f;
-    // GO_8010_send[1].K_W = 0.12f;
-    // GO_8010_send[3].W = 1.4f;
-    // GO_8010_send[3].K_W = 0.12f;
-    // /*init 200ms*/
-    // vTaskDelay(300);
-    // while (
-    //     // (acv.init_state.state_init.leg_init[0] == 0) ||
-    //     (acv.init_state.state_init.leg_init[1] == 0) ||
-    //     // (acv.init_state.state_init.leg_init[2] == 0) ||
-    //     (acv.init_state.state_init.leg_init[3] == 0))
-    // {
-    //     for (uint8_t j = 0; j < 4; ++j)
-    //     {
-    //         unitree_motor_send_data(&GO_8010_send[j]);
-    //         vTaskDelay(1);
-    //         if (fabs(GO_8010_recv[j].W - GO_8010_send[j].W) > 1.1f)
-    //         {
+    GO_8010_send[1].W = 1.4f;
+    GO_8010_send[1].K_W = 0.12f;
+    GO_8010_send[3].W = 1.4f;
+    GO_8010_send[3].K_W = 0.12f;
+    /*init 200ms*/
+    vTaskDelay(300);
+    while (
+        // (acv.init_state.state_init.leg_init[0] == 0) ||
+        (acv.init_state.state_init.leg_init[1] == 0) ||
+        // (acv.init_state.state_init.leg_init[2] == 0) ||
+        (acv.init_state.state_init.leg_init[3] == 0))
+    {
+        for (uint8_t j = 0; j < 4; ++j)
+        {
+            unitree_motor_send_data(&GO_8010_send[j]);
+            vTaskDelay(1);
+            if (fabs(GO_8010_recv[j].W - GO_8010_send[j].W) > 1.1f)
+            {
 
-    //             acv.init_state.state_init.leg_init_count[j]++;
-    //             if (acv.init_state.state_init.leg_init_count[j] > 50)
-    //             {
-    //                 acv.init_state.state_init.leg_init[j] = 1;
-    //             }
-    //         }
-    //     }
-    // }
+                acv.init_state.state_init.leg_init_count[j]++;
+                if (acv.init_state.state_init.leg_init_count[j] > 50)
+                {
+                    acv.init_state.state_init.leg_init[j] = 1;
+                }
+            }
+        }
+    }
 
     /*200ms*/
     for (uint16_t i = 0; i < 50; ++i)
@@ -78,36 +78,43 @@ void fdcan_task(void const *argument)
         unitree_motor_send_data(&GO_8010_send[i]);
         vTaskDelay(1);
     }
-    // acv.init_state.state_init.init_pos = 1;
+    acv.init_state.state_init.init_pos = 1;
 
-    // GO_8010_send[1].W = 0.0f;
-    // GO_8010_send[1].K_W = 0.02f;
-    // GO_8010_send[3].W = 0.0f;
-    // GO_8010_send[3].K_W = 0.02f;
+    GO_8010_send[1].W = 0.0f;
+    GO_8010_send[1].K_W = 0.02f;
+    GO_8010_send[3].W = 0.0f;
+    GO_8010_send[3].K_W = 0.02f;
 
     vTaskDelay(200);
 
-    helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
-    helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
-    vTaskDelay(1);
+    for (uint8_t i = 0; i < 4; ++i)
+    {
+        helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
+        vTaskDelay(2);
+        helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
+        vTaskDelay(2);
+    }
+
     uint32_t system_clock_fdcan = osKernelSysTick();
     acv.init_state.device_online.chassis_online = 1;
 
     static uint16_t rs485_send_index = 0;
+    static uint8_t dm_send_index = 0;
     while (1)
     {
 
         dwt_period_fdcan = DWT_GetDeltaT(&dwt_count_fdcan);
-        for (uint8_t i = 0; i < 2; ++i)
-        {
-            dm_mit_ctrl(dm_motor_state[i].hcan,
-                        dm_motor_state[i].id,
-                        0,
-                        0,
-                        0,
-                        0,
-                        dm_motor_state[i].dm_motor_ctrpara.t_ff);
-        }
+
+        dm_send_index = rs485_send_index % 2;
+
+        dm_mit_ctrl(dm_motor_state[dm_send_index].hcan,
+                    dm_motor_state[dm_send_index].id,
+                    0,
+                    0,
+                    0,
+                    0,
+                    dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff);
+
         /*usart3 must before usart2*/
 
         // DWT_Delay(0.0001f);
@@ -124,6 +131,22 @@ void fdcan_task(void const *argument)
         rs485_send_index++;
         if (rs485_send_index > 3)
             rs485_send_index = 0;
+
+        if ((acv.test_flag.set_helm_zero == 1))
+        {
+            for (uint8_t i = 0; i < 2; ++i)
+            {
+                dm_save_motor_zero(dm_motor_state[i].hcan, dm_motor_state[i].id, dm_motor_state[i].mode);
+            }
+            acv.test_flag.set_helm_zero = 0;
+        }
+        else if ((dm_motor_state[0].dm_motor_feedback.state >= 8) || (dm_motor_state[1].dm_motor_feedback.state >= 8))
+        {
+            dm_enable_motor_mode(dm_motor_state[0].hcan, dm_motor_state[0].id, MIT_MODE);
+            vTaskDelay(2);
+            dm_enable_motor_mode(dm_motor_state[0].hcan, dm_motor_state[0].id, MIT_MODE);
+            vTaskDelay(2);
+        }
 
         dj_motor_send_current(&hfdcan1, SED_WHEEL,
                               0,
@@ -166,11 +189,9 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             {
             case (REC_DM_LEFT):
                 dm4310_fbdata(&dm_motor_state[0].dm_motor_feedback, RxData, 8);
-                acv.helm_omni_state.helm_angle[0] = dm_motor_state[0].dm_motor_feedback.pos - acv.chassis_config.helm_config[0].angle_offset;
                 break;
             case (REC_DM_RIGHT):
                 dm4310_fbdata(&dm_motor_state[1].dm_motor_feedback, RxData, 8);
-                acv.helm_omni_state.helm_angle[1] = dm_motor_state[1].dm_motor_feedback.pos - acv.chassis_config.helm_config[1].angle_offset;
                 break;
             case (REC_WHEEL_LEFT):
                 get_dji_motor_measure(&dj_motor_state[0].dji_motor_feedback, RxData);
