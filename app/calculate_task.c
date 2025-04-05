@@ -34,16 +34,17 @@ void calculate_task(void const *argument)
     //     Average_Filter_init(&filter_user.theta3_acc[i], 30);
     //     Average_Filter_init(&filter_user.theta3_dot[i], 10);
     // }
+
     dwt_period = DWT_GetDeltaT(&dwt_count);
     vTaskDelay(1);
-    uint32_t system_clock_calculate = osKernelSysTick();
+    // uint32_t system_clock_calculate = osKernelSysTick();
     while (1)
     {
 
         dwt_period = DWT_GetDeltaT(&dwt_count);
         assemble_calculate_loop(&acv);
 
-        vTaskDelayUntil(&system_clock_calculate, 1);
+        // vTaskDelayUntil(&system_clock_calculate, 1);
         vTaskDelay(1);
     }
 }

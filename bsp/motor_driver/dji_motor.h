@@ -2,7 +2,11 @@
 #define DJI_MOTOR_H
 #include "stdint.h"
 #include "fdcan.h"
+#define CURRENT_SET_TO_REAL_I 0.0012207f
+#define REAL_I_TO_CURRENT_SET 819.2f
 
+/*19*/
+#define REAL_T_TO_REAL_I 2.8125f
 #define get_dji_motor_measure(ptr, data)                                  \
     {                                                                     \
         (ptr)->last_ecd = (ptr)->ecd;                                     \

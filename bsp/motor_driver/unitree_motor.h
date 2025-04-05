@@ -129,8 +129,7 @@ typedef struct
 } MotorCmd_t;
 
 extern MotorCmd_t GO_8010_send[4];
-extern uint8_t RxBuffer_1[16];
-extern uint8_t RxBuffer_2[16];
+extern uint8_t RxBuffer[2][32];
 extern MotorData_t GO_8010_recv[4];
 void unitree_motor_send_data(MotorCmd_t *motor_s);
 void extract_data(MotorData_t *motor_r);

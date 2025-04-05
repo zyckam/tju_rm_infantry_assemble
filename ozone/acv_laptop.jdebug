@@ -5,8 +5,8 @@
 **********************************************************************
 
 File          : D:/tjurm/tju_rm_infantry_assemble/ozone/acv_laptop.jdebug
-Created       : 31 Mar 2025 15:35
-Ozone Version : V3.24
+Created       : 5 Apr 2025 17:57
+Ozone Version : V3.38d
 */
 
 /*********************************************************************
@@ -29,7 +29,6 @@ void OnProjectLoad (void) {
   Project.SetTargetIF ("SWD");
   Project.SetTIFSpeed ("4 MHz");
   Project.AddSvdFile ("$(InstallDir)/Config/CPU/Cortex-M7F.svd");
-  Project.AddSvdFile ("$(InstallDir)/Config/Peripherals/STM32F407IG.svd");
   //
   // User settings
   //
@@ -298,6 +297,31 @@ void AfterTargetDownload (void) {
 **********************************************************************
 */
 //void OnError (void) {
+//}
+
+/*********************************************************************
+*
+*       AfterProjectLoad
+*
+* Function description
+*   After Project load routine. Optional.
+*
+**********************************************************************
+*/
+//void AfterProjectLoad (void) {
+//}
+
+/*********************************************************************
+*
+*       OnDebugStartBreakSymbolReached
+*
+* Function description
+*   Called when program execution has reached/passed
+*   the symbol to be breaked at during debug start. Optional.
+*
+**********************************************************************
+*/
+//void OnDebugStartBreakSymReached (void) {
 //}
 
 /*********************************************************************

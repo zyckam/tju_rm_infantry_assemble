@@ -11,6 +11,7 @@
 
 extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
+extern DMA_HandleTypeDef hdma_usart3_rx;
 
 float go_8010_period[4];
 uint32_t go_8010_count[4];
@@ -18,9 +19,8 @@ uint32_t go_8010_count[4];
 __attribute__((section(".dma_buffer"), aligned(4)))
 MotorCmd_t GO_8010_send[4];
 __attribute__((section(".dma_buffer"), aligned(4)))
-uint8_t RxBuffer_1[16] = {0};
-__attribute__((section(".dma_buffer"), aligned(4)))
-uint8_t RxBuffer_2[16] = {0};
+uint8_t RxBuffer[2][32] = {0};
+
 MotorData_t GO_8010_recv[4] = {0};
 
 void rs485_uart_init(void)
@@ -55,16 +55,17 @@ void USART2_IRQHandler(void)
 {
     if (__HAL_UART_GET_FLAG(&huart2, UART_FLAG_IDLE))
     {
-        HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer_1, sizeof(RxBuffer_1));
-        if ((RxBuffer_1[2] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
+        HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
+
+        if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id || (RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer_1, sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_OUT_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
             go_8010_period[LEFT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_OUT_MOTOR]);
         }
-        else if ((RxBuffer_1[2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
+        if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id || (RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer_1, sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[LEFT_IN_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
             go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
         }
@@ -75,23 +76,47 @@ void USART2_IRQHandler(void)
 
 void USART3_IRQHandler(void)
 {
+
+    /* 解决错误接受数据后无法发送的问题 */
+    // if (USART3->ISR & USART_ISR_ORE)
+    // {
+    //     __HAL_UART_CLEAR_OREFLAG(&huart3); // 清除溢出错误标志
+    //     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
+    // }
+    // else if (USART3->ISR & USART_ISR_NE)
+    // {
+    //     __HAL_UART_CLEAR_NEFLAG(&huart3); // 清除噪声错误标志
+    //     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
+    // }
+    // else if (USART3->ISR & USART_ISR_FE)
+    // {
+    //     __HAL_UART_CLEAR_FEFLAG(&huart3); // 清除帧错误标志
+    //     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
+    // }
+    // else if (USART3->ISR & USART_ISR_PE)
+    // {
+    //     __HAL_UART_CLEAR_PEFLAG(&huart3); // 清除奇偶校验错误标志
+    //     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
+    // }
+
+    go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
     if (__HAL_UART_GET_FLAG(&huart3, UART_FLAG_IDLE))
     {
-        HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer_2, sizeof(RxBuffer_2));
-        if ((RxBuffer_2[2] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
+        __HAL_UART_CLEAR_IDLEFLAG(&huart3);
+        HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
+        if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id || (RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer_2, sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_OUT_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
-            go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
         }
-        else if ((RxBuffer_2[2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+        if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id || (RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
         {
-            memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer_2, sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+            memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
             extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
             go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
         }
-        __HAL_UART_CLEAR_IDLEFLAG(&huart3);
     }
+
     HAL_UART_IRQHandler(&huart3);
 }
 

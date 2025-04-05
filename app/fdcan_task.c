@@ -28,37 +28,37 @@ void fdcan_task(void const *argument)
         vTaskDelay(200);
     };
     rs485_uart_init();
-    HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer_2, sizeof(RxBuffer_2));
-    HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer_1, sizeof(RxBuffer_1));
+    HAL_UART_Receive_IT(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
+    HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
     vTaskDelay(100);
 
-    GO_8010_send[1].W = 1.4f;
-    GO_8010_send[1].K_W = 0.12f;
-    GO_8010_send[3].W = 1.4f;
-    GO_8010_send[3].K_W = 0.12f;
-    /*init 200ms*/
-    vTaskDelay(300);
-    while (
-        // (acv.init_state.state_init.leg_init[0] == 0) ||
-        (acv.init_state.state_init.leg_init[1] == 0) ||
-        // (acv.init_state.state_init.leg_init[2] == 0) ||
-        (acv.init_state.state_init.leg_init[3] == 0))
-    {
-        for (uint8_t j = 0; j < 4; ++j)
-        {
-            unitree_motor_send_data(&GO_8010_send[j]);
-            vTaskDelay(1);
-            if (fabs(GO_8010_recv[j].W - GO_8010_send[j].W) > 1.1f)
-            {
+    // GO_8010_send[1].W = 1.4f;
+    // GO_8010_send[1].K_W = 0.12f;
+    // GO_8010_send[3].W = 1.4f;
+    // GO_8010_send[3].K_W = 0.12f;
+    // /*init 200ms*/
+    // vTaskDelay(300);
+    // while (
+    //     // (acv.init_state.state_init.leg_init[0] == 0) ||
+    //     (acv.init_state.state_init.leg_init[1] == 0) ||
+    //     // (acv.init_state.state_init.leg_init[2] == 0) ||
+    //     (acv.init_state.state_init.leg_init[3] == 0))
+    // {
+    //     for (uint8_t j = 0; j < 4; ++j)
+    //     {
+    //         unitree_motor_send_data(&GO_8010_send[j]);
+    //         vTaskDelay(1);
+    //         if (fabs(GO_8010_recv[j].W - GO_8010_send[j].W) > 1.1f)
+    //         {
 
-                acv.init_state.state_init.leg_init_count[j]++;
-                if (acv.init_state.state_init.leg_init_count[j] > 50)
-                {
-                    acv.init_state.state_init.leg_init[j] = 1;
-                }
-            }
-        }
-    }
+    //             acv.init_state.state_init.leg_init_count[j]++;
+    //             if (acv.init_state.state_init.leg_init_count[j] > 50)
+    //             {
+    //                 acv.init_state.state_init.leg_init[j] = 1;
+    //             }
+    //         }
+    //     }
+    // }
 
     /*200ms*/
     for (uint16_t i = 0; i < 50; ++i)
@@ -78,12 +78,12 @@ void fdcan_task(void const *argument)
         unitree_motor_send_data(&GO_8010_send[i]);
         vTaskDelay(1);
     }
-    acv.init_state.state_init.init_pos = 1;
+    // acv.init_state.state_init.init_pos = 1;
 
-    GO_8010_send[1].W = 0.0f;
-    GO_8010_send[1].K_W = 0.02f;
-    GO_8010_send[3].W = 0.0f;
-    GO_8010_send[3].K_W = 0.02f;
+    // GO_8010_send[1].W = 0.0f;
+    // GO_8010_send[1].K_W = 0.02f;
+    // GO_8010_send[3].W = 0.0f;
+    // GO_8010_send[3].K_W = 0.02f;
 
     vTaskDelay(200);
 
@@ -92,6 +92,8 @@ void fdcan_task(void const *argument)
     vTaskDelay(1);
     uint32_t system_clock_fdcan = osKernelSysTick();
     acv.init_state.device_online.chassis_online = 1;
+
+    static uint16_t rs485_send_index = 0;
     while (1)
     {
 
@@ -107,15 +109,21 @@ void fdcan_task(void const *argument)
                         dm_motor_state[i].dm_motor_ctrpara.t_ff);
         }
         /*usart3 must before usart2*/
-        unitree_motor_send_data(&GO_8010_send[RIGHT_OUT_MOTOR]);
-        DWT_Delay(0.0001f);
-        unitree_motor_send_data(&GO_8010_send[LEFT_OUT_MOTOR]);
 
-        DWT_Delay(0.0004f);
+        // DWT_Delay(0.0001f);
+        // // unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);
+        // // unitree_motor_send_data(&GO_8010_send[RIGHT_IN_MOTOR]);
+        // DWT_Delay(0.0004f);
 
-        unitree_motor_send_data(&GO_8010_send[RIGHT_IN_MOTOR]);
-        DWT_Delay(0.0001f);
-        unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);
+        // DWT_Delay(0.0001f);
+
+        unitree_motor_send_data(&GO_8010_send[rs485_send_index]);
+
+        // vTaskDelay(1);
+
+        rs485_send_index++;
+        if (rs485_send_index > 3)
+            rs485_send_index = 0;
 
         dj_motor_send_current(&hfdcan1, SED_WHEEL,
                               0,

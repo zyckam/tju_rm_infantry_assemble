@@ -16,7 +16,7 @@
 **
 **  Target      : STMicroelectronics STM32
 **
-**  Distribution: The file is distributed “as is,�? without any warranty
+**  Distribution: The file is distributed “as is,�? without any warranty
 **                of any kind.
 **
 *****************************************************************************
@@ -55,8 +55,8 @@ ENTRY(Reset_Handler)
 /* Highest address of the user mode stack */
 _estack = ORIGIN(DTCMRAM) + LENGTH(DTCMRAM);    /* end of RAM */
 /* Generate a link error if heap and stack don't fit into RAM */
-_Min_Heap_Size = 0x4000;      /* required amount of heap  */
-_Min_Stack_Size = 0x5000; /* required amount of stack */
+_Min_Heap_Size = 0x2000;      /* required amount of heap  */
+_Min_Stack_Size = 0x4000; /* required amount of stack */
 
 /* Specify the memory areas */
 MEMORY
@@ -82,9 +82,9 @@ SECTIONS
 
   .dma_buffer :
   {
-    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整�? */
+    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整�? */
     _sdma_buffer = .;         /* 记录DMA缓冲区起始地址 */
-    KEEP(*(.dma_buffer))      /* 保留所�?.dma_buffer段的内�?? */
+    KEEP(*(.dma_buffer))      /* 保留所�?.dma_buffer段的内�?? */
     . = ALIGN(4);
     _edma_buffer = .;         /* 记录DMA缓冲区结束地址 */
   } >RAM                      /* 分配到AXI SRAM */
