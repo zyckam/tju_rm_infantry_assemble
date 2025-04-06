@@ -284,21 +284,30 @@ void wheel_leg_calculate(assemble_chassis_t *A)
                                       cos_theta_1_2 *
                                           (GO_8010_recv[i * 2].T / L1 * cos_theta_2 + GO_8010_recv[i * 2 + 1].T / L2) +
                                       3.0f;
-        if (A->leg_wheel_caculate.Pn[0] < 1.0f)
+
+        if (A->test_flag.no_lift_test == 0)
         {
-            A->test_flag.left_lift_off = 1;
+            if (A->leg_wheel_caculate.Pn[0] < 1.0f)
+            {
+                A->test_flag.left_lift_off = 1;
+            }
+            else if (A->leg_wheel_caculate.Pn[0] > 3.0f)
+            {
+                A->test_flag.left_lift_off = 0;
+            }
+
+            if (A->leg_wheel_caculate.Pn[1] < 1.0f)
+            {
+                A->test_flag.right_lift_off = 1;
+            }
+            else if (A->leg_wheel_caculate.Pn[1] > 3.0f)
+            {
+                A->test_flag.right_lift_off = 0;
+            }
         }
-        else if (A->leg_wheel_caculate.Pn[0] > 3.0f)
+        else
         {
             A->test_flag.left_lift_off = 0;
-        }
-
-        if (A->leg_wheel_caculate.Pn[1] < 1.0f)
-        {
-            A->test_flag.right_lift_off = 1;
-        }
-        else if (A->leg_wheel_caculate.Pn[1] > 3.0f)
-        {
             A->test_flag.right_lift_off = 0;
         }
 
@@ -345,7 +354,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         /*************************************/
 
         VAL_LIMIT(A->leg_wheel_caculate.Tp[i], -0.23f, 0.23f);
-        VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i], -0.3f, 0.3f);
+        VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i], -3.3f, 3.3f);
 
         /*4. vertical calculate*/
 

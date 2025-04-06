@@ -14,4 +14,6 @@ target_sources(application INTERFACE
     ./remote_control.c
     ./fdcan_task.c
     ./referee_task.c
+    ./power_control.c
+    ./cap_msg.c
 )

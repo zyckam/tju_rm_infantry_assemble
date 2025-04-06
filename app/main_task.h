@@ -7,6 +7,7 @@
 #include "remote_control.h"
 #include "ins_task.h"
 #include "dm_motor.h"
+#include "cap_msg.h"
 typedef enum
 {
     NO_CURRENT_MODE = 0, /*no current*/
@@ -40,6 +41,7 @@ typedef struct
     uint8_t set_helm_zero : 1;
     uint8_t left_lift_off : 1;
     uint8_t right_lift_off : 1;
+    uint8_t no_lift_test : 1;
 
 } test_flag_t;
 /* Define the structure for initialization state */
@@ -91,14 +93,17 @@ typedef struct
     uint8_t debug_mode;
     test_flag_t test_flag;
     /*assemble state*/
+    const chassis_config_t chassis_config;
     const RC_ctrl_t *rc_data;
+
     rc_mode_t rc_mode;
     init_state_t init_state;
-    const chassis_config_t chassis_config;
+    cap_state_t cap_state;
     sensor_state_t sensor_state;
     /*control*/
     helm_omni_state_t helm_omni_state;
     leg_wheel_caculate_t leg_wheel_caculate;
+
     pid_type_def chassis_follow_pid[1];
 } assemble_chassis_t;
 extern assemble_chassis_t acv;

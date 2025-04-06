@@ -13,14 +13,33 @@
 #include "dji_motor.h"
 #include "unitree_motor.h"
 #include "main_task.h"
+#include "power_control.h"
+#include "cap_msg.h"
 uint32_t dwt_count_fdcan;
 float dwt_period_fdcan;
+
+typedef struct
+{
+    int16_t MotorDriveCurrent[2];
+    int16_t MotorDriveSpeed_RPS[2];
+    int16_t MotorRubberCurrent[2];
+    int16_t MotorRubberSpeed_RPS[2];
+    float MaxUserPower;
+} power_temp_var_t;
+void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2]);
+power_temp_var_t power_var = {0};
 void fdcan_task(void const *argument)
 {
-
+    power_init();
     bsp_fdcan_filterinit(FDCAN1_DEV);
     bsp_fdcan_filterinit(FDCAN2_DEV);
     bsp_fdcan_filterinit(FDCAN3_DEV);
+    acv.cap_state.cap_send_msg.can_send_id = CHASSIS_TO_CAP;
+    // for (uint16_t j = 0; j < 10000; ++j)
+    // {
+    //     CAN_cmd_cap(&acv.cap_state.cap_send_msg);
+    //     vTaskDelay(2);
+    // }
     while (acv.init_state.device_online.rc_online == 0)
     {
         // helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
@@ -99,6 +118,7 @@ void fdcan_task(void const *argument)
     acv.init_state.device_online.chassis_online = 1;
 
     static uint16_t rs485_send_index = 0;
+    static uint16_t cap_send_count = 0;
     static uint8_t dm_send_index = 0;
     while (1)
     {
@@ -115,23 +135,16 @@ void fdcan_task(void const *argument)
                     0.08f,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff);
 
-        /*usart3 must before usart2*/
-
-        // DWT_Delay(0.0001f);
-        // // unitree_motor_send_data(&GO_8010_send[LEFT_IN_MOTOR]);
-        // // unitree_motor_send_data(&GO_8010_send[RIGHT_IN_MOTOR]);
-        // DWT_Delay(0.0004f);
-
-        // DWT_Delay(0.0001f);
-
         unitree_motor_send_data(&GO_8010_send[rs485_send_index]);
-
-        // vTaskDelay(1);
-
         rs485_send_index++;
+        cap_send_count++;
         if (rs485_send_index > 3)
             rs485_send_index = 0;
-
+        if (cap_send_count > 10)
+        {
+            CAN_cmd_cap(&acv.cap_state.cap_send_msg);
+            cap_send_count = 0;
+        }
         if ((acv.test_flag.set_helm_zero == 1))
         {
             for (uint8_t i = 0; i < 2; ++i)
@@ -147,11 +160,16 @@ void fdcan_task(void const *argument)
             dm_enable_motor_mode(dm_motor_state[0].hcan, dm_motor_state[0].id, MIT_MODE);
             vTaskDelay(2);
         }
-
+        power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
+        power_control(&power_var.MotorDriveCurrent[0],
+                      &power_var.MotorDriveSpeed_RPS[0],
+                      &power_var.MotorRubberCurrent[0],
+                      &power_var.MotorRubberSpeed_RPS[0],
+                      40);
         dj_motor_send_current(&hfdcan1, SED_WHEEL,
                               0,
-                              dj_motor_state[0].dji_motor_ctrpara.current_set,
-                              dj_motor_state[1].dji_motor_ctrpara.current_set,
+                              (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio),
+                              (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * power_data.Ratio),
                               0);
 
         vTaskDelayUntil(&system_clock_fdcan, 1);
@@ -219,6 +237,16 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
         else if (hfdcan->Instance == FDCAN2)
         {
             HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &RxHeader, RxData);
+            switch (RxHeader.Identifier)
+            {
+            case (CAP_TO_CHASSIS):
+                get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
+                acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
+                break;
+
+            default:
+                break;
+            }
         }
         else if (hfdcan->Instance == FDCAN3)
         {
@@ -236,4 +264,38 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             }
         }
     }
+}
+
+void HAL_FDCAN_RxFifo1Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo1ITs)
+{
+    if ((RxFifo1ITs & FDCAN_IT_RX_FIFO1_NEW_MESSAGE) != RESET)
+    {
+        FDCAN_RxHeaderTypeDef RxHeader;
+        uint8_t RxData[8];
+        if (hfdcan->Instance == FDCAN2)
+        {
+            HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO1, &RxHeader, RxData);
+            switch (RxHeader.Identifier)
+            {
+            case (CAP_TO_CHASSIS):
+                get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
+                acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
+                break;
+
+            default:
+                break;
+            }
+        }
+    }
+}
+void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2])
+{
+    para->MotorDriveCurrent[0] = (int16_t)(dj_motor[0].dji_motor_feedback.feedback_current);
+    para->MotorDriveCurrent[1] = (int16_t)(dj_motor[1].dji_motor_feedback.feedback_current);
+    para->MotorDriveSpeed_RPS[0] = (int16_t)((float)dj_motor[0].dji_motor_feedback.speed_rpm / 60);
+    para->MotorDriveSpeed_RPS[1] = (int16_t)((float)dj_motor[1].dji_motor_feedback.speed_rpm / 60);
+    para->MotorRubberCurrent[0] = (int16_t)(dm_motor[0].dm_motor_feedback.tor / CURRENT_TO_T_4310);
+    para->MotorRubberCurrent[1] = (int16_t)(dm_motor[1].dm_motor_feedback.tor / CURRENT_TO_T_4310);
+    para->MotorRubberSpeed_RPS[0] = (int16_t)(dm_motor[0].dm_motor_feedback.vel / 2 / 3.1415926f);
+    para->MotorRubberSpeed_RPS[1] = (int16_t)(dm_motor[1].dm_motor_feedback.vel / 2 / 3.1415926f);
 }

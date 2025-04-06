@@ -6,6 +6,7 @@ total logic code there
 #include "cmsis_os.h"
 #include "para_config.h"
 #include "tof_sense.h"
+
 assemble_chassis_t acv =
     {
         .rc_mode = NO_CURRENT_MODE,
@@ -20,6 +21,7 @@ assemble_chassis_t acv =
         .helm_omni_state.wheel_speed_pid = {LEFT_WHEEL_PID, RIGHT_WHEEL_PID},
         .helm_omni_state.helm_angle_pid = {LEFT_HELM_PID, RIGHT_HELM_PID},
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
+        .test_flag.no_lift_test = 1,
 };
 
 void main_task(void const *argument)
