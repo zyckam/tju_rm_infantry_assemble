@@ -100,6 +100,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 0;
+            clear_legwheelmode_para();
         }
         break;
         /*four wheel normal car*/
@@ -107,6 +108,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            clear_legwheelmode_para();
         }
         break;
         /*spin mode normal car*/
@@ -114,6 +116,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            clear_legwheelmode_para();
         }
         break;
         /*wheel leg mode*/
@@ -121,6 +124,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            clear_mergemode_para();
         }
         break;
         /*wheel leg spin mode*/
@@ -128,6 +132,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            clear_mergemode_para();
         }
         break;
         /*wheel leg upstair*/
@@ -135,6 +140,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            clear_mergemode_para();
         }
         break;
         /*lift off mode*/

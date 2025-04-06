@@ -5,6 +5,7 @@
 #include "stdint.h"
 #include "pid.h"
 #include "Average_Filter.h"
+
 /*WHEEL_NORMAL_MODE control*/
 typedef struct
 {
@@ -128,5 +129,6 @@ typedef struct
 } leg_wheel_caculate_t;
 
 void calculate_task(void const *argument);
-
+void clear_legwheelmode_para();
+void clear_mergemode_para();
 #endif // CALCULATE_TASK_H

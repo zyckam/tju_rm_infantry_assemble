@@ -112,7 +112,7 @@ void fdcan_task(void const *argument)
                     0,
                     0,
                     0,
-                    0,
+                    0.08f,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff);
 
         /*usart3 must before usart2*/

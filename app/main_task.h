@@ -35,8 +35,12 @@ typedef enum
 typedef struct
 {
     uint8_t leg_output : 1;
+    uint8_t wheel_output : 1;
     uint8_t turn_around : 1;
     uint8_t set_helm_zero : 1;
+    uint8_t left_lift_off : 1;
+    uint8_t right_lift_off : 1;
+
 } test_flag_t;
 /* Define the structure for initialization state */
 typedef struct
