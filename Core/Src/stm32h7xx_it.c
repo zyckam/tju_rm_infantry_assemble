@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "referee_task.h"
+#include "buzzer_detect.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -77,7 +78,7 @@ extern UART_HandleTypeDef huart3;
 extern TIM_HandleTypeDef htim17;
 
 /* USER CODE BEGIN EV */
-
+extern TIM_HandleTypeDef htim12;
 /* USER CODE END EV */
 
 /******************************************************************************/
@@ -104,11 +105,12 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
-
+  buzzer_detect_init();
   /* USER CODE END HardFault_IRQn 0 */
   while (1)
   {
     /* USER CODE BEGIN W1_HardFault_IRQn 0 */
+    TIM_Set_PWM(&htim12, TIM_CHANNEL_2, 50);
     /* USER CODE END W1_HardFault_IRQn 0 */
   }
 }
@@ -346,9 +348,9 @@ void USART1_IRQHandler(void)
   /* USER CODE END USART1_IRQn 1 */
 }
 
-// /**
-//   * @brief This function handles USART2 global interrupt.
-//   */
+/**
+ * @brief This function handles USART2 global interrupt.
+ */
 // void USART2_IRQHandler(void)
 // {
 //   /* USER CODE BEGIN USART2_IRQn 0 */

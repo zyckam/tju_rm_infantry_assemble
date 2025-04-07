@@ -36,6 +36,7 @@
         "average_filter.h": "c",
         "robot_capability.h": "c",
         "power_control.h": "c",
-        "cap_msg.h": "c"
+        "cap_msg.h": "c",
+        "buzzer_detect.h": "c"
     }
 }

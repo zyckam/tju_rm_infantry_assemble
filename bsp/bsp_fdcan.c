@@ -21,6 +21,7 @@ void bsp_fdcan_filterinit(uint8_t dev_id)
 
     switch (dev_id)
     {
+#ifdef FDCAN1_DEV
     case FDCAN1_DEV:
         hfdcan1.Instance = FDCAN1;
         if (HAL_FDCAN_ConfigFilter(&hfdcan1, fdcan1_filter_config) != HAL_OK)
@@ -41,7 +42,8 @@ void bsp_fdcan_filterinit(uint8_t dev_id)
             Error_Handler();
         }
         break;
-
+#endif
+#ifdef FDCAN2_DEV
     case FDCAN2_DEV:
         hfdcan2.Instance = FDCAN2;
         if (HAL_FDCAN_ConfigFilter(&hfdcan2, fdcan2_filter_config) != HAL_OK)
@@ -62,7 +64,8 @@ void bsp_fdcan_filterinit(uint8_t dev_id)
             Error_Handler();
         }
         break;
-
+#endif
+#ifdef FDCAN3_DEV
     case FDCAN3_DEV:
         hfdcan3.Instance = FDCAN3;
         if (HAL_FDCAN_ConfigFilter(&hfdcan3, fdcan3_filter_config) != HAL_OK)
@@ -83,7 +86,7 @@ void bsp_fdcan_filterinit(uint8_t dev_id)
             Error_Handler();
         }
         break;
-
+#endif
     default:
         return;
         break;
@@ -135,30 +138,24 @@ void bsp_fdcan_send(uint8_t dev_id, uint32_t id, uint8_t *data, uint8_t len)
     case FDCAN1_DEV:
         fdcan1_tx_config[0].Identifier = id;
         fdcan1_tx_config[0].DataLength = len;
-        if (HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan1, fdcan1_tx_config, data) != HAL_OK)
-        {
-            Error_Handler();
-        }
+        HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan1, fdcan1_tx_config, data);
+
         break;
 #endif
 #ifdef FDCAN2_DEV
     case FDCAN2_DEV:
         fdcan2_tx_config[0].Identifier = id;
         fdcan2_tx_config[0].DataLength = len;
-        if (HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan2, fdcan2_tx_config, data) != HAL_OK)
-        {
-            Error_Handler();
-        }
+        HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan2, fdcan2_tx_config, data);
+
         break;
 #endif
 #ifdef FDCAN3_DEV
     case FDCAN3_DEV:
         fdcan3_tx_config[0].Identifier = id;
         fdcan3_tx_config[0].DataLength = len;
-        if (HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan3, fdcan3_tx_config, data) != HAL_OK)
-        {
-            Error_Handler();
-        }
+        HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan3, fdcan3_tx_config, data);
+
         break;
 #endif
     default:

@@ -31,6 +31,7 @@ add_subdirectory(app)
 add_subdirectory(bsp)
 add_subdirectory(bsp/motor_driver)
 add_subdirectory(bsp/referee)
+add_subdirectory(bsp/buzzer_detect)
 add_subdirectory(components/controller)
 add_subdirectory(components/devices)
 add_subdirectory(components/lib)
@@ -63,6 +64,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     algorithm
     motor_drv
     referee
+    buzzer_detect
     ${ARM_M7_MATH_LIBRARY}
 )
 

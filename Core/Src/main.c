@@ -108,6 +108,7 @@ int main(void)
   MX_USART2_UART_Init();
   MX_USART3_UART_Init();
   MX_UART5_Init();
+  MX_TIM12_Init();
   /* USER CODE BEGIN 2 */
   remote_control_init();
 

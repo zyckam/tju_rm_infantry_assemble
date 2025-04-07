@@ -6,7 +6,8 @@ total logic code there
 #include "cmsis_os.h"
 #include "para_config.h"
 #include "tof_sense.h"
-
+#include "buzzer_detect.h"
+#include "bsp_dwt.h"
 assemble_chassis_t acv =
     {
         .rc_mode = NO_CURRENT_MODE,
@@ -23,24 +24,27 @@ assemble_chassis_t acv =
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
         .test_flag.no_lift_test = 1,
 };
-
+uint32_t dwt_count_main;
+float dwt_period_main;
 void main_task(void const *argument)
 {
-
+    buzzer_detect_init();
     control_init(&acv);
     while (acv.init_state.device_online.rc_online == 0)
     {
+        dwt_period_main = DWT_GetDeltaT(&dwt_count_main);
         vTaskDelay(1);
     };
 
     uint32_t system_clock = osKernelSysTick();
     while (1)
     {
+        dwt_period_main = DWT_GetDeltaT(&dwt_count_main);
         taskENTER_CRITICAL();
         /*account to */
         rc_mode_update(&acv);
         acv_control_set(&acv);
-
+        buzzer_warning(dwt_period_main);
         taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock, 1);
     }

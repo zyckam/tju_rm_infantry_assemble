@@ -239,6 +239,12 @@ bsp_BINARY_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/build/bsp
 bsp_SOURCE_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/bsp
 
 //Value Computed by CMake
+buzzer_detect_BINARY_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/build/bsp/buzzer_detect
+
+//Value Computed by CMake
+buzzer_detect_SOURCE_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/bsp/buzzer_detect
+
+//Value Computed by CMake
 controller_BINARY_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/build/components/controller
 
 //Value Computed by CMake
@@ -384,7 +390,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=10
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=11
 //ADVANCED property for variable: CMAKE_OBJDUMP
 CMAKE_OBJDUMP-ADVANCED:INTERNAL=1
 //Platform information initialized

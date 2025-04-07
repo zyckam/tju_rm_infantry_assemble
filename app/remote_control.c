@@ -4,6 +4,7 @@
 #include "stm32h723xx.h"
 #include "usart.h"
 #include "main_task.h"
+#include "buzzer_detect.h"
 #define RC_CHANNAL_ERROR_VALUE 700
 
 extern UART_HandleTypeDef huart5;
@@ -145,7 +146,7 @@ static void sbus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl)
     {
         return;
     }
-
+    BUZZER_DETECT(RC_LOSE);
     rc_ctrl->rc.ch[0] = (sbus_buf[0] | (sbus_buf[1] << 8)) & 0x07ff;
     rc_ctrl->rc.ch[1] = ((sbus_buf[1] >> 3) | (sbus_buf[2] << 5)) & 0x07ff;
     rc_ctrl->rc.ch[2] = ((sbus_buf[2] >> 6) | (sbus_buf[3] << 2) | (sbus_buf[4] << 10)) & 0x07ff;

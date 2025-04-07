@@ -12,5 +12,4 @@ target_sources(motor_drv INTERFACE
     ./dm_motor.c
     ./unitree_motor.c
     ./crc_ccitt.c
-    ./motor_solve.c
 )

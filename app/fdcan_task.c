@@ -15,6 +15,7 @@
 #include "main_task.h"
 #include "power_control.h"
 #include "cap_msg.h"
+#include "buzzer_detect.h"
 uint32_t dwt_count_fdcan;
 float dwt_period_fdcan;
 
@@ -207,9 +208,11 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             {
             case (REC_DM_LEFT):
                 dm4310_fbdata(&dm_motor_state[0].dm_motor_feedback, RxData, 8);
+                BUZZER_DETECT(DM_LEFT_1);
                 break;
             case (REC_DM_RIGHT):
                 dm4310_fbdata(&dm_motor_state[1].dm_motor_feedback, RxData, 8);
+                BUZZER_DETECT(DM_RIGHT_1);
                 break;
             case (REC_WHEEL_LEFT):
                 get_dji_motor_measure(&dj_motor_state[0].dji_motor_feedback, RxData);
@@ -219,6 +222,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                     dj_motor_state[0].count++;
 
                 dj_motor_state[0].v = (float)dj_motor_state[0].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[0].wheel_perimeter / 19;
+                BUZZER_DETECT(DJ_LEFT_1);
                 break;
             case (REC_WHEEL_RIGHT):
                 get_dji_motor_measure(&dj_motor_state[1].dji_motor_feedback, RxData);
@@ -228,6 +232,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                     dj_motor_state[1].count++;
 
                 dj_motor_state[1].v = (float)dj_motor_state[1].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[1].wheel_perimeter / 19;
+                BUZZER_DETECT(DJ_RIGHT_1);
                 break;
 
             default:
@@ -242,6 +247,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             case (CAP_TO_CHASSIS):
                 get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
                 acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
+                BUZZER_DETECT(CAP_LOSE);
                 break;
 
             default:
@@ -266,28 +272,28 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
     }
 }
 
-void HAL_FDCAN_RxFifo1Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo1ITs)
-{
-    if ((RxFifo1ITs & FDCAN_IT_RX_FIFO1_NEW_MESSAGE) != RESET)
-    {
-        FDCAN_RxHeaderTypeDef RxHeader;
-        uint8_t RxData[8];
-        if (hfdcan->Instance == FDCAN2)
-        {
-            HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO1, &RxHeader, RxData);
-            switch (RxHeader.Identifier)
-            {
-            case (CAP_TO_CHASSIS):
-                get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
-                acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
-                break;
+// void HAL_FDCAN_RxFifo1Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo1ITs)
+// {
+//     if ((RxFifo1ITs & FDCAN_IT_RX_FIFO1_NEW_MESSAGE) != RESET)
+//     {
+//         FDCAN_RxHeaderTypeDef RxHeader;
+//         uint8_t RxData[8];
+//         if (hfdcan->Instance == FDCAN2)
+//         {
+//             HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO1, &RxHeader, RxData);
+//             switch (RxHeader.Identifier)
+//             {
+//             case (CAP_TO_CHASSIS):
+//                 get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
+//                 acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
+//                 break;
 
-            default:
-                break;
-            }
-        }
-    }
-}
+//             default:
+//                 break;
+//             }
+//         }
+//     }
+// }
 void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2])
 {
     para->MotorDriveCurrent[0] = (int16_t)(dj_motor[0].dji_motor_feedback.feedback_current);

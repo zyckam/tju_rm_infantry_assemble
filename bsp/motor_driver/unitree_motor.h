@@ -17,11 +17,11 @@ typedef int16_t q15_t;
 #define StartupTorque_0 0.000035f // 0.070f//60
 
 #define CHUAN_FORWARD_JOINT1_3 0.5f
-#define LEFT_OUT_MOTOR 0
-#define LEFT_IN_MOTOR 1
-#define RIGHT_OUT_MOTOR 2
-#define RIGHT_IN_MOTOR 3
-#pragma pack(1) // 设置内存对齐为：1字节对齐
+#define LEFT_OUT_MOTOR 0  // ����
+#define LEFT_IN_MOTOR 1   // С��
+#define RIGHT_OUT_MOTOR 2 // ����
+#define RIGHT_IN_MOTOR 3  // С��
+#pragma pack(1)           // 设置内存对齐为：1字节对齐
 /**
  * @brief 电机模式控制信息
  *

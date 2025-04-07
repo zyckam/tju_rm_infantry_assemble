@@ -2,10 +2,9 @@
 #define CHASSIS_CONFIG_H
 #include "stdint.h"
 #include "pid.h"
-#include "motor_solve.h"
+
 #define JOINT_LEFT1                 \
     {                               \
-        .motor_type = GO_8010,      \
         .encode_max = 32767,        \
         .poly_angle = 0,            \
         .min_angle = -3.14159,      \
@@ -19,7 +18,6 @@
 
 #define JOINT_LEFT2                 \
     {                               \
-        .motor_type = GO_8010,      \
         .encode_max = 32767,        \
         .poly_angle = 1,            \
         .min_angle = -3.14159,      \
@@ -32,7 +30,6 @@
     }
 #define JOINT_RIGHT1                \
     {                               \
-        .motor_type = GO_8010,      \
         .encode_max = 32767,        \
         .poly_angle = 0,            \
         .min_angle = -3.14159,      \
@@ -46,7 +43,6 @@
 
 #define JOINT_RIGHT2                \
     {                               \
-        .motor_type = GO_8010,      \
         .encode_max = 32767,        \
         .poly_angle = 1,            \
         .min_angle = -3.14159,      \
@@ -60,7 +56,6 @@
 
 #define HELM_LEFT1             \
     {                          \
-        .motor_type = DM_4310, \
         .encode_max = 16383,   \
         .angle_offset = 0,     \
         .reduction_ratio = 10, \
@@ -68,7 +63,6 @@
 
 #define HELM_RIGHT1            \
     {                          \
-        .motor_type = DM_4310, \
         .encode_max = 16383,   \
         .angle_offset = 0,     \
         .reduction_ratio = 10, \
@@ -76,7 +70,6 @@
 
 #define WHEEL_LEFT1                 \
     {                               \
-        .motor_type = DJ_3508,      \
         .encode_max = 8191,         \
         .wheel_radius = 0.076,      \
         .wheel_perimeter = 0.4775f, \
@@ -85,7 +78,6 @@
 
 #define WHEEL_RIGHT1                \
     {                               \
-        .motor_type = DJ_3508,      \
         .encode_max = 8191,         \
         .wheel_radius = 0.076,      \
         .wheel_perimeter = 0.4775f, \
@@ -113,7 +105,6 @@
 // .leg_l2_length = 0.26806f,
 typedef struct
 {
-    motor_type_t motor_type;
     uint64_t encode_max;
     uint8_t poly_angle;
     float min_angle; // after calibration
@@ -127,7 +118,6 @@ typedef struct
 
 typedef struct
 {
-    motor_type_t motor_type;
     int encode_max;
     float reduction_ratio;
     float angle_offset;
@@ -135,7 +125,6 @@ typedef struct
 
 typedef struct
 {
-    motor_type_t motor_type;
     int encode_max;
     float wheel_radius; // m
     float wheel_perimeter;
