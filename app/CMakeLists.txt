@@ -16,4 +16,5 @@ target_sources(application INTERFACE
     ./referee_task.c
     ./power_control.c
     ./cap_msg.c
+    ./observe_task.c
 )

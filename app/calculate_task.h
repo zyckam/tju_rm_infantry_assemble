@@ -5,7 +5,7 @@
 #include "stdint.h"
 #include "pid.h"
 #include "Average_Filter.h"
-
+#include "Butterworth_Filter.h"
 /*WHEEL_NORMAL_MODE control*/
 typedef struct
 {
@@ -66,6 +66,8 @@ typedef struct
 
     float x;
     float v;
+    float v_kf;
+    float acc_x_bf;
     float x_err;
     float v_err;
     float pitch_err;
@@ -86,11 +88,7 @@ typedef struct
 
 typedef struct
 {
-    Average_Filter_t leg_length_v[2];
-    Average_Filter_t leg_length_acc[2];
-
-    Average_Filter_t theta3_dot[2];
-    Average_Filter_t theta3_acc[2];
+    Butter_worth_Filter_t acc_x_bw;
 } filter_user_t;
 typedef struct
 {

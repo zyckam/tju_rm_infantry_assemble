@@ -37,6 +37,11 @@
         "robot_capability.h": "c",
         "power_control.h": "c",
         "cap_msg.h": "c",
-        "buzzer_detect.h": "c"
+        "buzzer_detect.h": "c",
+        "observe_task.h": "c",
+        "controller.h": "c",
+        "ins_task.h": "c",
+        "bsp_dwt.h": "c",
+        "butterworth_filter.h": "c"
     }
 }

@@ -17,7 +17,6 @@
 #include "BMI088driver.h"
 #include "QuaternionEKF.h"
 #include "struct_typedef.h"
-#include "Butterworth_Filter.h"
 
 #define ANGLE_X_ADDR 1
 #define ANGLE_Y_ADDR 2

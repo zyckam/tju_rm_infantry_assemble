@@ -158,7 +158,7 @@ void fdcan_task(void const *argument)
         {
             dm_enable_motor_mode(dm_motor_state[0].hcan, dm_motor_state[0].id, MIT_MODE);
             vTaskDelay(2);
-            dm_enable_motor_mode(dm_motor_state[0].hcan, dm_motor_state[0].id, MIT_MODE);
+            dm_enable_motor_mode(dm_motor_state[1].hcan, dm_motor_state[1].id, MIT_MODE);
             vTaskDelay(2);
         }
         power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);

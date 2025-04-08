@@ -11,13 +11,15 @@ calculate task code there
 #include "bsp_dwt.h"
 #include "user_lib.h"
 #include "Average_Filter.h"
+#include "observe_task.h"
+
 #define L2_INIT_ANGLE_OFFSET 1.068f
 #define L1_UP_LIMIT 0.2f
 #define L1_LOW_LIMIT 1.57f
 #define L1_UNIVERSE_OFFSET 0.48f
 uint32_t dwt_count;
 float dwt_period;
-// filter_user_t filter_user;
+filter_user_t filter_user;
 leg_wheel_turn_around_t leg_wheel_turn_around;
 extern MotorData_t GO_8010_recv[4];
 void calculate_task(void const *argument)
@@ -34,7 +36,8 @@ void calculate_task(void const *argument)
     //     Average_Filter_init(&filter_user.theta3_acc[i], 30);
     //     Average_Filter_init(&filter_user.theta3_dot[i], 10);
     // }
-
+    Butter_worth_Filter_init(&filter_user.acc_x_bw, 50, 0.001);
+    xvEstimateKF_Init(&vaEstimateKF);
     dwt_period = DWT_GetDeltaT(&dwt_count);
     vTaskDelay(1);
     // uint32_t system_clock_calculate = osKernelSysTick();
@@ -185,6 +188,10 @@ void wheel_leg_calculate(assemble_chassis_t *A)
     A->leg_wheel_caculate.leg_wheel_state.v = -((A->leg_wheel_caculate.G3_x_dot[0] + dj_motor_state[0].v) +
                                                 (A->leg_wheel_caculate.G3_x_dot[1] - dj_motor_state[1].v)) /
                                               2;
+    A->leg_wheel_caculate.leg_wheel_state.acc_x_bf = -Butter_worth_Filter_calc(&filter_user.acc_x_bw, (A->sensor_state.ins_accl[X] -
+                                                                                                       9.75f * (-arm_sin_f32(A->sensor_state.ins_angle[ANGLE_Y_ADDR]))));
+    xvEstimateKF_Update(&vaEstimateKF, A->leg_wheel_caculate.leg_wheel_state.acc_x_bf, A->leg_wheel_caculate.leg_wheel_state.v);
+    A->leg_wheel_caculate.leg_wheel_state.v_kf = vaEstimateKF.FilteredValue[0];
     if (A->test_flag.left_lift_off || A->test_flag.right_lift_off)
     {
         A->leg_wheel_caculate.leg_wheel_state.x = 0;
