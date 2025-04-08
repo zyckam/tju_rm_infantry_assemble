@@ -50,6 +50,7 @@ typedef struct
     uint16_t mode;
     FDCAN_HandleTypeDef *hcan;
     uint8_t motor_para_enable;
+    float init_pos;
     dm_motor_ctrpara_t dm_motor_ctrpara;
     dm_motor_feedback_t dm_motor_feedback;
 } dm_motor_state_t;

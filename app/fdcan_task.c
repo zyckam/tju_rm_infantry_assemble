@@ -50,14 +50,34 @@ void fdcan_task(void const *argument)
     rs485_uart_init();
     HAL_UART_Receive_IT(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
     HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
-    vTaskDelay(100);
+    vTaskDelay(1400);
+    for (uint8_t i = 0; i < 4; ++i)
+    {
+        helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
+        vTaskDelay(2);
+        helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
+        vTaskDelay(2);
+    }
+    vTaskDelay(10);
+
+    for (uint8_t i = 0; i < 2; ++i)
+    {
+
+        dm_motor_state[i].init_pos = 0;
+
+        dm_mit_ctrl(dm_motor_state[i].hcan,
+                    dm_motor_state[i].id,
+                    dm_motor_state[i].init_pos,
+                    0,
+                    1.0f,
+                    0.08f,
+                    0);
+    }
 
     GO_8010_send[1].W = 1.4f;
     GO_8010_send[1].K_W = 0.12f;
     GO_8010_send[3].W = 1.4f;
     GO_8010_send[3].K_W = 0.12f;
-    /*init 200ms*/
-    vTaskDelay(300);
     while (
         // (acv.init_state.state_init.leg_init[0] == 0) ||
         (acv.init_state.state_init.leg_init[1] == 0) ||
@@ -104,16 +124,6 @@ void fdcan_task(void const *argument)
     GO_8010_send[1].K_W = 0.02f;
     GO_8010_send[3].W = 0.0f;
     GO_8010_send[3].K_W = 0.02f;
-
-    vTaskDelay(200);
-
-    for (uint8_t i = 0; i < 4; ++i)
-    {
-        helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
-        vTaskDelay(2);
-        helm_motor_init(&dm_motor_state[1], &hfdcan1, REC_DM_RIGHT, MIT_MODE);
-        vTaskDelay(2);
-    }
 
     uint32_t system_clock_fdcan = osKernelSysTick();
     acv.init_state.device_online.chassis_online = 1;

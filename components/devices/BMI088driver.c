@@ -142,7 +142,7 @@ uint8_t BMI088_init(SPI_HandleTypeDef *bmi088_SPI, uint8_t calibrate)
 void Calibrate_MPU_Offset(IMU_Data_t *bmi088)
 {
     static float startTime;
-    static uint16_t CaliTimes = 6000; // ��Ҫ�㹻������ݲ��ܵõ���Ч��������ƫУ׼���
+    static uint16_t CaliTimes = 10000; // ��Ҫ�㹻������ݲ��ܵõ���Ч���������?У׼���?
     uint8_t buf[8] = {0, 0, 0, 0, 0, 0};
     int16_t bmi088_raw_temp;
     float gyroMax[3], gyroMin[3];
@@ -222,7 +222,7 @@ void Calibrate_MPU_Offset(IMU_Data_t *bmi088)
                 }
             }
 
-            // ���ݲ��������Ϊ�յ������ţ�������У׼
+            // ���ݲ���������?�յ������ţ�������У׼
             gNormDiff = gNormMax - gNormMin;
             for (uint8_t j = 0; j < 3; j++)
                 gyroDiff[j] = gyroMax[j] - gyroMin[j];
@@ -234,7 +234,7 @@ void Calibrate_MPU_Offset(IMU_Data_t *bmi088)
             DWT_Delay(0.0005);
         }
 
-        // ȡƽ��ֵ�õ��궨���
+        // ȡƽ��ֵ�õ��궨���?
         bmi088->gNorm /= (float)CaliTimes;
         for (uint8_t i = 0; i < 3; i++)
             bmi088->GyroOffset[i] /= (float)CaliTimes;

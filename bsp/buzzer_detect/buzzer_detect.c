@@ -12,7 +12,7 @@ buzzer_detect_t buzzer_detect =
             // (1 << GO_RIGHT_2) |
             // (1 << DJ_RIGHT_1) |
             // (1 << DM_RIGHT_1) |
-            // (1 << CAP_LOSE) |
+            (1 << CAP_LOSE) |
             // (1 << RC_LOSE) |
             (1 << REFEREE_LOSE) |
             (1 << GIMBAL_LOSE) |

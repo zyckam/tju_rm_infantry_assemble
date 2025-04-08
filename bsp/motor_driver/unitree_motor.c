@@ -37,11 +37,16 @@ void rs485_uart_init(void)
             GO_8010_send[i].rs485_bus = &huart2;
         else
             GO_8010_send[i].rs485_bus = &huart3;
+        /**************/
+        if (i == 3)
+        {
+            GO_8010_send[i].rs485_bus = &huart2;
+        }
         GO_8010_send[i].motor_rx = &GO_8010_recv[i];
     }
     GO_8010_send[0].id = 3;
     GO_8010_send[1].id = 4;
-    GO_8010_send[2].id = 3;
+    GO_8010_send[2].id = 0;
     GO_8010_send[3].id = 0;
     __HAL_UART_CLEAR_IDLEFLAG(&huart2);
     __HAL_UART_ENABLE_IT(&huart2, UART_IT_IDLE);
@@ -94,6 +99,22 @@ void USART2_IRQHandler(void)
                 extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
                 go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
                 BUZZER_DETECT(GO_LEFT_2);
+            }
+            else if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[0], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+                memset(&RxBuffer[0][0], 0, sizeof(RxBuffer[0]) / 2);
+                extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
+                go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
+                BUZZER_DETECT(GO_RIGHT_2);
+            }
+            else if ((RxBuffer[0][18] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+            {
+                memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[0][16], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+                memset(&RxBuffer[0][16], 0, sizeof(RxBuffer[0]) / 2);
+                extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
+                go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
+                BUZZER_DETECT(GO_RIGHT_2);
             }
         }
         else
@@ -153,22 +174,22 @@ void USART3_IRQHandler(void)
                 go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
                 BUZZER_DETECT(GO_RIGHT_1);
             }
-            else if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
-            {
-                memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
-                memset(&RxBuffer[1][0], 0, sizeof(RxBuffer[1]) / 2);
-                extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
-                go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
-                BUZZER_DETECT(GO_RIGHT_2);
-            }
-            else if ((RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
-            {
-                memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1][16], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
-                memset(&RxBuffer[1][16], 0, sizeof(RxBuffer[1]) / 2);
-                extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
-                go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
-                BUZZER_DETECT(GO_RIGHT_2);
-            }
+            // if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+            // {
+            //     memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+            //     memset(&RxBuffer[1][0], 0, sizeof(RxBuffer[1]) / 2);
+            //     extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
+            //     go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
+            //     BUZZER_DETECT(GO_RIGHT_2);
+            // }
+            // else if ((RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
+            // {
+            //     memcpy(&GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data, &RxBuffer[1][16], sizeof(GO_8010_recv[RIGHT_IN_MOTOR].motor_recv_data));
+            //     memset(&RxBuffer[1][16], 0, sizeof(RxBuffer[1]) / 2);
+            //     extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
+            //     go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
+            //     BUZZER_DETECT(GO_RIGHT_2);
+            // }
         }
         else
         {

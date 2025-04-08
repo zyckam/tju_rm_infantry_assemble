@@ -23,6 +23,7 @@ assemble_chassis_t acv =
         .helm_omni_state.helm_angle_pid = {LEFT_HELM_PID, RIGHT_HELM_PID},
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
         .test_flag.no_lift_test = 1,
+        .test_flag.no_gimbal_mode = 1,
 };
 uint32_t dwt_count_main;
 float dwt_period_main;
@@ -115,6 +116,7 @@ void rc_mode_update(assemble_chassis_t *A)
         {
             dm_motor_state->motor_para_enable = 1;
             clear_legwheelmode_para();
+            clear_mergemode_ramp_para();
         }
         break;
         /*spin mode normal car*/
@@ -123,6 +125,7 @@ void rc_mode_update(assemble_chassis_t *A)
         {
             dm_motor_state->motor_para_enable = 1;
             clear_legwheelmode_para();
+            clear_mergemode_ramp_para();
         }
         break;
         /*wheel leg mode*/
@@ -187,7 +190,7 @@ void acv_control_set(assemble_chassis_t *A)
         case WHEEL_LEG_MODE:
             A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 2;
             A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 2;
-            A->leg_wheel_caculate.leg_wheel_state.w_set = PID_calc(&A->chassis_follow_pid[0], A->leg_wheel_caculate.leg_wheel_state.chassis_angle, 0);
+            A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], 0);
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[1] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
             break;

@@ -6,6 +6,7 @@
 #include "pid.h"
 #include "Average_Filter.h"
 #include "Butterworth_Filter.h"
+#include "user_lib.h"
 /*WHEEL_NORMAL_MODE control*/
 typedef struct
 {
@@ -24,6 +25,8 @@ typedef struct
     pid_type_def wheel_speed_pid[2];
     pid_type_def helm_angle_pid[2];
 
+    ramp_function_source_t joint1_rp[2];
+    ramp_function_source_t joint2_rp[2];
     int16_t output_wheel_current[2];
     float output_helm_torque[2];
 } helm_omni_state_t;
@@ -128,5 +131,6 @@ typedef struct
 
 void calculate_task(void const *argument);
 void clear_legwheelmode_para();
+void clear_mergemode_ramp_para();
 void clear_mergemode_para();
 #endif // CALCULATE_TASK_H
