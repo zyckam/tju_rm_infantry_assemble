@@ -13,10 +13,10 @@ calculate task code there
 #include "Average_Filter.h"
 #include "observe_task.h"
 
-#define L2_INIT_ANGLE_OFFSET 1.068f
+#define L2_INIT_ANGLE_OFFSET 1.178f
 #define L1_UP_LIMIT 0.2f
 #define L1_LOW_LIMIT 1.57f
-#define L1_UNIVERSE_OFFSET 0.88f
+#define L1_UNIVERSE_OFFSET 0.65f
 uint32_t dwt_count;
 float dwt_period;
 filter_user_t filter_user;
@@ -38,7 +38,9 @@ void calculate_task(void const *argument)
     // }
     clear_mergemode_ramp_para();
     Butter_worth_Filter_init(&filter_user.acc_x_bw, 50, 0.001);
-
+    Butter_worth_Filter_init(&filter_user.theta3_dot_bw[0], 20, 0.001);
+    Butter_worth_Filter_init(&filter_user.theta3_dot_bw[1], 20, 0.001);
+    Butter_worth_Filter_init(&filter_user.pitch_v_bw, 10, 0.001);
     xvEstimateKF_Init(&vaEstimateKF);
     dwt_period = DWT_GetDeltaT(&dwt_count);
     vTaskDelay(1);
@@ -206,7 +208,10 @@ void wheel_leg_calculate(assemble_chassis_t *A)
     VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.x_err, -2.0f, 2.0f);
     /*向前为+*/
     A->leg_wheel_caculate.leg_wheel_state.pitch_err = 0 - A->sensor_state.ins_angle[ANGLE_Y_ADDR];
+
     A->leg_wheel_caculate.leg_wheel_state.pitch_v_err = 0 - A->sensor_state.ins_gyro[Y];
+    A->leg_wheel_caculate.leg_wheel_state.pitch_v_err_bw = Butter_worth_Filter_calc(&filter_user.pitch_v_bw, A->leg_wheel_caculate.leg_wheel_state.pitch_v_err);
+
     for (uint8_t i = 0; i < 2; ++i)
     { /*1.get  theta_3   leg_height  matrix_convert*/
         float theta_1;
@@ -252,9 +257,11 @@ void wheel_leg_calculate(assemble_chassis_t *A)
                 A->leg_wheel_caculate.theta_3[i] += 3.1415926f;
             }
         }
+
         float theta_3 = A->leg_wheel_caculate.theta_3[i];
         if (dwt_period != 0)
             A->leg_wheel_caculate.theta_3_dot[i] = (theta_3 - A->leg_wheel_caculate.theta_3_last[i]) / dwt_period;
+        A->leg_wheel_caculate.theta_3_dot_bf[i] = Butter_worth_Filter_calc(&filter_user.theta3_dot_bw[i], A->leg_wheel_caculate.theta_3_dot[i]);
         A->leg_wheel_caculate.theta_3_last[i] = A->leg_wheel_caculate.theta_3[i];
         A->leg_wheel_caculate.theta_3_acc[i] = (A->leg_wheel_caculate.theta_3_dot[i] - A->leg_wheel_caculate.theta_3_dot_last[i]) / dwt_period;
         A->leg_wheel_caculate.theta_3_dot_last[i] = A->leg_wheel_caculate.theta_3_dot[i];
@@ -262,8 +269,12 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         float sin_theta_3 = arm_sin_f32(theta_3);
         float cos_theta_3 = arm_cos_f32(theta_3);
 
-        A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] = -A->leg_wheel_caculate.leg_wheel_state.pitch_err + 0 - A->leg_wheel_caculate.theta_3[i];
-        A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] = -A->leg_wheel_caculate.leg_wheel_state.pitch_v_err + 0 - A->leg_wheel_caculate.theta_3_dot[i];
+        A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] =
+            // -A->leg_wheel_caculate.leg_wheel_state.pitch_err +
+            0 - A->leg_wheel_caculate.theta_3[i];
+        A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] =
+            // -A->leg_wheel_caculate.leg_wheel_state.pitch_v_err_bw +
+            0 - A->leg_wheel_caculate.theta_3_dot_bf[i];
 
         A->leg_wheel_caculate.leg_wheel_state.leg_length[i] = sqrtf(L1 * L1 + L2 * L2 + 2 * L1 * L2 * (sin_theta_1 * sin_theta_1_2 + cos_theta_1 * cos_theta_1_2));
         A->leg_wheel_caculate.leg_wheel_state.leg_height[i] = A->leg_wheel_caculate.leg_wheel_state.leg_length[i] * cos_theta_3;
@@ -296,20 +307,20 @@ void wheel_leg_calculate(assemble_chassis_t *A)
 
         if (A->test_flag.no_lift_test == 0)
         {
-            if (A->leg_wheel_caculate.Pn[0] < 1.0f)
+            if (A->leg_wheel_caculate.Pn[0] < 3.0f)
             {
                 A->test_flag.left_lift_off = 1;
             }
-            else if (A->leg_wheel_caculate.Pn[0] > 3.0f)
+            else if (A->leg_wheel_caculate.Pn[0] > 4.5f)
             {
                 A->test_flag.left_lift_off = 0;
             }
 
-            if (A->leg_wheel_caculate.Pn[1] < 1.0f)
+            if (A->leg_wheel_caculate.Pn[1] < 3.0f)
             {
                 A->test_flag.right_lift_off = 1;
             }
-            else if (A->leg_wheel_caculate.Pn[1] > 3.0f)
+            else if (A->leg_wheel_caculate.Pn[1] > 4.0f)
             {
                 A->test_flag.right_lift_off = 0;
             }
@@ -321,14 +332,14 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         }
 
         /*3. lqr calulate*/
-        /* k11+   k12+   k23+   k24+   k25-  k26-*/
+        /* k11-   k12-   k23+   k24+   k25-  k26-*/
         A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i] =
             // A->leg_wheel_caculate.lqr_para[0].k11 * A->leg_wheel_caculate.leg_wheel_state.x_err +
             // A->leg_wheel_caculate.lqr_para[0].k12 * A->leg_wheel_caculate.leg_wheel_state.v_err +
-            // A->leg_wheel_caculate.lqr_para[0].k13 * A->leg_wheel_caculate.leg_wheel_state.pitch_err +
-            // A->leg_wheel_caculate.lqr_para[0].k14 * A->leg_wheel_caculate.leg_wheel_state.pitch_v_err +
-            A->leg_wheel_caculate.lqr_para[0].k15 * A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] +
-            A->leg_wheel_caculate.lqr_para[0].k16 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] -
+            A->leg_wheel_caculate.lqr_para[0].k13 * A->leg_wheel_caculate.leg_wheel_state.pitch_err +
+            A->leg_wheel_caculate.lqr_para[0].k14 * A->leg_wheel_caculate.leg_wheel_state.pitch_v_err_bw +
+            // A->leg_wheel_caculate.lqr_para[0].k15 * A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] +
+            // A->leg_wheel_caculate.lqr_para[0].k16 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] -
             // A->leg_wheel_caculate.leg_wheel_state.w_set * (2 * i - 1)+
             0;
         /* k21+   k22+   k23-   k24-   k25+  k26+*/
@@ -336,9 +347,9 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             // A->leg_wheel_caculate.lqr_para[0].k21 * A->leg_wheel_caculate.leg_wheel_state.x_err +
             // A->leg_wheel_caculate.lqr_para[0].k22 * A->leg_wheel_caculate.leg_wheel_state.v_err +
             // A->leg_wheel_caculate.lqr_para[0].k23 * A->leg_wheel_caculate.leg_wheel_state.pitch_err +
-            // A->leg_wheel_caculate.lqr_para[0].k24 * A->leg_wheel_caculate.leg_wheel_state.pitch_v_err +
-            A->leg_wheel_caculate.lqr_para[0].k25 * A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] +
-            A->leg_wheel_caculate.lqr_para[0].k26 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] +
+            // A->leg_wheel_caculate.lqr_para[0].k24 * A->leg_wheel_caculate.leg_wheel_state.pitch_v_err_bw +
+            // A->leg_wheel_caculate.lqr_para[0].k25 * A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] +
+            // A->leg_wheel_caculate.lqr_para[0].k26 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] +
             0;
 
         if (i == 0 && A->test_flag.left_lift_off)
@@ -364,7 +375,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         A->leg_wheel_caculate.Tp[i] = A->leg_wheel_caculate.leg_wheel_state.output_joint_torque[i];
         /*************************************/
 
-        VAL_LIMIT(A->leg_wheel_caculate.Tp[i], -1.23f, 1.23f);
+        VAL_LIMIT(A->leg_wheel_caculate.Tp[i], -3.23f, 3.23f);
         VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i], -4.3f, 4.3f);
 
         /*4. vertical calculate*/
@@ -375,15 +386,16 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             A->leg_wheel_caculate.leg_roll_pid[0].Iout = 0;
         }
         PID_calc(&A->leg_wheel_caculate.leg_vertical_pid[i], A->leg_wheel_caculate.leg_wheel_state.leg_height[i],
-                 A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i] +
-                     (2 * i - 1) * A->leg_wheel_caculate.leg_roll_pid[0].out);
+                 A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i]
+                 //  (2 * i - 1) * A->leg_wheel_caculate.leg_roll_pid[0].out
+        );
         if (fabs(A->leg_wheel_caculate.leg_vertical_pid[i].error[0]) < 0.005f)
         {
             A->leg_wheel_caculate.leg_vertical_pid[i].Iout *= 0.95f;
         }
         A->leg_wheel_caculate.F[i] = A->chassis_config.chassis_para_config->chassis_weight + A->leg_wheel_caculate.leg_vertical_pid[i].out;
         /*************************************/
-        VAL_LIMIT(A->leg_wheel_caculate.F[i], -40.25f, 40.25f);
+        VAL_LIMIT(A->leg_wheel_caculate.F[i], -50.25f, 50.25f);
 
         /*5. calulate VMC*/
         A->leg_wheel_caculate.T1[i] = A->leg_wheel_caculate.matrix_convert[i][0] * A->leg_wheel_caculate.F[i] + A->leg_wheel_caculate.matrix_convert[i][1] * A->leg_wheel_caculate.Tp[i];
@@ -409,7 +421,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             GO_8010_send[i * 2].Pos = 0.0f;
             GO_8010_send[i * 2].K_P = 0.0f;
-            GO_8010_send[i * 2].K_W = 0.04f;
+            GO_8010_send[i * 2].K_W = 0.03f;
         }
         /*L2关节机械结构要求不能超过限位*/
         // if (GO_8010_recv[i * 2 + 1].Pos < -L2_INIT_ANGLE_OFFSET)
@@ -422,7 +434,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             GO_8010_send[i * 2 + 1].Pos = 0.0f;
             GO_8010_send[i * 2 + 1].K_P = 0.0f;
-            GO_8010_send[i * 2 + 1].K_W = 0.04f;
+            GO_8010_send[i * 2 + 1].K_W = 0.03f;
         }
         VAL_LIMIT(GO_8010_send[i * 2].K_W, 0, 0.5f);
         VAL_LIMIT(GO_8010_send[i * 2 + 1].K_W, 0, 0.5f);
@@ -483,31 +495,40 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         // if (i == 1)
         // {
         GO_8010_send[i * 2 + 1].W = 0;
-        GO_8010_send[i * 2 + 1].T = -0.05f;
-        if (GO_8010_recv[i * 2 + 1].Pos > -L2_INIT_ANGLE_OFFSET + 0.95f + 0.1f)
+        GO_8010_send[i * 2 + 1].T = -0.0f;
+        if (GO_8010_recv[i * 2 + 1].Pos > -L2_INIT_ANGLE_OFFSET + 0.9f + 0.04f)
         {
             GO_8010_send[i * 2 + 1].Pos = ramp_calc(&H->joint2_rp[i], -1.0f);
         }
-        else if (GO_8010_recv[i * 2 + 1].Pos < -L2_INIT_ANGLE_OFFSET + 0.95f - 0.1f)
+        else if (GO_8010_recv[i * 2 + 1].Pos < -L2_INIT_ANGLE_OFFSET + 0.9f - 0.04f)
         {
             GO_8010_send[i * 2 + 1].Pos = ramp_calc(&H->joint2_rp[i], 1.0f);
         }
-        GO_8010_send[i * 2 + 1].K_P = 1.7f;
-        GO_8010_send[i * 2 + 1].K_W = 0.1f;
+        else
+        {
+            GO_8010_send[i * 2 + 1].Pos = ramp_calc(&H->joint2_rp[i], 0.0f);
+            // H->joint2_rp[i].out =
+        }
+        GO_8010_send[i * 2 + 1].K_P = 2.0f;
+        GO_8010_send[i * 2 + 1].K_W = 0.07f;
 
         GO_8010_send[i * 2].W = 0;
-        GO_8010_send[i * 2].T = -0.05f;
-        if (GO_8010_recv[i * 2].Pos > -L1_UNIVERSE_OFFSET + 0.4f + 0.1f)
+        GO_8010_send[i * 2].T = -0.0f;
+        if (GO_8010_recv[i * 2].Pos > -L1_UNIVERSE_OFFSET + 0.25f + 0.04f)
         {
             GO_8010_send[i * 2].Pos = ramp_calc(&H->joint1_rp[i], -1.0f);
         }
-        else if (GO_8010_recv[i * 2].Pos < -L1_UNIVERSE_OFFSET + 0.4f - 0.1f)
+        else if (GO_8010_recv[i * 2].Pos < -L1_UNIVERSE_OFFSET + 0.25f - 0.04f)
         {
             GO_8010_send[i * 2].Pos = ramp_calc(&H->joint1_rp[i], 1.0f);
         }
+        else
+        {
+            GO_8010_send[i * 2].Pos = ramp_calc(&H->joint1_rp[i], 0.0f);
+        }
 
-        GO_8010_send[i * 2].K_P = 1.7f;
-        GO_8010_send[i * 2].K_W = 0.1f;
+        GO_8010_send[i * 2].K_P = 1.8f;
+        GO_8010_send[i * 2].K_W = 0.07f;
         // }
         H->helm_angle_set[i] = loop_float_constrain(cnd_s_angle_set + H->chassis_angle, 0, 6.283185f); // chassis angle anticlockwise is +
         H->helm_angle_set[i] = -H->helm_angle_set[i];
@@ -598,9 +619,9 @@ void clear_mergemode_ramp_para()
 {
 
     float joint1_max = -L1_UNIVERSE_OFFSET + L1_LOW_LIMIT;
-    float joint1_min = -L1_UNIVERSE_OFFSET + 0.4f;
+    float joint1_min = -L1_UNIVERSE_OFFSET - 0.4f;
     float joint2_max = 0.0f;
-    float joint2_min = -L2_INIT_ANGLE_OFFSET + 0.95f;
+    float joint2_min = -L2_INIT_ANGLE_OFFSET + 0.55f;
 
     for (uint8_t i = 0; i < 2; ++i)
     {

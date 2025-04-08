@@ -50,7 +50,7 @@ void fdcan_task(void const *argument)
     rs485_uart_init();
     HAL_UART_Receive_IT(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
     HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
-    vTaskDelay(1400);
+    vTaskDelay(1900);
     for (uint8_t i = 0; i < 4; ++i)
     {
         helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
@@ -171,16 +171,16 @@ void fdcan_task(void const *argument)
             dm_enable_motor_mode(dm_motor_state[1].hcan, dm_motor_state[1].id, MIT_MODE);
             vTaskDelay(2);
         }
-        power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
-        power_control(&power_var.MotorDriveCurrent[0],
-                      &power_var.MotorDriveSpeed_RPS[0],
-                      &power_var.MotorRubberCurrent[0],
-                      &power_var.MotorRubberSpeed_RPS[0],
-                      40);
+        // power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
+        // power_control(&power_var.MotorDriveCurrent[0],
+        //               &power_var.MotorDriveSpeed_RPS[0],
+        //               &power_var.MotorRubberCurrent[0],
+        //               &power_var.MotorRubberSpeed_RPS[0],
+        //               40);
         dj_motor_send_current(&hfdcan1, SED_WHEEL,
                               0,
-                              (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio),
-                              (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * power_data.Ratio),
+                              (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set),
+                              (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set),
                               0);
 
         vTaskDelayUntil(&system_clock_fdcan, 1);

@@ -75,6 +75,7 @@ typedef struct
     float v_err;
     float pitch_err;
     float pitch_v_err;
+    float pitch_v_err_bw;
     float alpha_err[2];
     float alpha_v_err[2];
 
@@ -92,6 +93,8 @@ typedef struct
 typedef struct
 {
     Butter_worth_Filter_t acc_x_bw;
+    Butter_worth_Filter_t theta3_dot_bw[2];
+    Butter_worth_Filter_t pitch_v_bw;
 } filter_user_t;
 typedef struct
 {
@@ -107,6 +110,7 @@ typedef struct
 
     float theta_3_last[2];
     float theta_3_dot[2];
+    float theta_3_dot_bf[2];
     float theta_3_dot_last[2];
     float theta_3_acc[2];
     /*æœ?ç«?åæ ‡*/

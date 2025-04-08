@@ -22,7 +22,7 @@ assemble_chassis_t acv =
         .helm_omni_state.wheel_speed_pid = {LEFT_WHEEL_PID, RIGHT_WHEEL_PID},
         .helm_omni_state.helm_angle_pid = {LEFT_HELM_PID, RIGHT_HELM_PID},
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
-        .test_flag.no_lift_test = 1,
+        .test_flag.no_lift_test = 0,
         .test_flag.no_gimbal_mode = 1,
 };
 uint32_t dwt_count_main;
