@@ -52,6 +52,7 @@ typedef struct
 {
     float chassis_height;
     float chassis_angle;
+    float chassis_angle_set;
     float leg_height[2];
 
     float leg_height_set[2];

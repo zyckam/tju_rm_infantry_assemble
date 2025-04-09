@@ -1,12 +1,12 @@
 # ninja log v6
-197	1008	7658323937631343	CMakeFiles/tju_rm_universe.dir/app/observe_task.c.obj	ffc162608a97fb09
-12	2402	7658292684042687	CMakeFiles/tju_rm_universe.dir/Core/Src/main.c.obj	edafb32cfe2aac87
+129	997	7659294512252165	CMakeFiles/tju_rm_universe.dir/app/observe_task.c.obj	ffc162608a97fb09
+9	1215	7659300507003314	CMakeFiles/tju_rm_universe.dir/Core/Src/main.c.obj	edafb32cfe2aac87
 9433	12306	7658292778242609	CMakeFiles/tju_rm_universe.dir/bsp/referee/CRC8_CRC16.c.obj	baa61867289afa97
 147	2632	7658292685380072	CMakeFiles/tju_rm_universe.dir/Core/Src/gpio.c.obj	2a64af4ad8dd7a43
 474	3119	7658292688651755	CMakeFiles/tju_rm_universe.dir/Core/Src/dma.c.obj	520e83a8d84b1d13
 1075	3797	7658292694672186	CMakeFiles/tju_rm_universe.dir/Core/Src/spi.c.obj	abc6fef86c305936
-9	922	7659175574534025	CMakeFiles/tju_rm_universe.dir/app/calculate_task.c.obj	c4d8df7fe540069a
-10	933	7659134010184813	CMakeFiles/tju_rm_universe.dir/Core/Src/freertos.c.obj	3caddccaf3464a62
+11	1054	7659320120927588	CMakeFiles/tju_rm_universe.dir/app/calculate_task.c.obj	c4d8df7fe540069a
+129	1218	7659300508203591	CMakeFiles/tju_rm_universe.dir/Core/Src/freertos.c.obj	3caddccaf3464a62
 1313	3971	7658292697042951	CMakeFiles/tju_rm_universe.dir/Core/Src/tim.c.obj	6684f111b3f12abc
 649	3344	7658292690411216	CMakeFiles/tju_rm_universe.dir/Core/Src/fdcan.c.obj	bd81fa95da67fd4c
 882	3610	7658292692731750	CMakeFiles/tju_rm_universe.dir/Core/Src/memorymap.c.obj	58f4e33e2bab942a
@@ -26,15 +26,15 @@
 2632	5391	7658292710237915	CMakeFiles/tju_rm_universe.dir/Core/Src/syscalls.c.obj	7cd031f428729075
 11315	14183	7658292797072946	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj	ccaea6494cb489f8
 2879	5613	7658292712708488	CMakeFiles/tju_rm_universe.dir/startup_stm32h723xx.s.obj	3037bdc30dd43036
-11	886	7659176552266429	CMakeFiles/tju_rm_universe.dir/app/main_task.c.obj	599b29ae45a87e58
+12	879	7659318231247983	CMakeFiles/tju_rm_universe.dir/app/main_task.c.obj	599b29ae45a87e58
 8299	11087	7658292766908169	CMakeFiles/tju_rm_universe.dir/components/algorithm/Butterworth_Filter.c.obj	493039793935fe28
 3611	6249	7658292720031613	CMakeFiles/tju_rm_universe.dir/app/ins_task.c.obj	c9493659700d9b74
 8508	11315	7658292769003437	CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/dji_motor.c.obj	fc509655b781dc53
-373	1358	7659134013816189	CMakeFiles/tju_rm_universe.dir/app/remote_control.c.obj	bedc0d311d37607c
+605	1721	7659300512964709	CMakeFiles/tju_rm_universe.dir/app/remote_control.c.obj	bedc0d311d37607c
 6250	9032	7658292746415705	CMakeFiles/tju_rm_universe.dir/bsp/bsp_fdcan.c.obj	b0680364d8f43be2
 9916	12749	7658292783073877	CMakeFiles/tju_rm_universe.dir/bsp/referee/referee.c.obj	e4e3a93859edefd
 11729	14677	7658292801203268	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c.obj	eb2469376e1537c5
-520	1484	7659134015285959	CMakeFiles/tju_rm_universe.dir/app/fdcan_task.c.obj	471b008407618625
+807	1900	7659300514986412	CMakeFiles/tju_rm_universe.dir/app/fdcan_task.c.obj	471b008407618625
 7392	10159	7658292757839100	CMakeFiles/tju_rm_universe.dir/components/devices/tof_sense.c.obj	82a383d346f796d1
 4369	7159	7658292727603665	CMakeFiles/tju_rm_universe.dir/app/power_control.c.obj	4211023cd7589fe6
 4698	7392	7658292730903021	CMakeFiles/tju_rm_universe.dir/app/cap_msg.c.obj	f21f3cc444e01f94
@@ -46,7 +46,7 @@
 6034	8799	7658292744257286	CMakeFiles/tju_rm_universe.dir/bsp/bsp_dwt.c.obj	3e92042e8f4c0b4d
 17436	18601	7658292858279821	cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj	8001b5235d16e24a
 6554	9233	7658292749466401	CMakeFiles/tju_rm_universe.dir/bsp/bsp_PWM.c.obj	baf3b6e656b0adcd
-10159	13016	7658292785504972	CMakeFiles/tju_rm_universe.dir/bsp/buzzer_detect/buzzer_detect.c.obj	3475f5db07114d0a
+9	724	7659188528023226	CMakeFiles/tju_rm_universe.dir/bsp/buzzer_detect/buzzer_detect.c.obj	3475f5db07114d0a
 6740	9433	7658292751326831	CMakeFiles/tju_rm_universe.dir/bsp/bsp_rc.c.obj	fcea692b7bf0cfff
 11527	14448	7658292799195299	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj	67efa575a3ccda98
 6941	9683	7658292753327282	CMakeFiles/tju_rm_universe.dir/components/devices/BMI088driver.c.obj	374c5aaf6635088d
@@ -57,7 +57,7 @@
 8076	10811	7658292764679109	CMakeFiles/tju_rm_universe.dir/components/algorithm/kalman_filter.c.obj	6c7c884310c42720
 8800	11527	7658292771911164	CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/dm_motor.c.obj	dc86c192a62ec499
 10811	13689	7658292792030394	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj	83de801f1eac9acd
-703	1605	7659134017116374	CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/unitree_motor.c.obj	7eda2a34198e297e
+1049	2066	7659300517406958	CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/unitree_motor.c.obj	7eda2a34198e297e
 9233	11943	7658292776252974	CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/crc_ccitt.c.obj	cd2b4068426906ef
 13474	16386	7658292818656470	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c.obj	717ec7fc259ef9f9
 9683	12522	7658292780756600	CMakeFiles/tju_rm_universe.dir/bsp/referee/fifo.c.obj	93b93359b83479f4
@@ -80,6 +80,6 @@
 17637	18603	7658292860290264	cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj	569e05e7b04a9fd8
 17858	18834	7658292862500775	cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj	77b805b44b5630ef
 18094	18937	7658292864861306	cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj	d797750b62da82d4
-887	2390	7659176561028407	tju_rm_universe.elf	5f1fe85bb81837c9
-11	859	7659176865130200	CMakeFiles/tju_rm_universe.dir/app/main_task.c.obj	599b29ae45a87e58
-861	2251	7659176873622341	tju_rm_universe.elf	5f1fe85bb81837c9
+1056	2543	7659320131379455	tju_rm_universe.elf	5f1fe85bb81837c9
+10	1023	7659321267154303	CMakeFiles/tju_rm_universe.dir/app/calculate_task.c.obj	c4d8df7fe540069a
+1025	2465	7659321277296831	tju_rm_universe.elf	5f1fe85bb81837c9

@@ -14,7 +14,7 @@ typedef int16_t q15_t;
 #define CriticalVelocity (1.5f)
 #define CriticalTorque 0.01f
 
-#define StartupTorque_0 0.000005f // 0.070f//60
+#define StartupTorque 0.000005f // 0.070f//60
 
 #define CHUAN_FORWARD_JOINT1_3 0.5f
 #define LEFT_OUT_MOTOR 0  // ¥ÛÕ»
@@ -135,5 +135,5 @@ extern MotorData_t GO_8010_recv[4];
 void unitree_motor_send_data(MotorCmd_t *motor_s);
 void extract_data(MotorData_t *motor_r);
 void rs485_uart_init(void);
-float GO1_Friction_Compensation(MotorData_t *motor, float torque);
+float Joint_Friction_Compensation(float torque, float forward_torque);
 #endif

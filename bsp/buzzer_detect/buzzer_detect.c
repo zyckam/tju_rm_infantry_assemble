@@ -3,7 +3,7 @@
 #include "user_lib.h"
 buzzer_detect_t buzzer_detect =
     {
-        .loudness = 0.045f,
+        .loudness = 0.06f,
         .white_list =
             (1 << GO_RIGHT_1) |
             (1 << DJ_LEFT_1) |

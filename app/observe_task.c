@@ -28,7 +28,7 @@ float vaEstimateKF_P[4] = {10.0f, 0.0f,
 float vaEstimateKF_Q[4] = {0.018f, 0.0f,
                            0.0f, 4.0f}; // Q矩阵初始值
 /*测量噪声协方差，哪个越大，越不信任哪个，主要调这个*/
-float vaEstimateKF_R[4] = {50.0f, 0.0f,
+float vaEstimateKF_R[4] = {800.0f, 0.0f,
                            0.0f, 400.0f};
 // float vaEstimateKF_R[4] = {500.0f, 0.0f,
 //                            0.0f, 400.0f};

@@ -16,7 +16,8 @@ calculate task code there
 #define L2_INIT_ANGLE_OFFSET 1.178f
 #define L1_UP_LIMIT 0.2f
 #define L1_LOW_LIMIT 1.57f
-#define L1_UNIVERSE_OFFSET 0.76f
+/*越大越往后*/
+#define L1_UNIVERSE_OFFSET 0.83f
 uint32_t dwt_count;
 float dwt_period;
 filter_user_t filter_user;
@@ -390,7 +391,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             A->leg_wheel_caculate.leg_roll_pid[0].Iout = 0;
         }
-        PID_calc(&A->leg_wheel_caculate.leg_vertical_pid[i], A->leg_wheel_caculate.leg_wheel_state.leg_length[i],
+        PID_calc(&A->leg_wheel_caculate.leg_vertical_pid[i], A->leg_wheel_caculate.leg_wheel_state.leg_height[i],
                  A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i]
                  //  (2 * i - 1) * A->leg_wheel_caculate.leg_roll_pid[0].out
         );
@@ -426,7 +427,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             GO_8010_send[i * 2].Pos = 0.0f;
             GO_8010_send[i * 2].K_P = 0.0f;
-            GO_8010_send[i * 2].K_W = 0.1f;
+            GO_8010_send[i * 2].K_W = 0.09f;
         }
         /*L2关节机械结构要求不能超过限位*/
         // if (GO_8010_recv[i * 2 + 1].Pos < -L2_INIT_ANGLE_OFFSET)
@@ -439,7 +440,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             GO_8010_send[i * 2 + 1].Pos = 0.0f;
             GO_8010_send[i * 2 + 1].K_P = 0.0f;
-            GO_8010_send[i * 2 + 1].K_W = 0.12f;
+            GO_8010_send[i * 2 + 1].K_W = 0.06f;
         }
         VAL_LIMIT(GO_8010_send[i * 2].K_W, 0, 0.5f);
         VAL_LIMIT(GO_8010_send[i * 2 + 1].K_W, 0, 0.5f);
@@ -450,10 +451,11 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             // GO_8010_send[1].T = A->leg_wheel_caculate.T2[0];
 
             if (A->leg_wheel_caculate.theta_1[i] > -0.4f)
-                GO_8010_send[2 * i].T = A->chassis_config.chassis_para_config->joint1_3_forward_torque * (A->leg_wheel_caculate.theta_1[i] * 2.5f + 1.0f) + GO1_Friction_Compensation(&GO_8010_recv[2 * i], A->leg_wheel_caculate.T1[i]);
+                GO_8010_send[2 * i].T = A->chassis_config.chassis_para_config->joint1_3_forward_torque * (A->leg_wheel_caculate.theta_1[i] * 2.5f + 1.0f) +
+                                        Joint_Friction_Compensation(A->leg_wheel_caculate.T1[i], 0.005f);
             else
-                GO_8010_send[2 * i].T = GO1_Friction_Compensation(&GO_8010_recv[2 * i], A->leg_wheel_caculate.T1[i]);
-            GO_8010_send[2 * i + 1].T = GO1_Friction_Compensation(&GO_8010_recv[3], A->leg_wheel_caculate.T2[i]);
+                GO_8010_send[2 * i].T = Joint_Friction_Compensation(A->leg_wheel_caculate.T1[i], 0.005f);
+            GO_8010_send[2 * i + 1].T = Joint_Friction_Compensation(A->leg_wheel_caculate.T2[i], 0.008f);
         }
         if (A->test_flag.wheel_output == 1)
         {
@@ -462,12 +464,12 @@ void wheel_leg_calculate(assemble_chassis_t *A)
                                                                       0);
             if (i == 0)
             {
-                dj_motor_state[i].dji_motor_ctrpara.current_set = -A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i] *
+                dj_motor_state[i].dji_motor_ctrpara.current_set = -Joint_Friction_Compensation(A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i], 0.013f) *
                                                                   REAL_T_TO_REAL_I * REAL_I_TO_CURRENT_SET;
             }
             else
             {
-                dj_motor_state[i].dji_motor_ctrpara.current_set = A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i] *
+                dj_motor_state[i].dji_motor_ctrpara.current_set = Joint_Friction_Compensation(A->leg_wheel_caculate.leg_wheel_state.output_wheel_torque[i], 0.013f) *
                                                                   REAL_T_TO_REAL_I * REAL_I_TO_CURRENT_SET;
             }
             VAL_LIMIT(dj_motor_state[i].dji_motor_ctrpara.current_set, -16000, 16000);
@@ -501,11 +503,11 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         // {
         GO_8010_send[i * 2 + 1].W = 0;
         GO_8010_send[i * 2 + 1].T = -0.0f;
-        if (GO_8010_recv[i * 2 + 1].Pos > -L2_INIT_ANGLE_OFFSET + 0.9f + 0.04f)
+        if (GO_8010_recv[i * 2 + 1].Pos > -L2_INIT_ANGLE_OFFSET + 0.89f + 0.04f)
         {
             GO_8010_send[i * 2 + 1].Pos = ramp_calc(&H->joint2_rp[i], -1.0f);
         }
-        else if (GO_8010_recv[i * 2 + 1].Pos < -L2_INIT_ANGLE_OFFSET + 0.9f - 0.04f)
+        else if (GO_8010_recv[i * 2 + 1].Pos < -L2_INIT_ANGLE_OFFSET + 0.89f - 0.04f)
         {
             GO_8010_send[i * 2 + 1].Pos = ramp_calc(&H->joint2_rp[i], 1.0f);
         }
@@ -519,11 +521,11 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
 
         GO_8010_send[i * 2].W = 0;
         GO_8010_send[i * 2].T = -0.0f;
-        if (GO_8010_recv[i * 2].Pos > -L1_UNIVERSE_OFFSET + 0.15f + 0.04f)
+        if (GO_8010_recv[i * 2].Pos > -L1_UNIVERSE_OFFSET + 0.09f + 0.04f)
         {
             GO_8010_send[i * 2].Pos = ramp_calc(&H->joint1_rp[i], -1.0f);
         }
-        else if (GO_8010_recv[i * 2].Pos < -L1_UNIVERSE_OFFSET + 0.15f - 0.04f)
+        else if (GO_8010_recv[i * 2].Pos < -L1_UNIVERSE_OFFSET + 0.09f - 0.04f)
         {
             GO_8010_send[i * 2].Pos = ramp_calc(&H->joint1_rp[i], 1.0f);
         }
