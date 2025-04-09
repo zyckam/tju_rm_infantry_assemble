@@ -103,6 +103,9 @@ typedef struct
     lqr_para_t lqr_para[1];
     pid_type_def leg_vertical_pid[2];
     pid_type_def leg_roll_pid[1];
+    pid_type_def leg_consistant_pid[1];
+
+    float leg_consistant_conpensate;
     /*关节角度  相�?�摆�?*/
     float theta_1[2];
     float theta_2[2];

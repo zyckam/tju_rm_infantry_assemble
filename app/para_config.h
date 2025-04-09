@@ -4,27 +4,37 @@
 
 #define LQR_PARA_CONFIG \
     {                   \
-        .k11 = -0.03f,  \
-        .k12 = -0.1f,   \
-        .k13 = 3.0f,    \
-        .k14 = 0.3f,    \
-        .k15 = -1.9f,   \
+        .k11 = -0.23f,  \
+        .k12 = -0.17f,  \
+        .k13 = 4.6f,    \
+        .k14 = 1.15f,   \
+        .k15 = -0.4f,   \
         .k16 = -0.001f, \
-        .k21 = 0.01f,   \
-        .k22 = 0.01f,   \
-        .k23 = -4.7f,   \
-        .k24 = -0.5f,   \
-        .k25 = 2.8f,    \
+        .k21 = 0.1f,    \
+        .k22 = 0.1f,    \
+        .k23 = -1.8f,   \
+        .k24 = -0.05f,  \
+        .k25 = 2.2f,    \
         .k26 = 0.001f,  \
+    }
+
+#define LEG_CONSISTANT_PID    \
+    {                         \
+        .mode = PID_POSITION, \
+        .Kp = 0.25f,          \
+        .Ki = 0.001f,         \
+        .Kd = 0.001f,         \
+        .max_out = 0.35f,     \
+        .max_iout = 0.01f,    \
     }
 
 #define CHASSIS_FOLLOW_PID    \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.07f,          \
+        .Kp = 0.2f,           \
         .Ki = 0.001f,         \
         .Kd = 0.001f,         \
-        .max_out = 0.15f,     \
+        .max_out = 0.35f,     \
         .max_iout = 0.01f,    \
     }
 
