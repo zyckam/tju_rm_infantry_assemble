@@ -109,6 +109,7 @@ void rc_mode_update(assemble_chassis_t *A)
         {
             dm_motor_state->motor_para_enable = 0;
             clear_legwheelmode_para();
+            clear_mergemode_ramp_para();
         }
         break;
         /*four wheel normal car*/
@@ -174,23 +175,38 @@ void acv_control_set(assemble_chassis_t *A)
         switch (A->rc_mode)
         {
         case NO_CURRENT_MODE:
-
+            if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] > 650)
+            {
+                A->test_flag.restart_cali_motor = 1;
+            }
             break;
         case WHEEL_NORMAL_MODE:
             A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
             A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
-            A->helm_omni_state.w_set = PID_calc(&A->chassis_follow_pid[0], A->helm_omni_state.chassis_angle, 0);
+            A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
+            A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
+            if (fabs(A->helm_omni_state.chassis_angle) < 0.25f)
+            {
+                A->chassis_follow_pid[0].Iout = 0;
+            }
+            A->helm_omni_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->helm_omni_state.chassis_angle_set);
             __asm__("nop");
             break;
         case SPIN_NORMAL_MODE:
-            A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
-            A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
-            A->helm_omni_state.w_set = 2.0f;
+            float sin_yaw = arm_sin_f32(-A->helm_omni_state.chassis_angle);
+            float cos_yaw = arm_cos_f32(-A->helm_omni_state.chassis_angle);
+            float vx_set_raw = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+            float vy_set_raw = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->helm_omni_state.vx_set = cos_yaw * vx_set_raw + sin_yaw * vy_set_raw;
+            A->helm_omni_state.vy_set = -sin_yaw * vx_set_raw + cos_yaw * vy_set_raw;
+            A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
+            A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
+            A->helm_omni_state.w_set = 1.3f;
 
             break;
         case WHEEL_LEG_MODE:
-            A->leg_wheel_caculate.leg_wheel_state.vx_set = -A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 3;
-            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 3;
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 4;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 4;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = rad_format(A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
             A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);

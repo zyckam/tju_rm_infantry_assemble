@@ -4,38 +4,38 @@
 
 #define LQR_PARA_CONFIG \
     {                   \
-        .k11 = 0.23,    \
-        .k12 = 0.36f,   \
-        .k13 = 5.5f,    \
-        .k14 = 1.15f,   \
+        .k11 = 1.43,    \
+        .k12 = 0.96f,   \
+        .k13 = 11.0f,   \
+        .k14 = 1.05f,   \
         .k15 = -0.8f,   \
-        .k16 = -0.02f,  \
-        .k21 = -0.1f,   \
-        .k22 = -0.1f,   \
-        .k23 = -4.3f,   \
-        .k24 = -0.06f,  \
-        .k25 = 2.2f,    \
-        .k26 = 0.02f,   \
+        .k16 = -0.002f, \
+        .k21 = 0.05f,   \
+        .k22 = 0.0f,    \
+        .k23 = -0.6f,   \
+        .k24 = -0.0f,   \
+        .k25 = 0.2f,    \
+        .k26 = 0.0f,    \
     }
 
 #define LEG_CONSISTANT_PID    \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.65f,          \
+        .Kp = 1.35f,          \
         .Ki = 0.001f,         \
         .Kd = 0.001f,         \
-        .max_out = 0.35f,     \
+        .max_out = 0.75f,     \
         .max_iout = 0.01f,    \
     }
 
 #define CHASSIS_FOLLOW_PID    \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.9f,           \
-        .Ki = 0.001f,         \
-        .Kd = 0.01f,          \
-        .max_out = 0.65f,     \
-        .max_iout = 0.01f,    \
+        .Kp = 2.8f,           \
+        .Ki = 0.07f,          \
+        .Kd = 0.95f,          \
+        .max_out = 2.85f,     \
+        .max_iout = 0.1f,     \
     }
 
 #define LEFT_WHEEL_PID        \

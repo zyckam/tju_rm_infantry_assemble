@@ -100,6 +100,7 @@
         .chassis_vx_max = 2.0f,            \
         .chassis_vy_max = 2.0f,            \
         .chassis_w_max = 2.5f,             \
+        .chassis_radius = 0.3f,            \
     }
 // .leg_l1_length = 0.180f,
 // .leg_l2_length = 0.26806f,
@@ -150,6 +151,8 @@ typedef struct
     float chassis_vx_max;
     float chassis_vy_max; // m/s
     float chassis_w_max;  // rad/s
+
+    float chassis_radius; // m
 
 } chassis_para_config_t;
 

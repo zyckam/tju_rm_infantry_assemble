@@ -43,6 +43,7 @@ typedef struct
     uint8_t right_lift_off : 1;
     uint8_t no_lift_test : 1;
     uint8_t no_gimbal_mode : 1;
+    uint8_t restart_cali_motor : 1;
 
 } test_flag_t;
 /* Define the structure for initialization state */

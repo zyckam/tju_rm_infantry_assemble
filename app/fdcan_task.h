@@ -25,4 +25,5 @@ typedef enum
 } fdcan3_id_t;
 
 void fdcan_task(void const *argument);
+void joint_motor_cali(void);
 #endif

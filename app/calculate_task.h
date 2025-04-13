@@ -17,7 +17,8 @@ typedef struct
 
     float helm_angle_set[2]; /*helm angle reverse is +*/
 
-    float chassis_angle; /*chassis angle reverse is +*/
+    float chassis_angle;     /*chassis angle reverse is +*/
+    float chassis_angle_set; /*chassis angle reverse is +*/
 
     float wheel_speed_set[2];
     float wheel_degrade_gain[2];
