@@ -117,6 +117,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            A->helm_omni_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
             clear_legwheelmode_para();
             clear_mergemode_ramp_para();
         }
@@ -126,6 +127,8 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            A->helm_omni_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
+
             clear_legwheelmode_para();
             clear_mergemode_ramp_para();
         }
@@ -135,6 +138,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
             clear_mergemode_para();
         }
         break;
@@ -143,6 +147,7 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+            A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
             clear_mergemode_para();
         }
         break;
