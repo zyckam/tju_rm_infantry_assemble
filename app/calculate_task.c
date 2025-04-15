@@ -42,6 +42,7 @@ void calculate_task(void const *argument)
     Butter_worth_Filter_init(&filter_user.theta3_dot_bw[0], 20, 0.001);
     Butter_worth_Filter_init(&filter_user.theta3_dot_bw[1], 20, 0.001);
     Butter_worth_Filter_init(&filter_user.pitch_v_bw, 10, 0.001);
+    Butter_worth_Filter_init(&filter_user.power_ratio_bw, 10, 0.001);
     xvEstimateKF_Init(&vaEstimateKF);
     dwt_period = DWT_GetDeltaT(&dwt_count);
     vTaskDelay(1);
@@ -546,8 +547,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
             GO_8010_send[i * 2 + 1].Pos = ramp_calc(&H->joint2_rp[i], 0.0f);
             // H->joint2_rp[i].out =
         }
-        GO_8010_send[i * 2 + 1].K_P = 1.7f;
-        GO_8010_send[i * 2 + 1].K_W = 0.07f;
+        GO_8010_send[i * 2 + 1].K_P = 2.0f;
+        GO_8010_send[i * 2 + 1].K_W = 0.05f;
 
         GO_8010_send[i * 2].W = 0;
         GO_8010_send[i * 2].T = -0.0f;
@@ -564,8 +565,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
             GO_8010_send[i * 2].Pos = ramp_calc(&H->joint1_rp[i], 0.0f);
         }
 
-        GO_8010_send[i * 2].K_P = 1.7f;
-        GO_8010_send[i * 2].K_W = 0.07f;
+        GO_8010_send[i * 2].K_P = 2.0f;
+        GO_8010_send[i * 2].K_W = 0.05f;
         // }
         float wheel_vx_set = 0;
         if (fabs(H->vx_set) < 0.01f && fabs(H->vy_set) > 0.01f && fabs(H->w_set) < 0.4f)

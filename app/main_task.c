@@ -8,6 +8,7 @@ total logic code there
 #include "tof_sense.h"
 #include "buzzer_detect.h"
 #include "bsp_dwt.h"
+#include "power_control.h"
 assemble_chassis_t acv =
     {
         .rc_mode = NO_CURRENT_MODE,
@@ -186,8 +187,8 @@ void acv_control_set(assemble_chassis_t *A)
             }
             break;
         case WHEEL_NORMAL_MODE:
-            A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
-            A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION * power_data.Ratio;
+            A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * power_data.Ratio;
             A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
             A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
             if (fabs(A->helm_omni_state.chassis_angle) < 0.25f)
@@ -200,8 +201,8 @@ void acv_control_set(assemble_chassis_t *A)
         case SPIN_NORMAL_MODE:
             float sin_yaw = arm_sin_f32(-A->helm_omni_state.chassis_angle);
             float cos_yaw = arm_cos_f32(-A->helm_omni_state.chassis_angle);
-            float vx_set_raw = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
-            float vy_set_raw = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
+            float vx_set_raw = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION * power_data.Ratio;
+            float vy_set_raw = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * power_data.Ratio;
             A->helm_omni_state.vx_set = cos_yaw * vx_set_raw + sin_yaw * vy_set_raw;
             A->helm_omni_state.vy_set = -sin_yaw * vx_set_raw + cos_yaw * vy_set_raw;
             A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;

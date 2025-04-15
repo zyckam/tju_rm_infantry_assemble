@@ -8,11 +8,11 @@
 #define MotorDrive_MAXCURRENT 16384
 
 #define ICMD_TO_IR 0.001220703125f    // 20/16384
-#define KT 0.021845f                  // 电流转力矩  MotorDrive_TORQUE_N_A / MotorDrive_RATIO
+#define KT (0.016096f / 14 * 19)      // 电流转力矩  MotorDrive_TORQUE_N_A / MotorDrive_RATIO
 #define PM_FACTOR 0.1047120418848168f // 机械功率比例系数 1/9.55
 #define TORQUE_CURRENT 2.6e-5f
-#define CURRENT_TO_T_3508 2.79230285e-6f //  // ICMD_TO_IR*KT*PM_FACTOR 反馈电流转力矩
-#define CURRENT_TO_T_4310 1.0f           // 0.741
+#define CURRENT_TO_T_3508 (2.79230285e-6f / 14 * 19) //  // ICMD_TO_IR*KT*PM_FACTOR 反馈电流转力矩
+#define CURRENT_TO_T_4310 0.1f                       // 0.741
 
 #define CAP_PROVIDE_MAX 80 // 55
 #define CAP_GO_MAX 120     // 快跑

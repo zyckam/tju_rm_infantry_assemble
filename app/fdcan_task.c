@@ -128,8 +128,8 @@ void fdcan_task(void const *argument)
 
         dj_motor_send_current(&hfdcan1, SED_WHEEL,
                               0,
-                              (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set),
-                              (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set),
+                              (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio),
+                              (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * power_data.Ratio),
                               0);
 
         vTaskDelayUntil(&system_clock_fdcan, 1);
@@ -208,7 +208,9 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                 acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
                 BUZZER_DETECT(CAP_LOSE);
                 break;
-
+            case (REC_POWER_CALI):
+                get_power_cali_device(RxData);
+                break;
             default:
                 break;
             }
@@ -253,16 +255,26 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 //         }
 //     }
 // }
+
+void get_power_cali_device(uint8_t *rx_data)
+{
+    float voltage = 0.0f;
+    float current = 0.0f;
+    current = (float)(((int16_t)rx_data[1] << 8) | (int16_t)(rx_data[0])) / 100;
+    voltage = (float)(((int16_t)rx_data[3] << 8) | (int16_t)(rx_data[2])) / 100;
+    acv.sensor_state.power_cali = voltage * current;
+}
+
 void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2])
 {
     para->MotorDriveCurrent[0] = (int16_t)(dj_motor[0].dji_motor_feedback.feedback_current);
     para->MotorDriveCurrent[1] = (int16_t)(dj_motor[1].dji_motor_feedback.feedback_current);
-    para->MotorDriveSpeed_RPS[0] = (int16_t)((float)dj_motor[0].dji_motor_feedback.speed_rpm / 60);
-    para->MotorDriveSpeed_RPS[1] = (int16_t)((float)dj_motor[1].dji_motor_feedback.speed_rpm / 60);
-    para->MotorRubberCurrent[0] = (int16_t)(dm_motor[0].dm_motor_feedback.tor / CURRENT_TO_T_4310);
-    para->MotorRubberCurrent[1] = (int16_t)(dm_motor[1].dm_motor_feedback.tor / CURRENT_TO_T_4310);
-    para->MotorRubberSpeed_RPS[0] = (int16_t)(dm_motor[0].dm_motor_feedback.vel / 2 / 3.1415926f);
-    para->MotorRubberSpeed_RPS[1] = (int16_t)(dm_motor[1].dm_motor_feedback.vel / 2 / 3.1415926f);
+    para->MotorDriveSpeed_RPS[0] = (int16_t)((float)dj_motor[0].dji_motor_feedback.speed_rpm);
+    para->MotorDriveSpeed_RPS[1] = (int16_t)((float)dj_motor[1].dji_motor_feedback.speed_rpm);
+    para->MotorRubberCurrent[0] = (int16_t)(dm_motor[0].dm_motor_feedback.tor);
+    para->MotorRubberCurrent[1] = (int16_t)(dm_motor[1].dm_motor_feedback.tor);
+    para->MotorRubberSpeed_RPS[0] = (int16_t)(dm_motor[0].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
+    para->MotorRubberSpeed_RPS[1] = (int16_t)(dm_motor[1].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
 }
 
 void joint_motor_cali(void)

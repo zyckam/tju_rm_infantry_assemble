@@ -10,6 +10,7 @@ typedef enum
     SED_WHEEL = 0X200, /*0x1ff control 1,2,3,4,*/
     REC_WHEEL_LEFT = 0X202,
     REC_WHEEL_RIGHT = 0X203,
+    REC_POWER_CALI = 0X212,
     /*底盘向电容发送ID*/
     CHASSIS_TO_CAP = 0x401,
     /*电容向底盘发送ID*/

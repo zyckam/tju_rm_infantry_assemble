@@ -1,5 +1,7 @@
 #include "power_control.h"
 #include "user_lib.h"
+#include "Butterworth_Filter.h"
+#include "calculate_task.h"
 /*******************************数据定义************************************/
 PowerData_t power_data;
 static float power_GetCurrent(float MaxUserPower);
@@ -99,6 +101,7 @@ static float power_GetCurrent(float MaxUserPower)
     {
         power_data.Ratio = 1;
     }
+    power_data.Ratio = Butter_worth_Filter_calc(&filter_user.power_ratio_bw, power_data.Ratio);
 
     VAL_LIMIT(power_data.Ratio, 0.0f, 1.0f);
     return power_data.Ratio;

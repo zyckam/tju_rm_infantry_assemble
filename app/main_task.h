@@ -88,6 +88,7 @@ typedef struct
     float *ins_angle;
     float *ins_gyro;
     float *ins_accl;
+    float power_cali;
 } sensor_state_t;
 
 typedef struct

@@ -97,6 +97,7 @@ typedef struct
     Butter_worth_Filter_t acc_x_bw;
     Butter_worth_Filter_t theta3_dot_bw[2];
     Butter_worth_Filter_t pitch_v_bw;
+    Butter_worth_Filter_t power_ratio_bw;
 } filter_user_t;
 typedef struct
 {
@@ -138,6 +139,7 @@ typedef struct
     float Fn[2];
 } leg_wheel_caculate_t;
 
+extern filter_user_t filter_user;
 void calculate_task(void const *argument);
 void clear_legwheelmode_para();
 void clear_mergemode_ramp_para();
