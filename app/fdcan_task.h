@@ -2,11 +2,25 @@
 #define FDCAN_TASK_H
 #include "main.h"
 #include "stdint.h"
+
+#define DM_8009P_USED
+// #define GO_8010_USED
 typedef enum
 {
     /* data */
     REC_DM_LEFT = 0X001,
     REC_DM_RIGHT = 0X002,
+
+    SED_DM_8009P_1 = 0X001,
+    SED_DM_8009P_2 = 0X002,
+    SED_DM_8009P_3 = 0X003,
+    SED_DM_8009P_4 = 0X004,
+
+    REC_DM_8009P_1 = 0X011,
+    REC_DM_8009P_2 = 0X012,
+    REC_DM_8009P_3 = 0X013,
+    REC_DM_8009P_4 = 0X014,
+
     SED_WHEEL = 0X200, /*0x1ff control 1,2,3,4,*/
     REC_WHEEL_LEFT = 0X202,
     REC_WHEEL_RIGHT = 0X203,

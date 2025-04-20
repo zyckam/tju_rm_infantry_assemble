@@ -61,7 +61,7 @@ typedef struct kf_t
     uint8_t *MeasurementMap;      // ������״̬�Ĺ�ϵ how measurement relates to the state
     float *MeasurementDegree;     // ����ֵ��ӦH����Ԫ��ֵ elements of each measurement in H
     float *MatR_DiagonalElements; // ���ⷽ�� variance for each measurement
-    float *StateMinVariance;      // ��С���� ���ⷽ��������� suppress filter excessive convergence
+    float *StateMinVariance;      // ��С���� ���ⷽ���������? suppress filter excessive convergence
     uint8_t *temp;
     uint8_t SkipEq1, SkipEq2, SkipEq3, SkipEq4, SkipEq5;
 

@@ -16,7 +16,9 @@ extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
 extern DMA_HandleTypeDef hdma_usart2_rx;
 extern DMA_HandleTypeDef hdma_usart3_rx;
+#if defined(DM_8009P_USED)
 
+#elif defined(GO_8010_USED)
 float go_8010_period[4];
 uint32_t go_8010_count[4];
 
@@ -59,6 +61,7 @@ void rs485_uart_init(void)
 
 void USART2_IRQHandler(void)
 {
+
     if (__HAL_UART_GET_FLAG(&huart2, UART_FLAG_IDLE))
     {
         HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
@@ -270,7 +273,7 @@ void extract_data(MotorData_t *motor_r)
         return;
     }
 }
-
+#endif
 float Joint_Friction_Compensation(float torque, float forward_torque)
 {
     if (fabsf(torque) < 0.02f)

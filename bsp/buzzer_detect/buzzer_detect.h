@@ -1,17 +1,25 @@
 #ifndef BUZZER_DETECT_H
 #define BUZZER_DETECT_H
 #include "stdint.h"
+#include "fdcan_task.h"
 // Your declarations and definitions go here
 typedef enum
 {
+#if defined(DM_8009P_USED)
+    DM_8009_1 = 0, // 0
+    DM_8009_2,     // 1
+    DM_8009_3,     // 2
+    DM_8009_4,     // 3
+#elif defined(GO_8010_USED)
     GO_LEFT_1 = 0, // 0
     GO_LEFT_2,     // 1
     GO_RIGHT_1,    // 2
     GO_RIGHT_2,    // 3
-    DM_LEFT_1,     // 4
-    DM_RIGHT_1,    // 5
-    DJ_LEFT_1,     // 6
-    DJ_RIGHT_1,    // 7
+#endif
+    DM_LEFT_1,  // 4
+    DM_RIGHT_1, // 5
+    DJ_LEFT_1,  // 6
+    DJ_RIGHT_1, // 7
 
     CAP_LOSE,     // 8
     RC_LOSE,      // 9

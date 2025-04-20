@@ -43,6 +43,8 @@
         "ins_task.h": "c",
         "bsp_dwt.h": "c",
         "butterworth_filter.h": "c",
-        "cmath": "c"
+        "cmath": "c",
+        "quaternionekf.h": "c",
+        "kalman_filter.h": "c"
     }
 }

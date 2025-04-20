@@ -1,13 +1,14 @@
 #include "ins_task.h"
-#include "controller.h"
+// #include "controller.h"
+#include "cmsis_os.h"
 #include "QuaternionEKF.h"
-#include "bsp_PWM.h"
+// #include "bsp_PWM.h"
 #include "BMI088driver.h"
-#include "arm_math.h"
+// #include "arm_math.h"
 
 INS_t INS;
 IMU_Param_t IMU_Param;
-PID_t TempCtrl = {0};
+// PID_t TempCtrl = {0};
 
 uint8_t ins_ok_flag;
 
@@ -100,7 +101,7 @@ void ins_task(void const *argument)
 
         if ((count % 2) == 0)
         {
-            IMU_Temperature_Ctrl();
+            // IMU_Temperature_Ctrl();
         }
         count++;
         taskEXIT_CRITICAL();
@@ -253,9 +254,9 @@ const fp32 *get_angle_data_point(void)
     return INS_angle;
 }
 
-void IMU_Temperature_Ctrl(void)
-{
-    PID_Calculate(&TempCtrl, BMI088.Temperature, RefTemp);
+// void IMU_Temperature_Ctrl(void)
+// {
+//     PID_Calculate(&TempCtrl, BMI088.Temperature, RefTemp);
 
-    TIM_Set_PWM(&htim3, TIM_CHANNEL_4, float_constrain(float_rounding(TempCtrl.Output), 0, 1999));
-}
+//     TIM_Set_PWM(&htim3, TIM_CHANNEL_4, float_constrain(float_rounding(TempCtrl.Output), 0, 1999));
+// }

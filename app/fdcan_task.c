@@ -27,25 +27,42 @@ typedef struct
     int16_t MotorRubberSpeed_RPS[2];
     float MaxUserPower;
 } power_temp_var_t;
-void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2]);
 power_temp_var_t power_var = {0};
+
 void fdcan_task(void const *argument)
 {
+    /****device enable****/
     power_init();
     bsp_fdcan_filterinit(FDCAN1_DEV);
     bsp_fdcan_filterinit(FDCAN2_DEV);
     bsp_fdcan_filterinit(FDCAN3_DEV);
     acv.cap_state.cap_send_msg.can_send_id = CHASSIS_TO_CAP;
-
     while (acv.init_state.device_online.rc_online == 0)
     {
 
         vTaskDelay(20);
     };
+    vTaskDelay(1200);
+
+    /****motor enable****/
+#if defined(DM_8009P_USED)
+    for (uint8_t i = 0; i < 4; ++i)
+    {
+        joint_motor_init(&dm_motor_state[DM_JOINT_MOTOR_INDEX + 0], &hfdcan2, SED_DM_8009P_1, MIT_MODE);
+        vTaskDelay(2);
+        joint_motor_init(&dm_motor_state[DM_JOINT_MOTOR_INDEX + 1], &hfdcan2, SED_DM_8009P_2, MIT_MODE);
+        vTaskDelay(2);
+        joint_motor_init(&dm_motor_state[DM_JOINT_MOTOR_INDEX + 2], &hfdcan2, SED_DM_8009P_3, MIT_MODE);
+        vTaskDelay(2);
+        joint_motor_init(&dm_motor_state[DM_JOINT_MOTOR_INDEX + 3], &hfdcan2, SED_DM_8009P_4, MIT_MODE);
+        vTaskDelay(2);
+    }
+#elif defined(GO_8010_USED)
     rs485_uart_init();
     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
     HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
-    vTaskDelay(1200);
+#endif
+
     for (uint8_t i = 0; i < 4; ++i)
     {
         helm_motor_init(&dm_motor_state[0], &hfdcan1, REC_DM_LEFT, MIT_MODE);
@@ -54,6 +71,7 @@ void fdcan_task(void const *argument)
         vTaskDelay(2);
     }
     vTaskDelay(10);
+    /****motor init correct****/
     for (uint8_t i = 0; i < 2; ++i)
     {
 
@@ -68,21 +86,25 @@ void fdcan_task(void const *argument)
                     0);
     }
     vTaskDelay(400);
-    joint_motor_cali();
+#if defined(DM_8009P_USED)
 
+#elif defined(GO_8010_USED)
+
+    joint_motor_cali();
+    static uint16_t rs485_send_index = 0;
+#endif
     uint32_t system_clock_fdcan = osKernelSysTick();
     acv.init_state.device_online.chassis_online = 1;
 
-    static uint16_t rs485_send_index = 0;
     static uint16_t cap_send_count = 0;
     static uint8_t dm_send_index = 0;
     while (1)
     {
 
         dwt_period_fdcan = DWT_GetDeltaT(&dwt_count_fdcan);
-
-        dm_send_index = rs485_send_index % 2;
-
+        dm_send_index++;
+        dm_send_index = dm_send_index & 1;
+        /****helm send****/
         dm_mit_ctrl(dm_motor_state[dm_send_index].hcan,
                     dm_motor_state[dm_send_index].id,
                     0,
@@ -90,17 +112,39 @@ void fdcan_task(void const *argument)
                     0,
                     0.08f,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff);
+#if defined(DM_8009P_USED)
+        /*joint send */
+        dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].hcan,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].id,
+                    0,
+                    0,
+                    0,
+                    0.0f,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.t_ff);
 
+        dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].hcan,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].id,
+                    0,
+                    0,
+                    0,
+                    0.0f,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.t_ff);
+#elif defined(GO_8010_USED)
         unitree_motor_send_data(&GO_8010_send[rs485_send_index]);
         rs485_send_index++;
-        cap_send_count++;
+
         if (rs485_send_index > 3)
             rs485_send_index = 0;
+#endif
+        /*cap send*/
+        cap_send_count++;
         if (cap_send_count > 10)
         {
             CAN_cmd_cap(&acv.cap_state.cap_send_msg);
             cap_send_count = 0;
         }
+
+        /*function flag*/
         if ((acv.test_flag.set_helm_zero == 1))
         {
             for (uint8_t i = 0; i < 2; ++i)
@@ -125,7 +169,7 @@ void fdcan_task(void const *argument)
                           &power_var.MotorRubberSpeed_RPS[0],
                           50);
         }
-
+        /*wheel send*/
         dj_motor_send_current(&hfdcan1, SED_WHEEL,
                               0,
                               (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio),
@@ -141,17 +185,14 @@ void helm_motor_init(dm_motor_state_t *motor, FDCAN_HandleTypeDef *hcan, uint8_t
     motor->id = id;
     motor->mode = mode;
     motor->hcan = hcan;
-    // if (id == REC_DM_LEFT)
-    // {
-    //     motor->dm_motor_ctrpara.kp = acv.chassis_config.pid_config.helm_pid_config[0].Kp;
-    //     motor->dm_motor_ctrpara.kd = acv.chassis_config.pid_config.helm_pid_config[0].Kd;
-    // }
-    // else if (id == REC_DM_RIGHT)
-    // {
-    //     motor->dm_motor_ctrpara.kp = acv.chassis_config.pid_config.helm_pid_config[1].Kp;
-    //     motor->dm_motor_ctrpara.kd = acv.chassis_config.pid_config.helm_pid_config[1].Kd;
-    // }
+    dm_enable_motor_mode(motor->hcan, motor->id, motor->mode);
+}
 
+void joint_motor_init(dm_motor_state_t *motor, FDCAN_HandleTypeDef *hcan, uint8_t id, uint16_t mode)
+{
+    motor->id = id;
+    motor->mode = mode;
+    motor->hcan = hcan;
     dm_enable_motor_mode(motor->hcan, motor->id, motor->mode);
 }
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
@@ -203,6 +244,22 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &RxHeader, RxData);
             switch (RxHeader.Identifier)
             {
+            case (REC_DM_8009P_1):
+                dm8009_fbdata(&dm_motor_state[2].dm_motor_feedback, RxData, 8);
+                BUZZER_DETECT(DM_RIGHT_1);
+                break;
+            case (REC_DM_8009P_2):
+                dm8009_fbdata(&dm_motor_state[3].dm_motor_feedback, RxData, 8);
+                BUZZER_DETECT(DM_RIGHT_1);
+                break;
+            case (REC_DM_8009P_3):
+                dm8009_fbdata(&dm_motor_state[4].dm_motor_feedback, RxData, 8);
+                BUZZER_DETECT(DM_RIGHT_1);
+                break;
+            case (REC_DM_8009P_4):
+                dm8009_fbdata(&dm_motor_state[5].dm_motor_feedback, RxData, 8);
+                BUZZER_DETECT(DM_RIGHT_1);
+                break;
             case (CAP_TO_CHASSIS):
                 get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
                 acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
@@ -276,7 +333,9 @@ void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_
     para->MotorRubberSpeed_RPS[0] = (int16_t)(dm_motor[0].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
     para->MotorRubberSpeed_RPS[1] = (int16_t)(dm_motor[1].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
 }
+#if defined(DM_8009P_USED)
 
+#elif defined(GO_8010_USED)
 void joint_motor_cali(void)
 {
     acv.init_state.state_init.init_pos = 0;
@@ -337,3 +396,4 @@ void joint_motor_cali(void)
     GO_8010_send[3].W = 0.0f;
     GO_8010_send[3].K_W = 0.02f;
 }
+#endif

@@ -8,6 +8,7 @@
 #include "ins_task.h"
 #include "dm_motor.h"
 #include "cap_msg.h"
+
 typedef enum
 {
     NO_CURRENT_MODE = 0, /*no current*/
@@ -21,18 +22,6 @@ typedef enum
 
 } rc_mode_t;
 
-typedef enum
-{
-    GO1_LEFT_1 = 0,
-    GO1_LEFT_2,
-    GO1_RIGHT_1,
-    GO1_RIGHT_2,
-    HELM_LEFT,
-    HELM_RIGHT,
-    WHEEL_LEFT,
-    WHEEL_RIGHT,
-
-} motor_data_addr_t;
 typedef struct
 {
     uint8_t leg_output : 1;

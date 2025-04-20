@@ -2,6 +2,7 @@
 #define UNITREE_MOTOR_H
 #include "stdint.h"
 #include "usart.h"
+#include "fdcan_task.h"
 typedef int16_t q15_t;
 
 // #define RS485_RxMode1() (HAL_GPIO_WritePin(USART2_DE_GPIO_Port, USART2_DE_Pin, GPIO_PIN_RESET))
@@ -128,10 +129,13 @@ typedef struct
     RIS_ControlData_t motor_send_data;
 
 } MotorCmd_t;
+#if defined(DM_8009P_USED)
 
+#elif defined(GO_8010_USED)
 extern MotorCmd_t GO_8010_send[4];
 extern uint8_t RxBuffer[2][32];
 extern MotorData_t GO_8010_recv[4];
+#endif
 void unitree_motor_send_data(MotorCmd_t *motor_s);
 void extract_data(MotorData_t *motor_r);
 void rs485_uart_init(void);

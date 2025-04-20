@@ -55,10 +55,17 @@ void buzzer_warning(float dwt_dt)
                 buzzer_detect.buzzer_work_time += dwt_dt;
                 switch (i)
                 {
+#if defined(DM_8009P_USED)
+                case DM_8009_1:
+                case DM_8009_2:
+                case DM_8009_3:
+                case DM_8009_4:
+#elif defined(GO_8010_USED)
                 case GO_LEFT_1:
                 case GO_LEFT_2:
                 case GO_RIGHT_1:
                 case GO_RIGHT_2:
+#endif
                 case DJ_LEFT_1:
                 case DJ_RIGHT_1:
                 case DM_LEFT_1:
