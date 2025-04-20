@@ -1,5 +1,5 @@
 #include "ins_task.h"
-// #include "controller.h"
+#include "controller.h"
 #include "cmsis_os.h"
 #include "QuaternionEKF.h"
 // #include "bsp_PWM.h"

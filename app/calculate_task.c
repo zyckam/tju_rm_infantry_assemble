@@ -107,7 +107,8 @@ void wheel_leg_turn_around()
 
     for (uint8_t i = 0; i < 2; ++i)
     {
-
+        dm_motor_state[i].dm_motor_ctrpara.pos = 0.0f;
+        dj_motor_state[i].dji_motor_ctrpara.current_set = 0.0f;
 #if defined(DM_8009P_USED)
 
         dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.vel = 0.0f;
@@ -196,7 +197,7 @@ void wheel_leg_turn_around()
             break;
         case 1:
 
-            leg_wheel_turn_around.joint1_pos_target[i] = -4.4f;
+            leg_wheel_turn_around.joint1_pos_target[i] = -5.15f;
 
             if (leg_wheel_turn_around.joint1_pos_set[i] + L1_UNIVERSE_OFFSET > leg_wheel_turn_around.joint1_pos_target[i] + 0.05f)
             {
@@ -667,7 +668,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         }
         else
         {
-            wheel_vx_set = H->vx_set - (2 * i - 1) * H->w_set;
+            // wheel_vx_set = H->vx_set - (2 * i - 1) * H->w_set;
+            wheel_vx_set = H->vx_set;
         }
         float wheel_vy_set = H->vy_set;
         float cnd_s_angle_set = atanf(wheel_vy_set / wheel_vx_set); // clockwise is +
@@ -755,7 +757,7 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
                                             dm_motor_state[i].dm_motor_ctrpara.pos);
 
         /*output*/
-        dm_motor_state[i].dm_motor_ctrpara.t_ff = H->output_helm_torque[i];
+        // dm_motor_state[i].dm_motor_ctrpara.t_ff = H->output_helm_torque[i];
         dj_motor_state[i].dji_motor_ctrpara.current_set = H->output_wheel_current[i];
     }
 }

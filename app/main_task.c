@@ -75,7 +75,10 @@ void rc_mode_update(assemble_chassis_t *A)
         }
         else if (switch_is_mid(A->rc_data->rc.s[RIGHT_CHANNEL])) // four wheel normal car
         {
-
+            if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < -650)
+            {
+                A->test_flag.turn_around = 1;
+            }
             if (A->test_flag.turn_around == 0)
             {
                 A->rc_mode = WHEEL_NORMAL_MODE;

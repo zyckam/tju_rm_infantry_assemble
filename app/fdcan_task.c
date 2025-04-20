@@ -107,11 +107,11 @@ void fdcan_task(void const *argument)
         /****helm send****/
         dm_mit_ctrl(dm_motor_state[dm_send_index].hcan,
                     dm_motor_state[dm_send_index].id,
+                    dm_motor_state[dm_send_index].dm_motor_ctrpara.pos,
                     0,
-                    0,
-                    0,
+                    1.8f,
                     0.08f,
-                    dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff);
+                    0);
 #if defined(DM_8009P_USED)
         /*joint send */
         dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].hcan,
@@ -244,22 +244,24 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &RxHeader, RxData);
             switch (RxHeader.Identifier)
             {
+#if defined(DM_8009P_USED)
             case (REC_DM_8009P_1):
                 dm8009_fbdata(&dm_motor_state[2].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_RIGHT_1);
+                BUZZER_DETECT(DM_8009_1);
                 break;
             case (REC_DM_8009P_2):
                 dm8009_fbdata(&dm_motor_state[3].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_RIGHT_1);
+                BUZZER_DETECT(DM_8009_2);
                 break;
             case (REC_DM_8009P_3):
                 dm8009_fbdata(&dm_motor_state[4].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_RIGHT_1);
+                BUZZER_DETECT(DM_8009_3);
                 break;
             case (REC_DM_8009P_4):
                 dm8009_fbdata(&dm_motor_state[5].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_RIGHT_1);
+                BUZZER_DETECT(DM_8009_4);
                 break;
+#endif
             case (CAP_TO_CHASSIS):
                 get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
                 acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);

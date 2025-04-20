@@ -3,8 +3,8 @@
 #include "main.h"
 #include "stdint.h"
 
-#define DM_8009P_USED
-// #define GO_8010_USED
+// #define DM_8009P_USED
+#define GO_8010_USED
 typedef enum
 {
     /* data */
