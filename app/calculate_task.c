@@ -35,7 +35,7 @@ void calculate_task(void const *argument)
 
     while (acv.init_state.device_online.chassis_online == 0)
     {
-        vTaskDelay(1);
+        vTaskDelay(10);
     }
     clear_mergemode_ramp_para();
     Butter_worth_Filter_init(&filter_user.acc_x_bw, 50, 0.001);

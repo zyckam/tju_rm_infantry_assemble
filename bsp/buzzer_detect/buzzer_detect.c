@@ -5,15 +5,16 @@ buzzer_detect_t buzzer_detect =
     {
         .loudness = 0.06f,
         .white_list =
+            // (1 << RC_LOSE) |
+            // (1 << GO_LEFT_1) |
+            // (1 << GO_LEFT_2) |
             // (1 << GO_RIGHT_1) |
-        // (1 << DJ_LEFT_1) |
-        // (1 << DM_LEFT_1) |
-        // (1 << GO_LEFT_2) |
-        // (1 << GO_RIGHT_2) |
-        // (1 << DJ_RIGHT_1) |
-        // (1 << DM_RIGHT_1) |
+            // (1 << GO_RIGHT_2) |
+            // (1 << DJ_LEFT_1) |
+            // (1 << DJ_RIGHT_1) |
+            // (1 << DM_LEFT_1) |
+            // (1 << DM_RIGHT_1) |
         (1 << CAP_LOSE) |
-        // (1 << RC_LOSE) |
         (1 << REFEREE_LOSE) |
         (1 << GIMBAL_LOSE) |
         (1 << TOF_LOSS) |
@@ -32,6 +33,8 @@ void buzzer_warning(float dwt_dt)
         debug_data = (buzzer_detect.white_list & (1 << i));
         if ((buzzer_detect.white_list & (1 << i)) != 0)
         {
+            buzzer_detect.detect_state_union.loss_sum &= ~(1 << i);
+            buzzer_detect.detect_loss_time[i] = 0.0f;
             continue;
         }
 

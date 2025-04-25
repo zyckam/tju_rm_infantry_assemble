@@ -24,6 +24,8 @@
 /* USER CODE BEGIN Includes */
 #include "referee_task.h"
 #include "buzzer_detect.h"
+#include "ws2812.h"
+#include "user_lib.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -71,10 +73,13 @@ extern DMA_HandleTypeDef hdma_usart2_rx;
 extern DMA_HandleTypeDef hdma_usart2_tx;
 extern DMA_HandleTypeDef hdma_usart3_tx;
 extern DMA_HandleTypeDef hdma_usart3_rx;
+extern DMA_HandleTypeDef hdma_usart10_rx;
+extern DMA_HandleTypeDef hdma_usart10_tx;
 extern UART_HandleTypeDef huart5;
 extern UART_HandleTypeDef huart1;
 extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
+extern UART_HandleTypeDef huart10;
 extern TIM_HandleTypeDef htim17;
 
 /* USER CODE BEGIN EV */
@@ -312,10 +317,41 @@ void FDCAN2_IT0_IRQHandler(void)
 void TIM1_UP_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM1_UP_IRQn 0 */
-
+  static float r = 1;
+  static float g = 1;
+  static float b = 1;
+  static uint16_t count = 0;
   /* USER CODE END TIM1_UP_IRQn 0 */
   HAL_TIM_IRQHandler(&htim1);
   /* USER CODE BEGIN TIM1_UP_IRQn 1 */
+  count++;
+  buzzer_warning(0.001f);
+  VAL_LIMIT(r, 0, 10);
+  VAL_LIMIT(g, 0, 10);
+  VAL_LIMIT(b, 0, 10);
+  WS2812_Ctrl(r, g, b);
+  if (count < 100)
+  {
+    r += 0.01f;
+    g += 0.02f;
+    b -= 0.01f;
+  }
+  else if (count < 300)
+  {
+    r -= 0.01f;
+    g -= 0.01f;
+    b -= 0.002f;
+  }
+  else if (count < 500)
+  {
+    r -= 0.01f;
+    g -= 0.01f;
+    b += 0.01f;
+  }
+  else
+  {
+    count = 0;
+  }
 
   /* USER CODE END TIM1_UP_IRQn 1 */
 }
@@ -348,9 +384,9 @@ void USART1_IRQHandler(void)
   /* USER CODE END USART1_IRQn 1 */
 }
 
-/**
- * @brief This function handles USART2 global interrupt.
- */
+// /**
+//   * @brief This function handles USART2 global interrupt.
+//   */
 // void USART2_IRQHandler(void)
 // {
 //   /* USER CODE BEGIN USART2_IRQn 0 */
@@ -376,9 +412,23 @@ void USART1_IRQHandler(void)
 //   /* USER CODE END USART3_IRQn 1 */
 // }
 
-// /**
-//   * @brief This function handles UART5 global interrupt.
-//   */
+/**
+ * @brief This function handles DMA1 stream7 global interrupt.
+ */
+void DMA1_Stream7_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Stream7_IRQn 0 */
+
+  /* USER CODE END DMA1_Stream7_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_usart10_rx);
+  /* USER CODE BEGIN DMA1_Stream7_IRQn 1 */
+
+  /* USER CODE END DMA1_Stream7_IRQn 1 */
+}
+
+/**
+ * @brief This function handles UART5 global interrupt.
+ */
 // void UART5_IRQHandler(void)
 // {
 //   /* USER CODE BEGIN UART5_IRQn 0 */
@@ -419,6 +469,20 @@ void DMA2_Stream1_IRQHandler(void)
 }
 
 /**
+ * @brief This function handles DMA2 stream2 global interrupt.
+ */
+void DMA2_Stream2_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA2_Stream2_IRQn 0 */
+
+  /* USER CODE END DMA2_Stream2_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_usart10_tx);
+  /* USER CODE BEGIN DMA2_Stream2_IRQn 1 */
+
+  /* USER CODE END DMA2_Stream2_IRQn 1 */
+}
+
+/**
  * @brief This function handles TIM17 global interrupt.
  */
 void TIM17_IRQHandler(void)
@@ -431,6 +495,20 @@ void TIM17_IRQHandler(void)
 
   /* USER CODE END TIM17_IRQn 1 */
 }
+
+/**
+ * @brief This function handles USART10 global interrupt.
+ */
+// void USART10_IRQHandler(void)
+// {
+//   /* USER CODE BEGIN USART10_IRQn 0 */
+
+//   /* USER CODE END USART10_IRQn 0 */
+//   HAL_UART_IRQHandler(&huart10);
+//   /* USER CODE BEGIN USART10_IRQn 1 */
+
+//   /* USER CODE END USART10_IRQn 1 */
+// }
 
 /**
  * @brief This function handles FDCAN3 interrupt 0.

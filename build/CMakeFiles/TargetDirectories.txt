@@ -13,6 +13,8 @@ D:/tjurm/tju_rm_infantry_assemble/build/bsp/motor_driver/CMakeFiles/rebuild_cach
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/motor_driver/CMakeFiles/edit_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/referee/CMakeFiles/edit_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/referee/CMakeFiles/rebuild_cache.dir
+D:/tjurm/tju_rm_infantry_assemble/build/bsp/data_communicate/CMakeFiles/edit_cache.dir
+D:/tjurm/tju_rm_infantry_assemble/build/bsp/data_communicate/CMakeFiles/rebuild_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/buzzer_detect/CMakeFiles/edit_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/buzzer_detect/CMakeFiles/rebuild_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/components/controller/CMakeFiles/edit_cache.dir

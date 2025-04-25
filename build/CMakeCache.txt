@@ -251,6 +251,12 @@ controller_BINARY_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/build/components/
 controller_SOURCE_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/components/controller
 
 //Value Computed by CMake
+data_communicate_BINARY_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/build/bsp/data_communicate
+
+//Value Computed by CMake
+data_communicate_SOURCE_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/bsp/data_communicate
+
+//Value Computed by CMake
 device_BINARY_DIR:STATIC=D:/tjurm/tju_rm_infantry_assemble/build/components/devices
 
 //Value Computed by CMake
@@ -390,7 +396,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=11
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=12
 //ADVANCED property for variable: CMAKE_OBJDUMP
 CMAKE_OBJDUMP-ADVANCED:INTERNAL=1
 //Platform information initialized

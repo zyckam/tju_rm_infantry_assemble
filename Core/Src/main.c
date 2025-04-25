@@ -109,9 +109,12 @@ int main(void)
   MX_USART3_UART_Init();
   MX_UART5_Init();
   MX_TIM12_Init();
+  MX_USART10_UART_Init();
+  MX_SPI6_Init();
   /* USER CODE BEGIN 2 */
   remote_control_init();
-
+  HAL_TIM_Base_Start_IT(&htim1);
+  // HAL_GPIO_WritePin(EN_5V_GPIO_Port, EN_5V_Pin, GPIO_PIN_SET);
   while (BMI088_init(&hspi2, 0) != BMI088_NO_ERROR)
   {
   };

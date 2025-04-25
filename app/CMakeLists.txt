@@ -17,4 +17,5 @@ target_sources(application INTERFACE
     ./power_control.c
     ./cap_msg.c
     ./observe_task.c
+    ./tjc_hmi_task.c
 )

@@ -59,6 +59,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("D:/tjurm/tju_rm_infantry_assemble/build/bsp/data_communicate/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("D:/tjurm/tju_rm_infantry_assemble/build/bsp/buzzer_detect/cmake_install.cmake")
 endif()
 

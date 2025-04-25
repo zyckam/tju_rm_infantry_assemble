@@ -25,14 +25,15 @@ typedef struct
     int16_t MotorDriveSpeed_RPS[2];
     int16_t MotorRubberCurrent[2];
     int16_t MotorRubberSpeed_RPS[2];
-    float MaxUserPower;
 } power_temp_var_t;
+float MaxUserPower;
 power_temp_var_t power_var = {0};
 
 void fdcan_task(void const *argument)
 {
     /****device enable****/
     power_init();
+    MaxUserPower = 50.0f;
     bsp_fdcan_filterinit(FDCAN1_DEV);
     bsp_fdcan_filterinit(FDCAN2_DEV);
     bsp_fdcan_filterinit(FDCAN3_DEV);
@@ -160,21 +161,31 @@ void fdcan_task(void const *argument)
             dm_enable_motor_mode(dm_motor_state[1].hcan, dm_motor_state[1].id, MIT_MODE);
             vTaskDelay(2);
         }
+
+        power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
+        power_control(&power_var.MotorDriveCurrent[0],
+                      &power_var.MotorDriveSpeed_RPS[0],
+                      &power_var.MotorRubberCurrent[0],
+                      &power_var.MotorRubberSpeed_RPS[0],
+                      MaxUserPower);
+
         if (acv.rc_mode == WHEEL_NORMAL_MODE || acv.rc_mode == SPIN_NORMAL_MODE)
         {
-            power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
-            power_control(&power_var.MotorDriveCurrent[0],
-                          &power_var.MotorDriveSpeed_RPS[0],
-                          &power_var.MotorRubberCurrent[0],
-                          &power_var.MotorRubberSpeed_RPS[0],
-                          50);
+            /*wheel send*/
+            dj_motor_send_current(&hfdcan1, SED_WHEEL,
+                                  0,
+                                  (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio),
+                                  (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * power_data.Ratio),
+                                  0);
         }
-        /*wheel send*/
-        dj_motor_send_current(&hfdcan1, SED_WHEEL,
-                              0,
-                              (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio),
-                              (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * power_data.Ratio),
-                              0);
+        else
+        {
+            dj_motor_send_current(&hfdcan1, SED_WHEEL,
+                                  0,
+                                  (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set),
+                                  (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set),
+                                  0);
+        }
 
         vTaskDelayUntil(&system_clock_fdcan, 1);
     }

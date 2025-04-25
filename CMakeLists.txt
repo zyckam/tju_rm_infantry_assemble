@@ -31,6 +31,7 @@ add_subdirectory(app)
 add_subdirectory(bsp)
 add_subdirectory(bsp/motor_driver)
 add_subdirectory(bsp/referee)
+add_subdirectory(bsp/data_communicate)
 add_subdirectory(bsp/buzzer_detect)
 add_subdirectory(components/controller)
 add_subdirectory(components/devices)
@@ -60,6 +61,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     controller
     bsp
     device
+    data_communicate
     user_lib
     algorithm
     motor_drv
