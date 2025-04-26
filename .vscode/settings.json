@@ -50,6 +50,7 @@
         "vt13_rc_ctrl.h": "c",
         "bsp_tjc_hmi.h": "c",
         "tjc_hmi_task.h": "c",
-        "referee.h": "c"
+        "referee.h": "c",
+        "compile_time.h": "c"
     }
 }

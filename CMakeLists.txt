@@ -82,4 +82,8 @@ add_custom_command(
     POST_BUILD
     COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:${CMAKE_PROJECT_NAME}> ${CMAKE_PROJECT_NAME}.bin
 )
+#######################################add other files
+target_include_directories(controller INTERFACE
+    ./config
+)
 

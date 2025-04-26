@@ -384,9 +384,9 @@ void USART1_IRQHandler(void)
   /* USER CODE END USART1_IRQn 1 */
 }
 
-// /**
-//   * @brief This function handles USART2 global interrupt.
-//   */
+/**
+ * @brief This function handles USART2 global interrupt.
+ */
 // void USART2_IRQHandler(void)
 // {
 //   /* USER CODE BEGIN USART2_IRQn 0 */

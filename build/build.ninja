@@ -42,7 +42,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/main.c.obj: C_COMPILER__tju_rm_uni
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\main.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -50,7 +50,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/gpio.c.obj: C_COMPILER__tju_rm_uni
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\gpio.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -58,7 +58,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/freertos.c.obj: C_COMPILER__tju_rm
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\freertos.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -66,7 +66,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/dma.c.obj: C_COMPILER__tju_rm_univ
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\dma.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -74,7 +74,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/fdcan.c.obj: C_COMPILER__tju_rm_un
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\fdcan.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -82,7 +82,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/memorymap.c.obj: C_COMPILER__tju_r
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\memorymap.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -90,7 +90,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/spi.c.obj: C_COMPILER__tju_rm_univ
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\spi.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -98,7 +98,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/tim.c.obj: C_COMPILER__tju_rm_univ
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\tim.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -106,7 +106,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/usart.c.obj: C_COMPILER__tju_rm_un
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\usart.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -114,7 +114,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_it.c.obj: C_COMPILER__tj
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\stm32h7xx_it.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -122,7 +122,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_hal_msp.c.obj: C_COMPILE
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\stm32h7xx_hal_msp.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -130,7 +130,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj: 
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\stm32h7xx_hal_timebase_tim.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -138,7 +138,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/sysmem.c.obj: C_COMPILER__tju_rm_u
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\sysmem.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -146,7 +146,7 @@ build CMakeFiles/tju_rm_universe.dir/Core/Src/syscalls.c.obj: C_COMPILER__tju_rm
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\Core\Src\syscalls.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\Core\Src
 
@@ -154,7 +154,7 @@ build CMakeFiles/tju_rm_universe.dir/startup_stm32h723xx.s.obj: ASM_COMPILER__tj
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\startup_stm32h723xx.s.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -x assembler-with-cpp -MMD -MP
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir
 
@@ -162,7 +162,7 @@ build CMakeFiles/tju_rm_universe.dir/app/calculate_task.c.obj: C_COMPILER__tju_r
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\calculate_task.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -170,7 +170,7 @@ build CMakeFiles/tju_rm_universe.dir/app/main_task.c.obj: C_COMPILER__tju_rm_uni
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\main_task.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -178,7 +178,7 @@ build CMakeFiles/tju_rm_universe.dir/app/ins_task.c.obj: C_COMPILER__tju_rm_univ
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\ins_task.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -186,7 +186,7 @@ build CMakeFiles/tju_rm_universe.dir/app/remote_control.c.obj: C_COMPILER__tju_r
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\remote_control.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -194,7 +194,7 @@ build CMakeFiles/tju_rm_universe.dir/app/fdcan_task.c.obj: C_COMPILER__tju_rm_un
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\fdcan_task.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -202,7 +202,7 @@ build CMakeFiles/tju_rm_universe.dir/app/referee_task.c.obj: C_COMPILER__tju_rm_
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\referee_task.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -210,7 +210,7 @@ build CMakeFiles/tju_rm_universe.dir/app/power_control.c.obj: C_COMPILER__tju_rm
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\power_control.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -218,7 +218,7 @@ build CMakeFiles/tju_rm_universe.dir/app/cap_msg.c.obj: C_COMPILER__tju_rm_unive
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\cap_msg.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -226,7 +226,7 @@ build CMakeFiles/tju_rm_universe.dir/app/observe_task.c.obj: C_COMPILER__tju_rm_
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\observe_task.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -234,7 +234,7 @@ build CMakeFiles/tju_rm_universe.dir/app/tjc_hmi_task.c.obj: C_COMPILER__tju_rm_
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\app\tjc_hmi_task.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\app
 
@@ -242,7 +242,7 @@ build CMakeFiles/tju_rm_universe.dir/components/controller/pid.c.obj: C_COMPILER
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\controller\pid.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\controller
 
@@ -250,7 +250,7 @@ build CMakeFiles/tju_rm_universe.dir/components/controller/controller.c.obj: C_C
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\controller\controller.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\controller
 
@@ -258,7 +258,7 @@ build CMakeFiles/tju_rm_universe.dir/components/controller/TD.c.obj: C_COMPILER_
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\controller\TD.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\controller
 
@@ -266,7 +266,7 @@ build CMakeFiles/tju_rm_universe.dir/components/controller/Average_Filter.c.obj:
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\controller\Average_Filter.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\controller
 
@@ -274,7 +274,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/bsp_dwt.c.obj: C_COMPILER__tju_rm_unive
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\bsp_dwt.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp
 
@@ -282,7 +282,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/bsp_fdcan.c.obj: C_COMPILER__tju_rm_uni
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\bsp_fdcan.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp
 
@@ -290,7 +290,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/bsp_PWM.c.obj: C_COMPILER__tju_rm_unive
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\bsp_PWM.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp
 
@@ -298,7 +298,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/bsp_rc.c.obj: C_COMPILER__tju_rm_univer
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\bsp_rc.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp
 
@@ -306,7 +306,7 @@ build CMakeFiles/tju_rm_universe.dir/components/devices/BMI088driver.c.obj: C_CO
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\devices\BMI088driver.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\devices
 
@@ -314,7 +314,7 @@ build CMakeFiles/tju_rm_universe.dir/components/devices/BMI088Middleware.c.obj: 
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\devices\BMI088Middleware.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\devices
 
@@ -322,7 +322,7 @@ build CMakeFiles/tju_rm_universe.dir/components/devices/tof_sense.c.obj: C_COMPI
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\devices\tof_sense.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\devices
 
@@ -330,7 +330,7 @@ build CMakeFiles/tju_rm_universe.dir/components/devices/VT13_rc_ctrl.c.obj: C_CO
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\devices\VT13_rc_ctrl.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\devices
 
@@ -338,7 +338,7 @@ build CMakeFiles/tju_rm_universe.dir/components/devices/ws2812.c.obj: C_COMPILER
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\devices\ws2812.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\devices
 
@@ -346,7 +346,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/data_communicate/fdcan_transfer.c.obj: 
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\data_communicate\fdcan_transfer.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\data_communicate
 
@@ -354,7 +354,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/data_communicate/bsp_tjc_hmi.c.obj: C_C
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\data_communicate\bsp_tjc_hmi.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\data_communicate
 
@@ -362,7 +362,7 @@ build CMakeFiles/tju_rm_universe.dir/components/lib/user_lib.c.obj: C_COMPILER__
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\lib\user_lib.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\lib
 
@@ -370,7 +370,7 @@ build CMakeFiles/tju_rm_universe.dir/components/algorithm/QuaternionEKF.c.obj: C
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\algorithm\QuaternionEKF.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\algorithm
 
@@ -378,7 +378,7 @@ build CMakeFiles/tju_rm_universe.dir/components/algorithm/kalman_filter.c.obj: C
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\algorithm\kalman_filter.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\algorithm
 
@@ -386,7 +386,7 @@ build CMakeFiles/tju_rm_universe.dir/components/algorithm/Butterworth_Filter.c.o
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\components\algorithm\Butterworth_Filter.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\components\algorithm
 
@@ -394,7 +394,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/dji_motor.c.obj: C_COMPILE
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver\dji_motor.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver
 
@@ -402,7 +402,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/dm_motor.c.obj: C_COMPILER
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver\dm_motor.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver
 
@@ -410,7 +410,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/unitree_motor.c.obj: C_COM
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver\unitree_motor.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver
 
@@ -418,7 +418,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/motor_driver/crc_ccitt.c.obj: C_COMPILE
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver\crc_ccitt.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\motor_driver
 
@@ -426,7 +426,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/referee/CRC8_CRC16.c.obj: C_COMPILER__t
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\referee\CRC8_CRC16.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\referee
 
@@ -434,7 +434,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/referee/fifo.c.obj: C_COMPILER__tju_rm_
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\referee\fifo.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\referee
 
@@ -442,7 +442,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/referee/referee.c.obj: C_COMPILER__tju_
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\referee\referee.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\referee
 
@@ -450,7 +450,7 @@ build CMakeFiles/tju_rm_universe.dir/bsp/buzzer_detect/buzzer_detect.c.obj: C_CO
   DEFINES = -DSTM32H723xx -DUSE_HAL_DRIVER -DUSE_PWR_LDO_SUPPLY -D__FPU_PRESENT -D__FPU_USED
   DEP_FILE = CMakeFiles\tju_rm_universe.dir\bsp\buzzer_detect\buzzer_detect.c.obj.d
   FLAGS = -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections   -std=gnu11
-  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
+  INCLUDES = -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/CMSIS/DSP/Include -I../app/. -I../components/controller/. -I.././config -I../bsp/. -I../components/devices/. -I../bsp/data_communicate/. -I../components/lib/. -I../components/algorithm/. -I../bsp/motor_driver/. -I../bsp/referee/. -I../bsp/buzzer_detect/.
   OBJECT_DIR = CMakeFiles\tju_rm_universe.dir
   OBJECT_FILE_DIR = CMakeFiles\tju_rm_universe.dir\bsp\buzzer_detect
 

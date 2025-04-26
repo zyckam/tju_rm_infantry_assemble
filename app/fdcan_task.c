@@ -146,6 +146,8 @@ void fdcan_task(void const *argument)
         }
 
         /*function flag*/
+
+#if defined(DM_8009P_USED)
         if ((acv.test_flag.set_helm_zero == 1))
         {
             for (uint8_t i = 0; i < 2; ++i)
@@ -162,6 +164,40 @@ void fdcan_task(void const *argument)
             vTaskDelay(2);
         }
 
+        if ((acv.test_flag.set_joint_zero == 1))
+        {
+            for (uint8_t i = 2; i < 6; ++i)
+            {
+                dm_save_motor_zero(dm_motor_state[i].hcan, dm_motor_state[i].id, dm_motor_state[i].mode);
+            }
+            acv.test_flag.set_joint_zero = 0;
+        }
+        for (uint8_t i = 2; i < 6; ++i)
+        {
+            if (dm_motor_state[i].dm_motor_feedback.state >= 8)
+            {
+                dm_enable_motor_mode(dm_motor_state[i].hcan, dm_motor_state[i].id, MIT_MODE);
+                vTaskDelay(2);
+            }
+        }
+
+#elif defined(GO_8010_USED)
+        if ((acv.test_flag.set_helm_zero == 1))
+        {
+            for (uint8_t i = 0; i < 2; ++i)
+            {
+                dm_save_motor_zero(dm_motor_state[i].hcan, dm_motor_state[i].id, dm_motor_state[i].mode);
+            }
+            acv.test_flag.set_helm_zero = 0;
+        }
+        else if ((dm_motor_state[0].dm_motor_feedback.state >= 8) || (dm_motor_state[1].dm_motor_feedback.state >= 8))
+        {
+            dm_enable_motor_mode(dm_motor_state[0].hcan, dm_motor_state[0].id, MIT_MODE);
+            vTaskDelay(2);
+            dm_enable_motor_mode(dm_motor_state[1].hcan, dm_motor_state[1].id, MIT_MODE);
+            vTaskDelay(2);
+        }
+#endif
         power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
         power_control(&power_var.MotorDriveCurrent[0],
                       &power_var.MotorDriveSpeed_RPS[0],

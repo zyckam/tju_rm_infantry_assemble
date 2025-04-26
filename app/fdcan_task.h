@@ -25,8 +25,10 @@ typedef enum
     REC_WHEEL_LEFT = 0X202,
     REC_WHEEL_RIGHT = 0X203,
     REC_POWER_CALI = 0X212,
-
-    COMMUNICATE_ID = 0X222,
+    /*底盘像云台通信ID*/
+    CHASSIS_TO_GIMBAL_ID = 0X222,
+    /*云台向底盘通信ID*/
+    GIMBAL_TO_CHASSIS_ID = 0X223,
     /*底盘向电容发送ID*/
     CHASSIS_TO_CAP = 0x401,
     /*电容向底盘发送ID*/
