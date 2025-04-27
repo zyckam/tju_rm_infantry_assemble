@@ -46,6 +46,7 @@ void calculate_task(void const *argument)
     xvEstimateKF_Init(&vaEstimateKF);
     dwt_period = DWT_GetDeltaT(&dwt_count);
     vTaskDelay(1);
+    LOG_INFO("calculate_task finish init\n");
     // uint32_t system_clock_calculate = osKernelSysTick();
     while (1)
     {

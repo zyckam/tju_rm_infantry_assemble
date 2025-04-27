@@ -23,11 +23,12 @@ void referee_usart_task(void const *argument)
     init_referee_struct_data();
     fifo_s_init(&referee_fifo, referee_fifo_buf, REFEREE_FIFO_BUF_LENGTH);
     Referee_Init();
+    LOG_INFO("referee task finish init\n");
     while (1)
     {
-        taskENTER_CRITICAL();
+        // taskENTER_CRITICAL();
         referee_unpack_fifo_data();
-        taskEXIT_CRITICAL();
+        // taskEXIT_CRITICAL();
         vTaskDelay(10);
     }
 }

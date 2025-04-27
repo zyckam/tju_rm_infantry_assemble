@@ -4,4 +4,4 @@
 3. 注释掉stm32h7xx_it.c中的USART5_IRQHandler;
 4. 使用unitree电机时,把stm32h7xx_it.c中的USART2_IRQHandler和USART3_IRQHandler注释;
 5. 使用裁判系统时，  不要  把stm32h7xx_it.c中的USART1_IRQHandler注释;
-
+6. 改大堆栈大小#define configTOTAL_HEAP_SIZE ((size_t)20480)

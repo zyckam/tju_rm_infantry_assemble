@@ -18,4 +18,5 @@ target_sources(application INTERFACE
     ./cap_msg.c
     ./observe_task.c
     ./tjc_hmi_task.c
+    ./ospi_log_task.c
 )

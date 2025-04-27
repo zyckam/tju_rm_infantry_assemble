@@ -35,6 +35,9 @@ typedef struct
     uint8_t no_lift_test : 1;
     uint8_t no_gimbal_mode : 1;
     uint8_t restart_cali_motor : 1;
+    uint8_t clear_total_log : 1;
+    uint8_t log_init_down : 1;
+    uint8_t log_stop : 1;
 
 } test_flag_t;
 /* Define the structure for initialization state */

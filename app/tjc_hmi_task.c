@@ -12,7 +12,7 @@
 #include "dji_motor.h"
 #include "dm_motor.h"
 #include "fdcan.h"
-
+#include "bsp_fdcan.h"
 static void log_info(uint8_t *log_str, float run_time);
 extern FDCAN_HandleTypeDef hfdcan1;
 extern FDCAN_HandleTypeDef hfdcan2;
@@ -28,10 +28,6 @@ float run_time = 0;
 float dwt_period_hmi = 0;
 uint32_t dwt_count_hmi = 0;
 
-float connect_detect_count = 0;
-uint8_t first_offline = 0;
-float offline_threadhold = 0.5f;
-
 char run_time_str[20] = {0};
 char str_universe1[90] = {""};
 void hmi_task(void const *argument)
@@ -45,6 +41,7 @@ void hmi_task(void const *argument)
     vTaskDelay(20);
     memset(str_universe1, 0, sizeof(str_universe1));
     vTaskDelay(1000);
+    LOG_INFO("hmi_task finish init\n");
     while (1)
     {
         dwt_period_hmi = DWT_GetDeltaT(&dwt_count_hmi);
@@ -67,83 +64,76 @@ void hmi_task(void const *argument)
         strcat(str_p_pre, num2_str);
         bsp_tjc_hmi_send_data((uint8_t *)str_p_pre, strlen(str_p_pre));
         vTaskDelay(10);
-
-        // ÀëÏß¼ì²â
-        if (buzzer_detect.detect_state_union.loss_sum == 0)
+        if (last_buzzer_detect.detect_sum != buzzer_detect.detect_state_union.loss_sum)
         {
-            first_offline = 0;
-            connect_detect_count = 0;
-            char str[32] = {"page0.g0.txt=\""};
-            strcat(str, "OK\"");
-            bsp_tjc_hmi_send_data((uint8_t *)str, strlen(str));
-            vTaskDelay(10);
-            bsp_tjc_hmi_send_data((uint8_t *)"page0.t0.bco=20424", sizeof("page0.t0.bco=20424") - 1); // ÂÌÉ«
-        }
-        else
-        {
-            connect_detect_count += dwt_period_hmi;
-            if (first_offline == 0)
+            // ÀëÏß¼ì²â
+            if (buzzer_detect.detect_state_union.loss_sum == 0)
             {
-                offline_threadhold = 0.5f;
+                LOG_INFO("ALL ONLINE\n");
+
+                char str[32] = {"page0.g0.txt=\""};
+                strcat(str, "OK\"");
+                bsp_tjc_hmi_send_data((uint8_t *)str, strlen(str));
+                vTaskDelay(10);
+                bsp_tjc_hmi_send_data((uint8_t *)"page0.t0.bco=20424", sizeof("page0.t0.bco=20424") - 1); // ÂÌÉ«
             }
             else
             {
-                offline_threadhold = 3.0f;
-            }
 
-            if (connect_detect_count > offline_threadhold)
-            {
-                first_offline = 1;
-                connect_detect_count = 0;
                 if (buzzer_detect.detect_state_union.detect_target.rc_lose == 1)
+                {
+                    LOG_INFO("rc is loss!!\n");
                     log_info("rc loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.go_left_1 == 1)
+                {
+                    LOG_INFO("joint1 is loss!!\n");
                     log_info("J1 loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.go_left_2 == 1)
+                {
+                    LOG_INFO("joint2 is loss!!\n");
                     log_info("J2 loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.go_right_1 == 1)
+                {
+                    LOG_INFO("joint3 is loss!!\n");
                     log_info("J3 loss!----", run_time);
+                }
+
                 if (buzzer_detect.detect_state_union.detect_target.go_right_2 == 1)
+                {
+                    LOG_INFO("joint4 is loss!!\n");
                     log_info("J4 loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.dm_left_1 == 1)
+                {
+                    LOG_INFO("helm1 is loss!!\n");
                     log_info("H1 loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.dm_right_1 == 1)
+                {
+                    LOG_INFO("helm2 is loss!!\n");
                     log_info("H2 loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.dj_left_1 == 1)
+                {
+                    LOG_INFO("dji1 is loss!!\n");
                     log_info("W1 loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.dj_right_1 == 1)
+                {
+                    LOG_INFO("dji2 is loss!!\n");
                     log_info("W2 loss!----", run_time);
+                }
                 if (buzzer_detect.detect_state_union.detect_target.cap_lose == 1)
+                {
+                    LOG_INFO("cap is loss!!\n");
                     log_info("CAP loss!---", run_time);
+                }
             }
-            // char str[128] = {"page0.g0.txt=\""};
-            // if (buzzer_detect.detect_state_union.detect_target.rc_lose == 1)
-            //     strcat(str, "rc,");
-            // if (buzzer_detect.detect_state_union.detect_target.go_left_1 == 1)
-            //     strcat(str, "joint1,");
-            // if (buzzer_detect.detect_state_union.detect_target.go_left_2 == 1)
-            //     strcat(str, "joint2,");
-            // if (buzzer_detect.detect_state_union.detect_target.go_right_1 == 1)
-            //     strcat(str, "joint3,");
-            // if (buzzer_detect.detect_state_union.detect_target.go_right_2 == 1)
-            //     strcat(str, "joint4,");
-            // if (buzzer_detect.detect_state_union.detect_target.dm_left_1 == 1)
-            //     strcat(str, "helm1,");
-            // if (buzzer_detect.detect_state_union.detect_target.dm_right_1 == 1)
-            //     strcat(str, "helm2,");
-            // if (buzzer_detect.detect_state_union.detect_target.dj_left_1 == 1)
-            //     strcat(str, "wheel1,");
-            // if (buzzer_detect.detect_state_union.detect_target.dj_right_1 == 1)
-            //     strcat(str, "wheel2,");
-            // if (buzzer_detect.detect_state_union.detect_target.cap_lose == 1)
-            //     strcat(str, "cap,");
-
-            // strcat(str, "\"");
-            // bsp_tjc_hmi_send_data((uint8_t *)str, strlen(str));
-            // vTaskDelay(10);
-            // bsp_tjc_hmi_send_data((uint8_t *)"page0.t0.bco=63488", sizeof("page0.t0.bco=63488") - 1); // ºìÉ«
         }
-
+        last_buzzer_detect.detect_sum = buzzer_detect.detect_state_union.loss_sum;
         vTaskDelay(10);
     }
 }
@@ -174,6 +164,22 @@ void log_detect()
             dead_time[i] += dwt_period_hmi;
             if (dead_time[i] > 2.0f)
             {
+                switch (i)
+                {
+                case 0:
+                    LOG_INFO("joint1 overheat\n");
+                    break;
+                case 1:
+                    LOG_INFO("joint2 overheat\n");
+                    break;
+                case 2:
+                    LOG_INFO("joint3 overheat\n");
+                    break;
+                case 3:
+                    LOG_INFO("joint4 overheat\n");
+                    break;
+                }
+
                 char temp_str[30] = {0};
                 char temp_str_num[1] = {0};
                 strcat(temp_str, "J");
@@ -192,6 +198,15 @@ void log_detect()
             dead_time[i] += dwt_period_hmi;
             if (dead_time[i] > 2.0f)
             {
+                switch (i)
+                {
+                case 4:
+                    LOG_INFO("helm1 overheat\n");
+                    break;
+                case 5:
+                    LOG_INFO("helm2 overheat\n");
+                    break;
+                }
                 char temp_str[30] = {0};
                 char temp_str_num[1] = {0};
                 strcat(temp_str, "H");
@@ -210,6 +225,15 @@ void log_detect()
             dead_time[i] += dwt_period_hmi;
             if (dead_time[i] > 2.0f)
             {
+                switch (i)
+                {
+                case 4:
+                    LOG_INFO("wheel1 overheat\n");
+                    break;
+                case 5:
+                    LOG_INFO("wheel2 overheat\n");
+                    break;
+                }
                 char temp_str[30] = {0};
                 char temp_str_num[1] = {0};
                 strcat(temp_str, "W");
@@ -222,15 +246,20 @@ void log_detect()
         }
     }
 
-    if (acv.cap_state.cap_recv_msg.error_flag == 1)
+    static uint8_t last_cap_error = 0;
+    if (acv.cap_state.cap_recv_msg.error_flag != last_cap_error)
     {
-        dead_time[CAP_ERROR] += dwt_period_hmi;
-        if (dead_time[CAP_ERROR] > 2.0f)
+        if (acv.cap_state.cap_recv_msg.error_flag == 1)
         {
+            LOG_INFO("cap error\n");
             log_info(cap_error_log, run_time);
-            dead_time[CAP_ERROR] = 0;
+        }
+        else
+        {
+            LOG_INFO("cap ok\n");
         }
     }
+    last_cap_error = acv.cap_state.cap_recv_msg.error_flag;
 
     if (fabs(power_data.Motors_AllPin - real_power) > 15.0f)
     {
@@ -241,42 +270,64 @@ void log_detect()
             dead_time[POWER_ERROR] = 0;
         }
     }
+    static uint32_t last_can_psr[3] = {0};
 
-    if (hfdcan1.Instance->PSR & 0X00E0)
+    if ((hfdcan1.Instance->PSR & 0X00F0 == 0x00E0) && (last_can_psr[0] & 0X00F0 != 0x00E0))
     {
-        dead_time[FDCAN1_BUSOFF] += dwt_period_hmi;
-        if (dead_time[FDCAN1_BUSOFF] > 2.0f)
-        {
-            log_info("CAN1 busoff!", run_time);
-            dead_time[FDCAN1_BUSOFF] = 0;
-        }
+        LOG_INFO("CAN1 busoff!\n");
+        log_info("CAN1 busoff!", run_time);
+        HAL_FDCAN_Init(&hfdcan1);
+        bsp_fdcan_filterinit(FDCAN1_DEV);
     }
-    if (hfdcan2.Instance->PSR & 0X00E0)
+    else if ((last_can_psr[0] & 0X00F0 == 0x00E0) && (hfdcan1.Instance->PSR & 0X00F0 != 0x00E0))
     {
-        dead_time[FDCAN2_BUSOFF] += dwt_period_hmi;
-        if (dead_time[FDCAN2_BUSOFF] > 2.0f)
-        {
-            log_info("CAN2 busoff!", run_time);
-            dead_time[FDCAN2_BUSOFF] = 0;
-        }
+        LOG_INFO("CAN1 ok!\n");
     }
-    if (hfdcan3.Instance->PSR & 0X00E0)
+
+    if ((hfdcan2.Instance->PSR & 0X00F0 == 0x00E0) && (last_can_psr[1] & 0X00F0 != 0x00E0))
     {
-        dead_time[FDCAN3_BUSOFF] += dwt_period_hmi;
-        if (dead_time[FDCAN3_BUSOFF] > 2.0f)
-        {
-            log_info("CAN3 busoff!", run_time);
-            dead_time[FDCAN3_BUSOFF] = 0;
-        }
+        LOG_INFO("CAN2 busoff!\n");
+        log_info("CAN2 busoff!", run_time);
+        HAL_FDCAN_Init(&hfdcan2);
+        bsp_fdcan_filterinit(FDCAN2_DEV);
     }
+    else if ((last_can_psr[1] & 0X00F0 == 0x00E0) && (hfdcan2.Instance->PSR & 0X00F0 != 0x00E0))
+    {
+        LOG_INFO("CAN2 ok!\n");
+    }
+
+    if ((hfdcan3.Instance->PSR & 0X00F0 == 0x00E0) && (last_can_psr[2] & 0X00F0 != 0x00E0))
+    {
+        LOG_INFO("CAN3 busoff!\n");
+        log_info("CAN3 busoff!", run_time);
+        HAL_FDCAN_Init(&hfdcan3);
+        bsp_fdcan_filterinit(FDCAN3_DEV);
+    }
+    else if ((last_can_psr[2] & 0X00F0 == 0x00E0) && (hfdcan3.Instance->PSR & 0X00F0 != 0x00E0))
+    {
+        LOG_INFO("CAN3 ok!\n");
+    }
+    last_can_psr[0] = hfdcan1.Instance->PSR;
+    last_can_psr[1] = hfdcan2.Instance->PSR;
+    last_can_psr[2] = hfdcan2.Instance->PSR;
+
     if (isnan(acv.sensor_state.ins_angle[0]))
     {
         dead_time[NAN_IMU] += dwt_period_hmi;
         if (dead_time[NAN_IMU] > 2.0f)
         {
+            LOG_INFO("IMU IS NAN!\n");
             log_info(nan_imu_log, run_time);
             dead_time[NAN_IMU] = 0;
+            NVIC_SystemReset();
+            __set_FAULTMASK(1);
         }
+    }
+    if (isnan(acv.leg_wheel_caculate.leg_wheel_state.v_kf) || isinf(acv.leg_wheel_caculate.leg_wheel_state.v_kf))
+    {
+        LOG_INFO("V_kalman IS NAN!\n");
+        NVIC_SystemReset();
+        __set_FAULTMASK(1);
     }
 }
 

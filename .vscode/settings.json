@@ -51,6 +51,10 @@
         "bsp_tjc_hmi.h": "c",
         "tjc_hmi_task.h": "c",
         "referee.h": "c",
-        "compile_time.h": "c"
+        "compile_time.h": "c",
+        "ospi_log_task.h": "c",
+        "struct_typedef.h": "c",
+        "w25q64.h": "c",
+        "bsp_ospi_log.h": "c"
     }
 }

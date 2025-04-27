@@ -13,4 +13,5 @@ target_sources(device INTERFACE
     ./tof_sense.c
     ./VT13_rc_ctrl.c
     ./ws2812.c
+    ./w25q64.c
 )

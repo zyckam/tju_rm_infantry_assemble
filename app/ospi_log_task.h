@@ -1,0 +1,7 @@
+#ifndef OSPILOGTASK_H
+#define OSPILOGTASK_H
+#include "bsp_ospi_log.h"
+void ospi_log_task(void const *argument);
+extern catalog_t catalog;
+#define LOG_INFO(data) bsp_set_syslog(data, &catalog, strlen(data))
+#endif // OSPILOGTASK_H

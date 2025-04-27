@@ -43,13 +43,13 @@ void main_task(void const *argument)
     while (1)
     {
         dwt_period_main = DWT_GetDeltaT(&dwt_count_main);
-        taskENTER_CRITICAL();
+        // taskENTER_CRITICAL();
         /*account to */
 
         rc_mode_update(&acv);
         acv_control_set(&acv);
         // buzzer_warning(dwt_period_main);
-        taskEXIT_CRITICAL();
+        // taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock, 1);
     }
 }

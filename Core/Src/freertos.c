@@ -33,6 +33,7 @@
 #include "bsp_dwt.h"
 #include "referee_task.h"
 #include "tjc_hmi_task.h"
+#include "ospi_log_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -58,6 +59,7 @@ osThreadId insTaskHandle;
 osThreadId fdcanTaskHandle;
 osThreadId refereeTaskHandle;
 osThreadId hmiTaskHandle;
+osThreadId spilogTaskHandle;
 // EventGroupHandle_t chassis_event_group;
 /* USER CODE END Variables */
 osThreadId defaultTaskHandle;
@@ -67,12 +69,12 @@ osThreadId defaultTaskHandle;
 
 /* USER CODE END FunctionPrototypes */
 
-void StartDefaultTask(void const * argument);
+void StartDefaultTask(void const *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
 /* GetIdleTaskMemory prototype (linked to static allocation support) */
-void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskStackBuffer, uint32_t *pulIdleTaskStackSize );
+void vApplicationGetIdleTaskMemory(StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskStackBuffer, uint32_t *pulIdleTaskStackSize);
 
 /* Hook prototypes */
 void vApplicationIdleHook(void);
@@ -106,11 +108,12 @@ void vApplicationGetIdleTaskMemory(StaticTask_t **ppxIdleTaskTCBBuffer, StackTyp
 /* USER CODE END GET_IDLE_TASK_MEMORY */
 
 /**
-  * @brief  FreeRTOS initialization
-  * @param  None
-  * @retval None
-  */
-void MX_FREERTOS_Init(void) {
+ * @brief  FreeRTOS initialization
+ * @param  None
+ * @retval None
+ */
+void MX_FREERTOS_Init(void)
+{
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
@@ -155,9 +158,10 @@ void MX_FREERTOS_Init(void) {
   hmiTaskHandle = osThreadCreate(osThread(hmiTask), NULL);
   osThreadDef(refereeTask, referee_usart_task, osPriorityBelowNormal, 0, 512);
   refereeTaskHandle = osThreadCreate(osThread(refereeTask), NULL);
+  osThreadDef(spilogTask, ospi_log_task, osPriorityBelowNormal, 0, 512);
+  spilogTaskHandle = osThreadCreate(osThread(spilogTask), NULL);
 
   /* USER CODE END RTOS_THREADS */
-
 }
 
 /* USER CODE BEGIN Header_StartDefaultTask */
@@ -167,7 +171,7 @@ void MX_FREERTOS_Init(void) {
  * @retval None
  */
 /* USER CODE END Header_StartDefaultTask */
-void StartDefaultTask(void const * argument)
+void StartDefaultTask(void const *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
   /* Infinite loop */

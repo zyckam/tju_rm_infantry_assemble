@@ -9,6 +9,8 @@ D:/tjurm/tju_rm_infantry_assemble/build/app/CMakeFiles/rebuild_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/app/CMakeFiles/edit_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/CMakeFiles/edit_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/CMakeFiles/rebuild_cache.dir
+D:/tjurm/tju_rm_infantry_assemble/build/bsp/log/CMakeFiles/rebuild_cache.dir
+D:/tjurm/tju_rm_infantry_assemble/build/bsp/log/CMakeFiles/edit_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/motor_driver/CMakeFiles/rebuild_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/motor_driver/CMakeFiles/edit_cache.dir
 D:/tjurm/tju_rm_infantry_assemble/build/bsp/referee/CMakeFiles/edit_cache.dir

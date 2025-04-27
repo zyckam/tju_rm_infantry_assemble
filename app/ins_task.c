@@ -52,7 +52,7 @@ void ins_task(void const *argument)
     while (1)
     {
 
-        taskENTER_CRITICAL();
+        // taskENTER_CRITICAL();
 
         dt = DWT_GetDeltaT(&INS_DWT_Count);
         t += dt;
@@ -99,12 +99,13 @@ void ins_task(void const *argument)
             INS_angle[2] = INS.Roll / 57.295779513f;
         }
 
-        if ((count % 2) == 0)
+        if ((count % 60000) == 0)
         {
+            LOG_INFO("MIN++++\n");
             // IMU_Temperature_Ctrl();
         }
         count++;
-        taskEXIT_CRITICAL();
+        // taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock_imu, 1);
     }
 }

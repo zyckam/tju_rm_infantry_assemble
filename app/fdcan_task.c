@@ -59,6 +59,7 @@ void fdcan_task(void const *argument)
         vTaskDelay(2);
     }
 #elif defined(GO_8010_USED)
+
     rs485_uart_init();
     HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
     HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
@@ -99,6 +100,7 @@ void fdcan_task(void const *argument)
 
     static uint16_t cap_send_count = 0;
     static uint8_t dm_send_index = 0;
+    LOG_INFO("fdcan_task finish init\n");
     while (1)
     {
 

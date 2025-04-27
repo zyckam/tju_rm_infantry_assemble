@@ -29,6 +29,7 @@ message(STATUS "Build robot: " ${B}${ROBOT_TYPE}${E})
 add_subdirectory(cmake/stm32cubemx)
 add_subdirectory(app)
 add_subdirectory(bsp)
+add_subdirectory(bsp/log)
 add_subdirectory(bsp/motor_driver)
 add_subdirectory(bsp/referee)
 add_subdirectory(bsp/data_communicate)
@@ -60,6 +61,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     application
     controller
     bsp
+    ospi_log
     device
     data_communicate
     user_lib
