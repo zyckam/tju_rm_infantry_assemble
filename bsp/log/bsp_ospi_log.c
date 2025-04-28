@@ -3,6 +3,7 @@
 #include "usart.h"
 #include "main_task.h"
 #include "bsp_dwt.h"
+#include "freertos.h"
 /*
 地址划分
 总8192000bytes  hex: 7D0000
@@ -78,7 +79,7 @@ void bsp_set_syslog(uint8_t *data, catalog_t *catalog_get, uint16_t size)
     {
         char temp_head[15] = {0};
         char temp_time[10] = {0};
-        strcat(temp_head, "[");
+        strcat(temp_head, "[LOG][");
         itoa((int)log_run_time, temp_time, 10);
         strcat(temp_head, temp_time);
         strcat(temp_head, ".");
@@ -97,6 +98,7 @@ void bsp_output_log(uint8_t log_type, uint16_t syslog_index)
 {
     memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
     uint8_t temp_tx_size = 0;
+    catalog_t temp_catalog = {0};
     switch (log_type)
     {
 
@@ -105,9 +107,36 @@ void bsp_output_log(uint8_t log_type, uint16_t syslog_index)
         break;
     case FLASH_CATALOG_ZONE:
 
+        uint16_t output_index_count = 0;
+        while (output_index_count <= syslog_index)
+        {
+
+            OSPI_W25Qxx_ReadBuffer(&temp_catalog, flash_table[1].start_address + output_index_count * CATALOG_SIZE, sizeof(catalog_t));
+            /*index*/
+            bsp_send_no_log("log index: ", strlen("log index: "));
+            temp_tx_size = 5;
+            char str_index_num[5] = {0};
+            itoa(temp_catalog.syslog_total_index, str_index_num, 10);
+            memcpy(log_tx_buffer, str_index_num, temp_tx_size);
+            log_tx_buffer[temp_tx_size] = '\n';
+            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, temp_tx_size + 1);
+            DWT_Delay(0.01f);
+            memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
+            /*compile time*/
+            bsp_send_no_log("compile time: ", strlen("compile time: "));
+            temp_tx_size = 32;
+            memcpy(log_tx_buffer, &temp_catalog.compile_time, temp_tx_size);
+            log_tx_buffer[temp_tx_size] = '\n';
+            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, temp_tx_size + 1);
+            DWT_Delay(0.01f);
+            memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
+            memset(&temp_catalog, 0, sizeof(catalog_t));
+            output_index_count++;
+        }
+
         break;
     case FLASH_SYSLOG_ZONE:
-        catalog_t temp_catalog = {0};
+
         uint32_t output_byte_count = 0;
 
         memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
@@ -172,17 +201,63 @@ void bsp_clear_total_log()
 {
     para_t para = {0};
     para.log_total_index = 0;
+    acv.test_flag.log_stop = 1;
     para.write_point = flash_table[2].start_address;
     /*0. stop all log output*/
 
     /*1. clear*/
-    for (uint16_t i = 0; i < 20; ++i)
+    for (uint16_t i = 0; i < 10; ++i)
         OSPI_W25Qxx_BlockErase_64K(i * 0x10000);
 
     /*2. write para_t at first 4k bytes*/
     bsp_set_log_para(&para);
+
+    bsp_send_no_log("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~", sizeof("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~"));
+    // memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
+    // memcpy(log_tx_buffer, "~~~~~~~~~~~ospi flash clear ok~~~~~~~~~", sizeof("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~"));
+    // HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, sizeof(log_tx_buffer));
+    // DWT_Delay(0.01f);
+}
+extern SemaphoreHandle_t print_xSemaphore;
+__attribute__((section(".dma_buffer"), aligned(4)))
+uint8_t print_buffer[128] = {0};
+void bsp_send_no_log(uint8_t *data, uint16_t size)
+{
+    if (acv.test_flag.log_stop == 1)
+        return;
+#if defined(DEBUG_MODE)
+    if (xSemaphoreTake(print_xSemaphore, portMAX_DELAY))
+    {
+
+        char temp_head[15] = {0};
+        char temp_time[10] = {0};
+        strcat(temp_head, "[DEBUG][");
+        itoa((int)log_run_time, temp_time, 10);
+        strcat(temp_head, temp_time);
+        strcat(temp_head, ".");
+        int temp_num = (float)((float)log_run_time - floor(log_run_time)) * 1000;
+        itoa(temp_num, temp_time, 10);
+        strcat(temp_head, temp_time);
+        strcat(temp_head, "]: ");
+        memset(print_buffer, 0, sizeof(print_buffer));
+        memcpy(print_buffer, temp_head, strlen(temp_head));
+        memcpy(&print_buffer[strlen(temp_head)], data, size);
+
+        while (!__HAL_UART_GET_FLAG(&huart7, UART_FLAG_TC))
+        {
+        };
+        HAL_UART_Transmit_DMA(&huart7, print_buffer, strlen(print_buffer));
+
+        xSemaphoreGive(print_xSemaphore); // 释放互斥量
+        DWT_Delay(0.001f);
+    }
+#endif
 }
 
+#define DEBUG_CASE(ID)             \
+    case ID:                       \
+        log_user.user_update = ID; \
+        break;
 void UART7_IRQHandler(void)
 {
     if (huart7.Instance->ISR & UART_FLAG_RXNE)
@@ -197,19 +272,24 @@ void UART7_IRQHandler(void)
         if (log_rx_buffer[0] == 0x67 && log_rx_buffer[1] == 0x67)
         {
             uint8_t data_len = log_rx_buffer[3];
-            if (log_rx_buffer[data_len + 4] == 0xff && log_rx_buffer[data_len + 5] == 0xff && log_rx_buffer[data_len + 6] == 0xff)
+            if (log_rx_buffer[data_len + 4] == 0xff && log_rx_buffer[data_len + 5] == 0xff)
             {
                 switch (log_rx_buffer[2])
                 {
                 case LOG_READ:
                     log_user.user_update = LOG_READ;
-                    log_user.read_id = log_rx_buffer[4];
-
+                    log_user.read_id = ((uint16_t)log_rx_buffer[5] << 8) | log_rx_buffer[4];
                     break;
-                case LOG_CLEAR:
-                    log_user.user_update = LOG_CLEAR;
-
+                case LOG_READ_THIS:
+                    log_user.user_update = LOG_READ_THIS;
+                    log_user.read_id = ((uint16_t)log_rx_buffer[5] << 8) | log_rx_buffer[4];
                     break;
+
+                    DEBUG_CASE(CATALOG_READ)
+                    DEBUG_CASE(LOG_CLEAR)
+                    DEBUG_CASE(DEBUG_TASK)
+                    DEBUG_CASE(DEBUG_STOP)
+                    DEBUG_CASE(DEBUG_START)
                 default:
                     break;
                 }

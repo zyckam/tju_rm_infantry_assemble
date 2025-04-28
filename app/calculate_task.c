@@ -26,13 +26,13 @@ calculate task code there
 #endif
 
 uint32_t dwt_count;
-float dwt_period;
+float dwt_period_calculate;
 filter_user_t filter_user;
 leg_wheel_turn_around_t leg_wheel_turn_around;
 
 void calculate_task(void const *argument)
 {
-
+    PRINT("into calculate_task~\n");
     while (acv.init_state.device_online.chassis_online == 0)
     {
         vTaskDelay(10);
@@ -44,14 +44,14 @@ void calculate_task(void const *argument)
     Butter_worth_Filter_init(&filter_user.pitch_v_bw, 10, 0.001);
     Butter_worth_Filter_init(&filter_user.power_ratio_bw, 10, 0.001);
     xvEstimateKF_Init(&vaEstimateKF);
-    dwt_period = DWT_GetDeltaT(&dwt_count);
+    dwt_period_calculate = DWT_GetDeltaT(&dwt_count);
     vTaskDelay(1);
     LOG_INFO("calculate_task finish init\n");
     // uint32_t system_clock_calculate = osKernelSysTick();
     while (1)
     {
 
-        dwt_period = DWT_GetDeltaT(&dwt_count);
+        dwt_period_calculate = DWT_GetDeltaT(&dwt_count);
         assemble_calculate_loop(&acv);
 
         // vTaskDelayUntil(&system_clock_calculate, 1);
@@ -137,12 +137,12 @@ void wheel_leg_turn_around()
 
             if (leg_wheel_turn_around.joint1_pos_set[i] > leg_wheel_turn_around.joint1_pos_target[i] + 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else if (leg_wheel_turn_around.joint1_pos_set[i] < leg_wheel_turn_around.joint1_pos_target[i] - 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else
@@ -156,12 +156,12 @@ void wheel_leg_turn_around()
 
             if (leg_wheel_turn_around.joint1_pos_set[i] > leg_wheel_turn_around.joint1_pos_target[i] + 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else if (leg_wheel_turn_around.joint1_pos_set[i] < leg_wheel_turn_around.joint1_pos_target[i] - 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else
@@ -202,12 +202,12 @@ void wheel_leg_turn_around()
 
             if (leg_wheel_turn_around.joint1_pos_set[i] + L1_UNIVERSE_OFFSET > leg_wheel_turn_around.joint1_pos_target[i] + 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else if (leg_wheel_turn_around.joint1_pos_set[i] + L1_UNIVERSE_OFFSET < leg_wheel_turn_around.joint1_pos_target[i] - 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else
@@ -221,12 +221,12 @@ void wheel_leg_turn_around()
 
             if (leg_wheel_turn_around.joint1_pos_set[i] + L1_UNIVERSE_OFFSET > leg_wheel_turn_around.joint1_pos_target[i] + 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] -= 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else if (leg_wheel_turn_around.joint1_pos_set[i] + L1_UNIVERSE_OFFSET < leg_wheel_turn_around.joint1_pos_target[i] - 0.05f)
             {
-                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period;
+                leg_wheel_turn_around.joint1_pos_set[i] += 2 * dwt_period_calculate;
                 pos_set = leg_wheel_turn_around.joint1_pos_set[i];
             }
             else
@@ -270,8 +270,8 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         A->leg_wheel_caculate.leg_wheel_state.x = 0;
         A->leg_wheel_caculate.leg_wheel_state.x_set = 0;
     }
-    A->leg_wheel_caculate.leg_wheel_state.x += A->leg_wheel_caculate.leg_wheel_state.v_kf * dwt_period;
-    A->leg_wheel_caculate.leg_wheel_state.x_set += A->leg_wheel_caculate.leg_wheel_state.vx_set * dwt_period;
+    A->leg_wheel_caculate.leg_wheel_state.x += A->leg_wheel_caculate.leg_wheel_state.v_kf * dwt_period_calculate;
+    A->leg_wheel_caculate.leg_wheel_state.x_set += A->leg_wheel_caculate.leg_wheel_state.vx_set * dwt_period_calculate;
     A->leg_wheel_caculate.leg_wheel_state.v_err = -0.5f * A->leg_wheel_caculate.leg_wheel_state.vx_set - A->leg_wheel_caculate.leg_wheel_state.v_kf;
     A->leg_wheel_caculate.leg_wheel_state.x_err = A->leg_wheel_caculate.leg_wheel_state.x_set - A->leg_wheel_caculate.leg_wheel_state.x;
     VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.x_err, -2.0f, 2.0f);
@@ -334,11 +334,11 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         }
 
         float theta_3 = A->leg_wheel_caculate.theta_3[i];
-        if (dwt_period != 0)
-            A->leg_wheel_caculate.theta_3_dot[i] = (theta_3 - A->leg_wheel_caculate.theta_3_last[i]) / dwt_period;
+        if (dwt_period_calculate != 0)
+            A->leg_wheel_caculate.theta_3_dot[i] = (theta_3 - A->leg_wheel_caculate.theta_3_last[i]) / dwt_period_calculate;
         A->leg_wheel_caculate.theta_3_dot_bf[i] = Butter_worth_Filter_calc(&filter_user.theta3_dot_bw[i], A->leg_wheel_caculate.theta_3_dot[i]);
         A->leg_wheel_caculate.theta_3_last[i] = A->leg_wheel_caculate.theta_3[i];
-        A->leg_wheel_caculate.theta_3_acc[i] = (A->leg_wheel_caculate.theta_3_dot[i] - A->leg_wheel_caculate.theta_3_dot_last[i]) / dwt_period;
+        A->leg_wheel_caculate.theta_3_acc[i] = (A->leg_wheel_caculate.theta_3_dot[i] - A->leg_wheel_caculate.theta_3_dot_last[i]) / dwt_period_calculate;
         A->leg_wheel_caculate.theta_3_dot_last[i] = A->leg_wheel_caculate.theta_3_dot[i];
 
         float sin_theta_3 = arm_sin_f32(theta_3);
@@ -354,10 +354,10 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         A->leg_wheel_caculate.leg_wheel_state.leg_length[i] = sqrtf(L1 * L1 + L2 * L2 + 2 * L1 * L2 * (sin_theta_1 * sin_theta_1_2 + cos_theta_1 * cos_theta_1_2));
         A->leg_wheel_caculate.leg_wheel_state.leg_height[i] = A->leg_wheel_caculate.leg_wheel_state.leg_length[i] * cos_theta_3;
 
-        A->leg_wheel_caculate.leg_wheel_state.leg_length_v[i] = (A->leg_wheel_caculate.leg_wheel_state.leg_length[i] - A->leg_wheel_caculate.leg_wheel_state.leg_length_last[i]) / dwt_period;
+        A->leg_wheel_caculate.leg_wheel_state.leg_length_v[i] = (A->leg_wheel_caculate.leg_wheel_state.leg_length[i] - A->leg_wheel_caculate.leg_wheel_state.leg_length_last[i]) / dwt_period_calculate;
         A->leg_wheel_caculate.leg_wheel_state.leg_length_last[i] = A->leg_wheel_caculate.leg_wheel_state.leg_length[i];
 
-        A->leg_wheel_caculate.leg_wheel_state.leg_length_acc[i] = (A->leg_wheel_caculate.leg_wheel_state.leg_length_v[i] - A->leg_wheel_caculate.leg_wheel_state.leg_length_v_last[i]) / dwt_period;
+        A->leg_wheel_caculate.leg_wheel_state.leg_length_acc[i] = (A->leg_wheel_caculate.leg_wheel_state.leg_length_v[i] - A->leg_wheel_caculate.leg_wheel_state.leg_length_v_last[i]) / dwt_period_calculate;
         A->leg_wheel_caculate.leg_wheel_state.leg_length_v_last[i] = A->leg_wheel_caculate.leg_wheel_state.leg_length_v[i];
 
         A->leg_wheel_caculate.matrix_convert[i][0] = (-L1 * sin_theta_1 - L2 * sin_theta_1_2) * sin_theta_3 + (L1 * cos_theta_1 + L2 * cos_theta_1_2) * cos_theta_3;

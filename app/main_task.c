@@ -31,6 +31,7 @@ uint32_t dwt_count_main;
 float dwt_period_main;
 void main_task(void const *argument)
 {
+    PRINT("into main_task~\n");
     buzzer_detect_init();
     control_init(&acv);
     while (acv.init_state.device_online.rc_online == 0)

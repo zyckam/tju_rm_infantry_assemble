@@ -3,6 +3,7 @@
 #include "stdint.h"
 #include "struct_typedef.h"
 
+#define MAX_CATALOG 900
 #define CATALOG_SIZE 50
 #define SYSLOG_SIZE 9040
 
@@ -11,7 +12,14 @@ typedef enum
 
     /*no 0*/
     LOG_READ = 0X01,
+    LOG_READ_THIS = 0X02,
+    CATALOG_READ = 0X03,
     LOG_CLEAR = 0XFF,
+
+    DEBUG_TASK = 0X11,
+    DEBUG_STOP = 0XEE,
+    DEBUG_START = 0XEF,
+
 } log_user_id_e;
 
 typedef enum
@@ -57,6 +65,7 @@ void bsp_set_catalog(catalog_t *catalog_set);
 void bsp_get_catalog(catalog_t *catalog_get);
 void bsp_output_log(uint8_t log_type, uint16_t syslog_index);
 void bsp_set_syslog(uint8_t *data, catalog_t *catalog_get, uint16_t size);
+void bsp_send_no_log(uint8_t *data, uint16_t size);
 void bsp_clear_total_log();
 
 #endif // BSP_OSPI_LOG_H

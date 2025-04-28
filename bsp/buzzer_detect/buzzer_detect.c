@@ -6,14 +6,14 @@ buzzer_detect_t buzzer_detect =
         .loudness = 0.06f,
         .white_list =
             // (1 << RC_LOSE) |
-            // (1 << GO_LEFT_1) |
-            // (1 << GO_LEFT_2) |
-            // (1 << GO_RIGHT_1) |
-            // (1 << GO_RIGHT_2) |
-            // (1 << DJ_LEFT_1) |
-            // (1 << DJ_RIGHT_1) |
-            // (1 << DM_LEFT_1) |
-            // (1 << DM_RIGHT_1) |
+        (1 << JOINT1) |
+        (1 << JOINT2) |
+        // (1 << JOINT3) |
+        // (1 << JOINT4) |
+        // (1 << DJ_LEFT_1) |
+        (1 << DJ_RIGHT_1) |
+        (1 << DM_LEFT_1) |
+        (1 << DM_RIGHT_1) |
         (1 << CAP_LOSE) |
         (1 << REFEREE_LOSE) |
         (1 << GIMBAL_LOSE) |
@@ -58,17 +58,11 @@ void buzzer_warning(float dwt_dt)
                 buzzer_detect.buzzer_work_time += dwt_dt;
                 switch (i)
                 {
-#if defined(DM_8009P_USED)
-                case DM_8009_1:
-                case DM_8009_2:
-                case DM_8009_3:
-                case DM_8009_4:
-#elif defined(GO_8010_USED)
-                case GO_LEFT_1:
-                case GO_LEFT_2:
-                case GO_RIGHT_1:
-                case GO_RIGHT_2:
-#endif
+
+                case JOINT1:
+                case JOINT2:
+                case JOINT3:
+                case JOINT4:
                 case DJ_LEFT_1:
                 case DJ_RIGHT_1:
                 case DM_LEFT_1:

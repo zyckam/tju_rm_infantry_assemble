@@ -18,7 +18,7 @@ const fp32 zb[3] = {0, 0, 1};
 fp32 INS_angle[3] = {0, 0, 0};
 
 uint32_t INS_DWT_Count = 0;
-fp32 dt = 0, t = 0;
+fp32 dwt_period_ins = 0, t = 0;
 fp32 RefTemp = 40;
 
 static void IMU_Param_Correction(IMU_Param_t *param, fp32 gyro[3], fp32 accel[3]);
@@ -39,12 +39,13 @@ void INS_Init(void)
 
     INS.AccelLPF = 0.0085;
 
-    dt = DWT_GetDeltaT(&INS_DWT_Count);
+    dwt_period_ins = DWT_GetDeltaT(&INS_DWT_Count);
     DWT_Delay(0.001f);
 }
 
 void ins_task(void const *argument)
 {
+    PRINT("into ins_task~\n");
     static uint32_t count = 0;
     const fp32 gravity[3] = {0, 0, 9.81f};
     INS_Init();
@@ -54,8 +55,8 @@ void ins_task(void const *argument)
 
         // taskENTER_CRITICAL();
 
-        dt = DWT_GetDeltaT(&INS_DWT_Count);
-        t += dt;
+        dwt_period_ins = DWT_GetDeltaT(&INS_DWT_Count);
+        t += dwt_period_ins;
 
         if (t > 2)
             ins_ok_flag = 1;
@@ -74,7 +75,7 @@ void ins_task(void const *argument)
             INS.atanxz = -atan2f(INS.Accel[X], INS.Accel[Z]) * 180 / PI;
             INS.atanyz = atan2f(INS.Accel[Y], INS.Accel[Z]) * 180 / PI;
 
-            IMU_QuaternionEKF_Update(INS.Gyro[X], INS.Gyro[Y], INS.Gyro[Z], INS.Accel[X], INS.Accel[Y], INS.Accel[Z], dt);
+            IMU_QuaternionEKF_Update(INS.Gyro[X], INS.Gyro[Y], INS.Gyro[Z], INS.Accel[X], INS.Accel[Y], INS.Accel[Z], dwt_period_ins);
 
             memcpy(INS.q, QEKF_INS.q, sizeof(QEKF_INS.q));
 
@@ -85,7 +86,7 @@ void ins_task(void const *argument)
             fp32 gravity_b[3];
             EarthFrameToBodyFrame(gravity, gravity_b, INS.q);
             for (uint8_t i = 0; i < 3; i++)
-                INS.MotionAccel_b[i] = (INS.Accel[i] - gravity_b[i]) * dt / (INS.AccelLPF + dt) + INS.MotionAccel_b[i] * INS.AccelLPF / (INS.AccelLPF + dt);
+                INS.MotionAccel_b[i] = (INS.Accel[i] - gravity_b[i]) * dwt_period_ins / (INS.AccelLPF + dwt_period_ins) + INS.MotionAccel_b[i] * INS.AccelLPF / (INS.AccelLPF + dwt_period_ins);
 
             BodyFrameToEarthFrame(INS.MotionAccel_b, INS.MotionAccel_n, INS.q);
 
@@ -110,13 +111,13 @@ void ins_task(void const *argument)
     }
 }
 
-// void QuaternionUpdate(fp32 *q, fp32 gx, fp32 gy, fp32 gz, fp32 dt)
+// void QuaternionUpdate(fp32 *q, fp32 gx, fp32 gy, fp32 gz, fp32 dwt_period_ins)
 // {
 //     float qa, qb, qc;
 
-//     gx *= 0.5f * dt;
-//     gy *= 0.5f * dt;
-//     gz *= 0.5f * dt;
+//     gx *= 0.5f * dwt_period_ins;
+//     gy *= 0.5f * dwt_period_ins;
+//     gz *= 0.5f * dwt_period_ins;
 //     qa = q[0];
 //     qb = q[1];
 //     qc = q[2];

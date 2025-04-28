@@ -73,7 +73,7 @@ void USART2_IRQHandler(void)
                 memset(&RxBuffer[0][0], 0, sizeof(RxBuffer[0]) / 2);
                 extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
                 go_8010_period[LEFT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_OUT_MOTOR]);
-                BUZZER_DETECT(GO_LEFT_1);
+                BUZZER_DETECT(JOINT1);
             }
 
             else if ((RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_OUT_MOTOR].id)
@@ -82,7 +82,7 @@ void USART2_IRQHandler(void)
                 memset(&RxBuffer[0][16], 0, sizeof(RxBuffer[0]) / 2);
                 extract_data(&GO_8010_recv[LEFT_OUT_MOTOR]);
                 go_8010_period[LEFT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_OUT_MOTOR]);
-                BUZZER_DETECT(GO_LEFT_1);
+                BUZZER_DETECT(JOINT1);
             }
             else if ((RxBuffer[0][2] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
             {
@@ -90,7 +90,7 @@ void USART2_IRQHandler(void)
                 memset(&RxBuffer[0][0], 0, sizeof(RxBuffer[0]) / 2);
                 extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
                 go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
-                BUZZER_DETECT(GO_LEFT_2);
+                BUZZER_DETECT(JOINT2);
             }
             else if ((RxBuffer[0][18] & 0x0f) == GO_8010_send[LEFT_IN_MOTOR].id)
             {
@@ -98,7 +98,7 @@ void USART2_IRQHandler(void)
                 memset(&RxBuffer[0][16], 0, sizeof(RxBuffer[0]) / 2);
                 extract_data(&GO_8010_recv[LEFT_IN_MOTOR]);
                 go_8010_period[LEFT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[LEFT_IN_MOTOR]);
-                BUZZER_DETECT(GO_LEFT_2);
+                BUZZER_DETECT(JOINT2);
             }
         }
         else
@@ -148,7 +148,7 @@ void USART3_IRQHandler(void)
                 memset(&RxBuffer[1][0], 0, sizeof(RxBuffer[1]) / 2);
                 extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
                 go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
-                BUZZER_DETECT(GO_RIGHT_1);
+                BUZZER_DETECT(JOINT3);
             }
             else if ((RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_OUT_MOTOR].id)
             {
@@ -156,7 +156,7 @@ void USART3_IRQHandler(void)
                 memset(&RxBuffer[1][16], 0, sizeof(RxBuffer[1]) / 2);
                 extract_data(&GO_8010_recv[RIGHT_OUT_MOTOR]);
                 go_8010_period[RIGHT_OUT_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_OUT_MOTOR]);
-                BUZZER_DETECT(GO_RIGHT_1);
+                BUZZER_DETECT(JOINT3);
             }
             else if ((RxBuffer[1][2] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
             {
@@ -164,7 +164,7 @@ void USART3_IRQHandler(void)
                 memset(&RxBuffer[1][0], 0, sizeof(RxBuffer[1]) / 2);
                 extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
                 go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
-                BUZZER_DETECT(GO_RIGHT_2);
+                BUZZER_DETECT(JOINT4);
             }
             else if ((RxBuffer[1][18] & 0x0f) == GO_8010_send[RIGHT_IN_MOTOR].id)
             {
@@ -172,7 +172,7 @@ void USART3_IRQHandler(void)
                 memset(&RxBuffer[1][16], 0, sizeof(RxBuffer[1]) / 2);
                 extract_data(&GO_8010_recv[RIGHT_IN_MOTOR]);
                 go_8010_period[RIGHT_IN_MOTOR] = DWT_GetDeltaT(&go_8010_count[RIGHT_IN_MOTOR]);
-                BUZZER_DETECT(GO_RIGHT_2);
+                BUZZER_DETECT(JOINT4);
             }
         }
         else

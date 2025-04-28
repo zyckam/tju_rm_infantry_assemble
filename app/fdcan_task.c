@@ -32,6 +32,7 @@ power_temp_var_t power_var = {0};
 void fdcan_task(void const *argument)
 {
     /****device enable****/
+    PRINT("into fdcan_task~\n");
     power_init();
     MaxUserPower = 50.0f;
     bsp_fdcan_filterinit(FDCAN1_DEV);

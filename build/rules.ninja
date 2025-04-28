@@ -35,7 +35,7 @@ rule C_COMPILER__tju_rm_universe_
 # Rule for linking C executable.
 
 rule C_EXECUTABLE_LINKER__tju_rm_universe_
-  command = cmd.exe /C "$PRE_LINK && "D:\arm_gcc\13.3 rel1\bin\arm-none-eabi-gcc.exe" $FLAGS -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -T "D:/tjurm/tju_rm_infantry_assemble/STM32H723XG_FLASH.ld" --specs=nano.specs -Wl,-Map=tju_rm_universe.map -Wl,--gc-sections -Wl,--start-group -lc -lm -Wl,--end-group -Wl,--print-memory-usage $LINK_FLAGS @$RSP_FILE  -o $TARGET_FILE  && $POST_BUILD"
+  command = cmd.exe /C "$PRE_LINK && "D:\arm_gcc\13.3 rel1\bin\arm-none-eabi-gcc.exe" $FLAGS -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -O1 -g3 -w -gdwarf-4 -std=c11 -T "D:/tjurm/tju_rm_infantry_assemble/STM32H723XG_FLASH.ld" --specs=nano.specs -Wl,-Map=tju_rm_universe.map -Wl,--gc-sections -Wl,--start-group -lc -lm -Wl,--end-group -Wl,--print-memory-usage $LINK_FLAGS @$RSP_FILE  -o $TARGET_FILE  && $POST_BUILD"
   description = Linking C executable $TARGET_FILE
   rspfile = $RSP_FILE
   rspfile_content = $in $LINK_PATH $LINK_LIBRARIES

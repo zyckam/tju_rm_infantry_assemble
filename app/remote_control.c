@@ -85,11 +85,12 @@ void slove_data_error(void)
 
 void UART5_IRQHandler(void)
 {
-    if (huart5.Instance->ISR & UART_FLAG_RXNE)
-    {
-        __HAL_UART_CLEAR_PEFLAG(&huart5);
-    }
-    else if (UART5->ISR & UART_FLAG_IDLE)
+    // if (huart5.Instance->ISR & UART_FLAG_RXNE)
+    // {
+    //     __HAL_UART_CLEAR_PEFLAG(&huart5);
+    // }
+    // else
+    if (UART5->ISR & UART_FLAG_IDLE)
     {
         uint16_t this_time_rx_len = 0;
 
@@ -126,6 +127,8 @@ void UART5_IRQHandler(void)
             }
         }
     }
+    __HAL_UART_CLEAR_PEFLAG(&huart5);
+    // HAL_UART_IRQHandler(&huart5);
 }
 
 static int16_t RC_abs(int16_t value)

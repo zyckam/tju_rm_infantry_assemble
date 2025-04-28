@@ -4,6 +4,7 @@
 #include "protocol.h"
 #include "referee.h"
 #include "cmsis_os.h"
+#include "bsp_dwt.h"
 static void referee_unpack_fifo_data(void);
 
 extern UART_HandleTypeDef huart1;
@@ -17,15 +18,18 @@ fifo_s_t referee_fifo;
 uint8_t referee_fifo_buf[REFEREE_FIFO_BUF_LENGTH];
 unpack_data_t referee_unpack_obj;
 
+uint32_t dwt_count_referee;
+float dwt_period_referee;
 void referee_usart_task(void const *argument)
 {
-
+    PRINT("into referee_usart_task~\n");
     init_referee_struct_data();
     fifo_s_init(&referee_fifo, referee_fifo_buf, REFEREE_FIFO_BUF_LENGTH);
     Referee_Init();
     LOG_INFO("referee task finish init\n");
     while (1)
     {
+        dwt_period_referee = DWT_GetDeltaT(&dwt_count_referee);
         // taskENTER_CRITICAL();
         referee_unpack_fifo_data();
         // taskEXIT_CRITICAL();

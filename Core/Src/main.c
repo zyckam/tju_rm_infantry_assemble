@@ -35,7 +35,7 @@
 #include "BMI088driver.h"
 #include "remote_control.h"
 #include "w25q64.h"
-
+#include "bsp_ospi_log.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -117,6 +117,7 @@ int main(void)
   MX_OCTOSPI2_Init();
   MX_UART7_Init();
   /* USER CODE BEGIN 2 */
+
   remote_control_init();
   HAL_TIM_Base_Start_IT(&htim1);
   // HAL_GPIO_WritePin(EN_5V_GPIO_Port, EN_5V_Pin, GPIO_PIN_SET);
@@ -124,6 +125,9 @@ int main(void)
   {
   };
   OSPI_W25Qxx_Init();
+  bsp_log_init();
+  // memcpy(init_uart_tx_buffer,"board inir down in main.c\n")
+  HAL_UART_Transmit_DMA(&huart7, "board init ok in main.c\n", sizeof("board init ok in main.c\n"));
   /* USER CODE END 2 */
 
   /* Call init function for freertos objects (in cmsis_os2.c) */

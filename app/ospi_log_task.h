@@ -4,4 +4,5 @@
 void ospi_log_task(void const *argument);
 extern catalog_t catalog;
 #define LOG_INFO(data) bsp_set_syslog(data, &catalog, strlen(data))
+#define PRINT(data) bsp_send_no_log(data, strlen(data))
 #endif // OSPILOGTASK_H

@@ -5,17 +5,12 @@
 // Your declarations and definitions go here
 typedef enum
 {
-#if defined(DM_8009P_USED)
-    DM_8009_1 = 0, // 0
-    DM_8009_2,     // 1
-    DM_8009_3,     // 2
-    DM_8009_4,     // 3
-#elif defined(GO_8010_USED)
-    GO_LEFT_1 = 0, // 0
-    GO_LEFT_2,     // 1
-    GO_RIGHT_1,    // 2
-    GO_RIGHT_2,    // 3
-#endif
+
+    JOINT1 = 0, // 0
+    JOINT2,     // 1
+    JOINT3,     // 2
+    JOINT4,     // 3
+
     DM_LEFT_1,  // 4
     DM_RIGHT_1, // 5
     DJ_LEFT_1,  // 6
@@ -40,14 +35,14 @@ typedef struct
         uint32_t loss_sum; // 0: off, 1: on, 2: beep, 3: alarm
         struct
         {
-            uint8_t go_left_1 : 1;
-            uint8_t go_left_2 : 1;
-            uint8_t go_right_1 : 1;
-            uint8_t go_right_2 : 1;
-            uint8_t dj_left_1 : 1;
-            uint8_t dj_right_1 : 1;
+            uint8_t joint1 : 1;
+            uint8_t joint2 : 1;
+            uint8_t joint3 : 1;
+            uint8_t joint4 : 1;
             uint8_t dm_left_1 : 1;
             uint8_t dm_right_1 : 1;
+            uint8_t dj_left_1 : 1;
+            uint8_t dj_right_1 : 1;
 
             uint8_t cap_lose : 1;
             uint8_t rc_lose : 1;

@@ -38,6 +38,7 @@ typedef struct
     uint8_t clear_total_log : 1;
     uint8_t log_init_down : 1;
     uint8_t log_stop : 1;
+    uint8_t debug_stop : 1;
 
 } test_flag_t;
 /* Define the structure for initialization state */

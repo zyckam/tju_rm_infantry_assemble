@@ -32,6 +32,7 @@ char run_time_str[20] = {0};
 char str_universe1[90] = {""};
 void hmi_task(void const *argument)
 {
+    PRINT("into hmi_task~\n");
     vTaskDelay(200);
     bsp_tjc_hmi_init();
     strcat(str_universe1, "page1.t0.txt+=\"");
@@ -41,6 +42,7 @@ void hmi_task(void const *argument)
     vTaskDelay(20);
     memset(str_universe1, 0, sizeof(str_universe1));
     vTaskDelay(1000);
+    last_buzzer_detect.detect_sum = 0x7fff;
     LOG_INFO("hmi_task finish init\n");
     while (1)
     {
@@ -66,6 +68,181 @@ void hmi_task(void const *argument)
         vTaskDelay(10);
         if (last_buzzer_detect.detect_sum != buzzer_detect.detect_state_union.loss_sum)
         {
+            for (uint8_t i = 0; i < 32; ++i)
+            {
+                if (((last_buzzer_detect.detect_sum ^ buzzer_detect.detect_state_union.loss_sum) & ((1 << i))) == (1 << i))
+                {
+                    switch (i)
+                    {
+
+                    case JOINT1:
+
+                        if (buzzer_detect.detect_state_union.detect_target.joint1 == 1)
+                        {
+                            LOG_INFO("joint1 is loss!!\n");
+                            log_info("J1 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("joint1 connect!!\n");
+                            log_info("J1 connect!----", run_time);
+                        }
+                        break;
+                    case JOINT2:
+                        if (buzzer_detect.detect_state_union.detect_target.joint2 == 1)
+                        {
+                            LOG_INFO("joint2 is loss!!\n");
+                            log_info("J2 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("joint2 connect!!\n");
+                            log_info("J2 connect!----", run_time);
+                        }
+                        break;
+                    case JOINT3:
+                        if (buzzer_detect.detect_state_union.detect_target.joint3 == 1)
+                        {
+                            LOG_INFO("joint3 is loss!!\n");
+                            log_info("J3 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("joint2 connect!!\n");
+                            log_info("J3 connect!----", run_time);
+                        }
+                        break;
+                    case JOINT4:
+                        if (buzzer_detect.detect_state_union.detect_target.joint4 == 1)
+                        {
+                            LOG_INFO("joint4 is loss!!\n");
+                            log_info("J4 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("joint4 connect!!\n");
+                            log_info("J4 connect!----", run_time);
+                        }
+                        break;
+                    case DM_LEFT_1:
+                        if (buzzer_detect.detect_state_union.detect_target.dm_left_1 == 1)
+                        {
+                            LOG_INFO("helm1 is loss!!\n");
+                            log_info("H1 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("helm1 connect!!\n");
+                            log_info("H1 connect!----", run_time);
+                        }
+                        break;
+                    case DM_RIGHT_1:
+                        if (buzzer_detect.detect_state_union.detect_target.dm_right_1 == 1)
+                        {
+                            LOG_INFO("helm2 is loss!!\n");
+                            log_info("H2 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("helm2 connect!!\n");
+                            log_info("H2 connect!----", run_time);
+                        }
+                        break;
+                    case DJ_LEFT_1:
+                        if (buzzer_detect.detect_state_union.detect_target.dj_left_1 == 1)
+                        {
+                            LOG_INFO("wheel1 is loss!!\n");
+                            log_info("W1 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("wheel1 connect!!\n");
+                            log_info("w1 connect!----", run_time);
+                        }
+                        break;
+                    case DJ_RIGHT_1:
+                        if (buzzer_detect.detect_state_union.detect_target.dj_right_1 == 1)
+                        {
+                            LOG_INFO("wheel2 is loss!!\n");
+                            log_info("W2 loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("wheel2 connect!!\n");
+                            log_info("w2 connect!----", run_time);
+                        }
+                        break;
+                    case CAP_LOSE:
+                        if (buzzer_detect.detect_state_union.detect_target.cap_lose == 1)
+                        {
+                            LOG_INFO("cap is loss!!\n");
+                            log_info("CAP loss!---", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("cap connect!!\n");
+                            log_info("CAP connect---", run_time);
+                        }
+                        break;
+                    case RC_LOSE:
+                        if (buzzer_detect.detect_state_union.detect_target.rc_lose == 1)
+                        {
+                            LOG_INFO("rc is loss!!\n");
+                            log_info("rc loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("rc connect!!\n");
+                            log_info("rc connect!----", run_time);
+                        }
+                        break;
+                    case REFEREE_LOSE:
+                        if (buzzer_detect.detect_state_union.detect_target.referee_lose == 1)
+                        {
+                            LOG_INFO("referee loss!!\n");
+                            log_info("referee loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("referee connect!!\n");
+                            log_info("referee connect!----", run_time);
+                        }
+                        break;
+                    case GIMBAL_LOSE:
+                        if (buzzer_detect.detect_state_union.detect_target.gimbal_lose == 1)
+                        {
+                            LOG_INFO("gimbal loss!!\n");
+                            log_info("gimbal loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("gimbal connect!!\n");
+                            log_info("gimbal connect!----", run_time);
+                        }
+                        break;
+                    case TOF_LOSS:
+                        if (buzzer_detect.detect_state_union.detect_target.gimbal_lose == 1)
+                        {
+                            LOG_INFO("tof loss!!\n");
+                            log_info("tof loss!----", run_time);
+                        }
+                        else
+                        {
+                            LOG_INFO("tof connect!!\n");
+                            log_info("tof connect!----", run_time);
+                        }
+                        break;
+
+                    case PERIOD_DISORDER:
+
+                        break;
+
+                    default:
+                        break;
+                    }
+                }
+            }
+
             // ÀëÏß¼ì²â
             if (buzzer_detect.detect_state_union.loss_sum == 0)
             {
@@ -76,61 +253,6 @@ void hmi_task(void const *argument)
                 bsp_tjc_hmi_send_data((uint8_t *)str, strlen(str));
                 vTaskDelay(10);
                 bsp_tjc_hmi_send_data((uint8_t *)"page0.t0.bco=20424", sizeof("page0.t0.bco=20424") - 1); // ÂÌÉ«
-            }
-            else
-            {
-
-                if (buzzer_detect.detect_state_union.detect_target.rc_lose == 1)
-                {
-                    LOG_INFO("rc is loss!!\n");
-                    log_info("rc loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.go_left_1 == 1)
-                {
-                    LOG_INFO("joint1 is loss!!\n");
-                    log_info("J1 loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.go_left_2 == 1)
-                {
-                    LOG_INFO("joint2 is loss!!\n");
-                    log_info("J2 loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.go_right_1 == 1)
-                {
-                    LOG_INFO("joint3 is loss!!\n");
-                    log_info("J3 loss!----", run_time);
-                }
-
-                if (buzzer_detect.detect_state_union.detect_target.go_right_2 == 1)
-                {
-                    LOG_INFO("joint4 is loss!!\n");
-                    log_info("J4 loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.dm_left_1 == 1)
-                {
-                    LOG_INFO("helm1 is loss!!\n");
-                    log_info("H1 loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.dm_right_1 == 1)
-                {
-                    LOG_INFO("helm2 is loss!!\n");
-                    log_info("H2 loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.dj_left_1 == 1)
-                {
-                    LOG_INFO("dji1 is loss!!\n");
-                    log_info("W1 loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.dj_right_1 == 1)
-                {
-                    LOG_INFO("dji2 is loss!!\n");
-                    log_info("W2 loss!----", run_time);
-                }
-                if (buzzer_detect.detect_state_union.detect_target.cap_lose == 1)
-                {
-                    LOG_INFO("cap is loss!!\n");
-                    log_info("CAP loss!---", run_time);
-                }
             }
         }
         last_buzzer_detect.detect_sum = buzzer_detect.detect_state_union.loss_sum;
@@ -275,6 +397,7 @@ void log_detect()
     if ((hfdcan1.Instance->PSR & 0X00F0 == 0x00E0) && (last_can_psr[0] & 0X00F0 != 0x00E0))
     {
         LOG_INFO("CAN1 busoff!\n");
+        LOG_INFO("CAN1 RESET!!!!\n");
         log_info("CAN1 busoff!", run_time);
         HAL_FDCAN_Init(&hfdcan1);
         bsp_fdcan_filterinit(FDCAN1_DEV);
@@ -287,6 +410,7 @@ void log_detect()
     if ((hfdcan2.Instance->PSR & 0X00F0 == 0x00E0) && (last_can_psr[1] & 0X00F0 != 0x00E0))
     {
         LOG_INFO("CAN2 busoff!\n");
+        LOG_INFO("CAN2 RESET!!!!\n");
         log_info("CAN2 busoff!", run_time);
         HAL_FDCAN_Init(&hfdcan2);
         bsp_fdcan_filterinit(FDCAN2_DEV);
@@ -299,6 +423,7 @@ void log_detect()
     if ((hfdcan3.Instance->PSR & 0X00F0 == 0x00E0) && (last_can_psr[2] & 0X00F0 != 0x00E0))
     {
         LOG_INFO("CAN3 busoff!\n");
+        LOG_INFO("CAN3 RESET!!!!\n");
         log_info("CAN3 busoff!", run_time);
         HAL_FDCAN_Init(&hfdcan3);
         bsp_fdcan_filterinit(FDCAN3_DEV);
@@ -317,6 +442,7 @@ void log_detect()
         if (dead_time[NAN_IMU] > 2.0f)
         {
             LOG_INFO("IMU IS NAN!\n");
+            LOG_INFO("SYSTEM RESET!!!!\n");
             log_info(nan_imu_log, run_time);
             dead_time[NAN_IMU] = 0;
             NVIC_SystemReset();
@@ -326,6 +452,7 @@ void log_detect()
     if (isnan(acv.leg_wheel_caculate.leg_wheel_state.v_kf) || isinf(acv.leg_wheel_caculate.leg_wheel_state.v_kf))
     {
         LOG_INFO("V_kalman IS NAN!\n");
+        LOG_INFO("SYSTEM RESET!!!!\n");
         NVIC_SystemReset();
         __set_FAULTMASK(1);
     }

@@ -26,6 +26,7 @@
 #include "buzzer_detect.h"
 #include "ws2812.h"
 #include "user_lib.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -113,12 +114,17 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
+  LOG_INFO("INTO HARDFAULT!!!!\n");
+  LOG_INFO("SYSTEM RESET!!!!\n");
+
   buzzer_detect_init();
   /* USER CODE END HardFault_IRQn 0 */
   while (1)
   {
     /* USER CODE BEGIN W1_HardFault_IRQn 0 */
     TIM_Set_PWM(&htim12, TIM_CHANNEL_2, 50);
+    NVIC_SystemReset();
+    __set_FAULTMASK(1);
     /* USER CODE END W1_HardFault_IRQn 0 */
   }
 }

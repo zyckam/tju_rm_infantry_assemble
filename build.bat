@@ -4,5 +4,5 @@ cmd /c "echo #pragma once> compile_time.h && echo const char* BUILD_TIME = "%DAT
 cd ..
 cd build
 cmake -G Ninja ..
-ninja -j12
+ninja -j14
 cd ..

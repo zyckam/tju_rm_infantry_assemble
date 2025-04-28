@@ -54,6 +54,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE)
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
     __FPU_PRESENT 
     __FPU_USED
+    DEBUG_MODE
 )
 #######################################link lib
 target_link_libraries(${CMAKE_PROJECT_NAME}
