@@ -21,7 +21,7 @@ typedef enum
     REC_DM_8009P_3 = 0X013,
     REC_DM_8009P_4 = 0X014,
 
-    SED_WHEEL = 0X200, /*0x1ff control 1,2,3,4,*/
+    SED_WHEEL = 0X200, /*0x200 control 1,2,3,4,*/
     REC_WHEEL_LEFT = 0X202,
     REC_WHEEL_RIGHT = 0X203,
     REC_POWER_CALI = 0X212,

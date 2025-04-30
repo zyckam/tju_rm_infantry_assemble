@@ -13,18 +13,19 @@ extern UART_HandleTypeDef huart7;
 extern DMA_HandleTypeDef hdma_uart7_rx;
 extern float log_run_time;
 __attribute__((section(".dma_buffer"), aligned(4)))
-uint8_t log_tx_buffer[64] = {0};
+uint8_t log_tx_buffer[128] = {0};
 __attribute__((section(".dma_buffer"), aligned(4)))
 uint8_t log_rx_buffer[8] = {0};
 log_user_info_t log_user;
+
 static const flash_table_t flash_table[3] = {
     // 0.
     {.zone = FLASH_PARA_ZONE, .start_address = 0x0000000, .end_address = 0x0FFF}, // 4Kbytes
     // 1. 目录+参数区：根据编译日期和上电序号进行归类，记录每次日志的存储地址、日志索引、日志大小，通过目录可以获取整个日志文件的概况；
-    // 假设一次上电平均记录50字节数据，可记录901次，一天上电100次，可用9天
+    // 假设一次上电平均记录100字节数据，可记录450次，一天上电90次，可用5天
     {.zone = FLASH_CATALOG_ZONE, .start_address = 0x0001000, .end_address = 0xAFFF}, // 44k
     // 2. 日志区：这是我们主要的存储区，记录系统的日志，不支持环写，日志存满发出提示。
-    // 假设一次上电平均记录8.83k字节数据，可记录900次左右，一天上电100次，可用9天
+    // 假设一次上电平均记录17.66k字节数据，可记录450次左右，一天上电90次，可用5天
     {.zone = FLASH_SYSLOG_ZONE, .start_address = 0xB000, .end_address = 0x07CFFFF}, // 8000k-48k
 };
 void bsp_log_init(void)
@@ -71,7 +72,7 @@ extern para_t log_para;
 void bsp_set_syslog(uint8_t *data, catalog_t *catalog_get, uint16_t size)
 {
 
-    if ((catalog.syslog_write_point > log_para.write_point - 60) || acv.test_flag.log_stop == 1)
+    if ((catalog.syslog_write_point > log_para.write_point - size - 10) || acv.test_flag.log_stop == 1)
     {
         return;
     }
@@ -112,24 +113,17 @@ void bsp_output_log(uint8_t log_type, uint16_t syslog_index)
         {
 
             OSPI_W25Qxx_ReadBuffer(&temp_catalog, flash_table[1].start_address + output_index_count * CATALOG_SIZE, sizeof(catalog_t));
-            /*index*/
-            bsp_send_no_log("log index: ", strlen("log index: "), 1);
-            temp_tx_size = 5;
-            char str_index_num[5] = {0};
-            itoa(temp_catalog.syslog_total_index, str_index_num, 10);
-            memcpy(log_tx_buffer, str_index_num, temp_tx_size);
-            log_tx_buffer[temp_tx_size] = '\n';
-            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, temp_tx_size + 1);
+
+            // Transmit log index
+            snprintf((char *)log_tx_buffer, sizeof(log_tx_buffer), "log of index: %d\n", temp_catalog.syslog_total_index);
+            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, strlen((char *)log_tx_buffer));
             DWT_Delay(0.01f);
-            memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
-            /*compile time*/
-            bsp_send_no_log("compile time: ", strlen("compile time: "), 1);
-            temp_tx_size = 32;
-            memcpy(log_tx_buffer, &temp_catalog.compile_time, temp_tx_size);
-            log_tx_buffer[temp_tx_size] = '\n';
-            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, temp_tx_size + 1);
+
+            // Transmit compile time
+            snprintf((char *)log_tx_buffer, sizeof(log_tx_buffer), "compile time: %s\n", temp_catalog.compile_time);
+            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, strlen((char *)log_tx_buffer));
             DWT_Delay(0.01f);
-            memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
+
             memset(&temp_catalog, 0, sizeof(catalog_t));
             output_index_count++;
         }
@@ -139,46 +133,49 @@ void bsp_output_log(uint8_t log_type, uint16_t syslog_index)
 
         uint32_t output_byte_count = 0;
 
-        memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
-        memcpy(log_tx_buffer, '\n', sizeof('\n'));
+        // Transmit a newline character
+        log_tx_buffer[0] = '\n';
         HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, 1);
         DWT_Delay(0.01f);
 
+        // Read catalog information
         OSPI_W25Qxx_ReadBuffer(&temp_catalog, flash_table[1].start_address + syslog_index * CATALOG_SIZE, sizeof(catalog_t));
 
-        /*index*/
-        temp_tx_size = 5;
-        char str_index_num[5] = {0};
+        // Transmit index
+        char str_index_num[6] = {0}; // Increased size to accommodate null terminator
         itoa(temp_catalog.syslog_total_index, str_index_num, 10);
-        memcpy(log_tx_buffer, str_index_num, temp_tx_size);
-        log_tx_buffer[temp_tx_size] = '\n';
-        HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, temp_tx_size + 1);
+        snprintf((char *)log_tx_buffer, sizeof(log_tx_buffer), "Index: %s\n", str_index_num);
+        HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, strlen((char *)log_tx_buffer));
         DWT_Delay(0.01f);
-        memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
-        /*compile time*/
-        temp_tx_size = 32;
-        memcpy(log_tx_buffer, &temp_catalog.compile_time, temp_tx_size);
-        log_tx_buffer[temp_tx_size] = '\n';
-        HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, temp_tx_size + 1);
+
+        // Transmit compile time
+        snprintf((char *)log_tx_buffer, sizeof(log_tx_buffer), "Compile Time: %s\n", temp_catalog.compile_time);
+        HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, strlen((char *)log_tx_buffer));
         DWT_Delay(0.01f);
-        memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
+
+        // Read and transmit syslog data
         while (output_byte_count < SYSLOG_SIZE)
         {
-            output_byte_count += sizeof(log_tx_buffer);
-            OSPI_W25Qxx_ReadBuffer(log_tx_buffer, flash_table[2].start_address + syslog_index * SYSLOG_SIZE + output_byte_count, sizeof(log_tx_buffer));
-            for (uint16_t i = 0; i < sizeof(log_tx_buffer); ++i)
+            uint32_t read_size = sizeof(log_tx_buffer);
+            if (output_byte_count + read_size > SYSLOG_SIZE)
             {
-                if ((log_tx_buffer[i] == 0xff &&
-                     log_tx_buffer[i + 1] == 0xff &&
-                     log_tx_buffer[i + 2] == 0xff &&
-                     log_tx_buffer[i + 3] == 0xff) &&
-                    (i + 3 < sizeof(log_tx_buffer)))
+                read_size = SYSLOG_SIZE - output_byte_count;
+            }
+
+            OSPI_W25Qxx_ReadBuffer(log_tx_buffer, flash_table[2].start_address + syslog_index * SYSLOG_SIZE + output_byte_count, read_size);
+
+            for (uint16_t i = 0; i < read_size; ++i)
+            {
+                if (i + 3 < read_size &&
+                    log_tx_buffer[i] == 0xFF &&
+                    log_tx_buffer[i + 1] == 0xFF &&
+                    log_tx_buffer[i + 2] == 0xFF &&
+                    log_tx_buffer[i + 3] == 0xFF)
                 {
                     HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, i);
                     DWT_Delay(0.01f);
 
-                    memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
-                    memcpy(log_tx_buffer, '\n', sizeof('\n'));
+                    log_tx_buffer[0] = '\n';
                     HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, 1);
                     DWT_Delay(0.01f);
 
@@ -186,9 +183,9 @@ void bsp_output_log(uint8_t log_type, uint16_t syslog_index)
                 }
             }
 
-            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, sizeof(log_tx_buffer));
+            HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, read_size);
             DWT_Delay(0.01f);
-            memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
+            output_byte_count += read_size;
         }
 
         break;

@@ -104,7 +104,7 @@ ITCM void ins_task(void const *argument)
 
         if ((count % 60000) == 0)
         {
-            LOG_INFO("MIN++++\n");
+            LOG_INFO("MIN++\n");
             // IMU_Temperature_Ctrl();
         }
         count++;

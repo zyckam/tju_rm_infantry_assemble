@@ -31,7 +31,7 @@ typedef struct
 } power_temp_var_t;
 float MaxUserPower;
 power_temp_var_t power_var = {0};
-
+void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2]);
 void fdcan_task(void const *argument)
 {
     /****device enable****/
@@ -87,7 +87,7 @@ void fdcan_task(void const *argument)
                     dm_motor_state[i].id,
                     dm_motor_state[i].init_pos,
                     0,
-                    1.0f,
+                    0.7f,
                     0.08f,
                     0);
     }

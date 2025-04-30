@@ -673,8 +673,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         }
         else
         {
-            // wheel_vx_set = H->vx_set - (2 * i - 1) * H->w_set;
-            wheel_vx_set = H->vx_set;
+            wheel_vx_set = H->vx_set - (2 * i - 1) * H->w_set;
+            // wheel_vx_set = H->vx_set;
         }
         float wheel_vy_set = H->vy_set;
         float cnd_s_angle_set = atanf(wheel_vy_set / wheel_vx_set); // clockwise is +

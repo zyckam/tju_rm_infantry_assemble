@@ -348,7 +348,7 @@ uint8_t bmi088_gyro_init(void)
 
     return BMI088_NO_ERROR;
 }
-ITCM void BMI088_Read(IMU_Data_t *bmi088)
+void BMI088_Read(IMU_Data_t *bmi088)
 {
     static uint8_t buf[8] = {0, 0, 0, 0, 0, 0};
     static int16_t bmi088_raw_temp;

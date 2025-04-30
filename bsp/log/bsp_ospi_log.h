@@ -3,9 +3,10 @@
 #include "stdint.h"
 #include "struct_typedef.h"
 
-#define MAX_CATALOG 900
-#define CATALOG_SIZE 50
-#define SYSLOG_SIZE 9040
+/*大小可自定义*/
+#define MAX_CATALOG 450
+#define CATALOG_SIZE 100
+#define SYSLOG_SIZE 9040 * 2
 
 typedef enum
 {
@@ -52,8 +53,7 @@ typedef struct
 {
     uint16_t syslog_total_index; // 此次日志索引
     uint32_t syslog_write_point; // 此次SYSLOG写指针位置
-    uint32_t syslog_size;        // 此次日志大小。留有100字节余量
-    char compile_time[32];
+    char compile_time[94];
 
 } catalog_t;
 

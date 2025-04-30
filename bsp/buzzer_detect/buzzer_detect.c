@@ -23,6 +23,7 @@ buzzer_detect_t buzzer_detect =
 };
 void buzzer_detect_init(void)
 {
+    buzzer_detect.detect_state_union.loss_sum = 0x7FFF;
     HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
 }
 uint32_t debug_data = 0;

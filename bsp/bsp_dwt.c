@@ -35,7 +35,7 @@ void DWT_Init(uint32_t CPU_Freq_mHz)
     CPU_FREQ_Hz_us = CPU_FREQ_Hz / 1000000;
     CYCCNT_RountCount = 0;
 }
-ITCM float DWT_GetDeltaT(uint32_t *cnt_last)
+float DWT_GetDeltaT(uint32_t *cnt_last)
 {
     volatile uint32_t cnt_now = DWT->CYCCNT;
     float dt = ((uint32_t)(cnt_now - *cnt_last)) / ((float)(CPU_FREQ_Hz));
@@ -100,7 +100,7 @@ uint64_t DWT_GetTimeline_us(void)
     return DWT_Timelinef32;
 }
 
-ITCM static void DWT_CNT_Update(void)
+static void DWT_CNT_Update(void)
 {
     volatile uint32_t cnt_now = DWT->CYCCNT;
 
