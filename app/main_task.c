@@ -29,9 +29,12 @@ assemble_chassis_t acv =
 };
 uint32_t dwt_count_main;
 float dwt_period_main;
+
+fp32 dwt_code_main = 0;
+static uint32_t dwt_code_count = 0;
 void main_task(void const *argument)
 {
-    PRINT("into main_task~\n");
+    PRINT("into main_task~\n", 1);
     buzzer_detect_init();
     control_init(&acv);
     while (acv.init_state.device_online.rc_online == 0)
@@ -43,7 +46,9 @@ void main_task(void const *argument)
     uint32_t system_clock = osKernelSysTick();
     while (1)
     {
+        DWT_GetDeltaT(&dwt_code_count);
         dwt_period_main = DWT_GetDeltaT(&dwt_count_main);
+
         // taskENTER_CRITICAL();
         /*account to */
 
@@ -51,6 +56,8 @@ void main_task(void const *argument)
         acv_control_set(&acv);
         // buzzer_warning(dwt_period_main);
         // taskEXIT_CRITICAL();
+
+        dwt_code_main = DWT_GetDeltaT(&dwt_code_count);
         vTaskDelayUntil(&system_clock, 1);
     }
 }

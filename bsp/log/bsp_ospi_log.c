@@ -113,7 +113,7 @@ void bsp_output_log(uint8_t log_type, uint16_t syslog_index)
 
             OSPI_W25Qxx_ReadBuffer(&temp_catalog, flash_table[1].start_address + output_index_count * CATALOG_SIZE, sizeof(catalog_t));
             /*index*/
-            bsp_send_no_log("log index: ", strlen("log index: "));
+            bsp_send_no_log("log index: ", strlen("log index: "), 1);
             temp_tx_size = 5;
             char str_index_num[5] = {0};
             itoa(temp_catalog.syslog_total_index, str_index_num, 10);
@@ -123,7 +123,7 @@ void bsp_output_log(uint8_t log_type, uint16_t syslog_index)
             DWT_Delay(0.01f);
             memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
             /*compile time*/
-            bsp_send_no_log("compile time: ", strlen("compile time: "));
+            bsp_send_no_log("compile time: ", strlen("compile time: "), 1);
             temp_tx_size = 32;
             memcpy(log_tx_buffer, &temp_catalog.compile_time, temp_tx_size);
             log_tx_buffer[temp_tx_size] = '\n';
@@ -212,7 +212,7 @@ void bsp_clear_total_log()
     /*2. write para_t at first 4k bytes*/
     bsp_set_log_para(&para);
 
-    bsp_send_no_log("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~", sizeof("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~"));
+    bsp_send_no_log("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~", sizeof("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~"), 1);
     // memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
     // memcpy(log_tx_buffer, "~~~~~~~~~~~ospi flash clear ok~~~~~~~~~", sizeof("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~"));
     // HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, sizeof(log_tx_buffer));
@@ -220,8 +220,10 @@ void bsp_clear_total_log()
 }
 extern SemaphoreHandle_t print_xSemaphore;
 __attribute__((section(".dma_buffer"), aligned(4)))
-uint8_t print_buffer[128] = {0};
-void bsp_send_no_log(uint8_t *data, uint16_t size)
+uint8_t print_buffer[256] = {0};
+
+/*flag: 1with debug  0withoutdebug*/
+void bsp_send_no_log(uint8_t *data, uint16_t size, uint8_t flag)
 {
     if (acv.test_flag.log_stop == 1)
         return;
@@ -229,19 +231,26 @@ void bsp_send_no_log(uint8_t *data, uint16_t size)
     if (xSemaphoreTake(print_xSemaphore, portMAX_DELAY))
     {
 
-        char temp_head[15] = {0};
-        char temp_time[10] = {0};
-        strcat(temp_head, "[DEBUG][");
-        itoa((int)log_run_time, temp_time, 10);
-        strcat(temp_head, temp_time);
-        strcat(temp_head, ".");
-        int temp_num = (float)((float)log_run_time - floor(log_run_time)) * 1000;
-        itoa(temp_num, temp_time, 10);
-        strcat(temp_head, temp_time);
-        strcat(temp_head, "]: ");
         memset(print_buffer, 0, sizeof(print_buffer));
-        memcpy(print_buffer, temp_head, strlen(temp_head));
-        memcpy(&print_buffer[strlen(temp_head)], data, size);
+        if (flag == 1)
+        {
+            char temp_head[15] = {0};
+            char temp_time[10] = {0};
+            strcat(temp_head, "[DEBUG][");
+            itoa((int)log_run_time, temp_time, 10);
+            strcat(temp_head, temp_time);
+            strcat(temp_head, ".");
+            int temp_num = (float)((float)log_run_time - floor(log_run_time)) * 1000;
+            itoa(temp_num, temp_time, 10);
+            strcat(temp_head, temp_time);
+            strcat(temp_head, "]: ");
+            memcpy(print_buffer, temp_head, strlen(temp_head));
+            memcpy(&print_buffer[strlen(temp_head)], data, size);
+        }
+        else
+        {
+            memcpy(print_buffer, data, size);
+        }
 
         while (!__HAL_UART_GET_FLAG(&huart7, UART_FLAG_TC))
         {
@@ -249,7 +258,7 @@ void bsp_send_no_log(uint8_t *data, uint16_t size)
         HAL_UART_Transmit_DMA(&huart7, print_buffer, strlen(print_buffer));
 
         xSemaphoreGive(print_xSemaphore); //  Õ∑≈ª•≥‚¡ø
-        DWT_Delay(0.001f);
+        DWT_Delay(0.003f);
     }
 #endif
 }

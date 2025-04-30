@@ -5,21 +5,21 @@ buzzer_detect_t buzzer_detect =
     {
         .loudness = 0.06f,
         .white_list =
-            // (1 << RC_LOSE) |
-        (1 << JOINT1) |
-        (1 << JOINT2) |
-        // (1 << JOINT3) |
-        // (1 << JOINT4) |
-        // (1 << DJ_LEFT_1) |
-        (1 << DJ_RIGHT_1) |
-        (1 << DM_LEFT_1) |
-        (1 << DM_RIGHT_1) |
-        (1 << CAP_LOSE) |
-        (1 << REFEREE_LOSE) |
-        (1 << GIMBAL_LOSE) |
-        (1 << TOF_LOSS) |
-        (1 << NAN_EXIST) |
-        (1 << PERIOD_DISORDER),
+            (1 << RC_LOSE) |
+            (1 << JOINT1) |
+            (1 << JOINT2) |
+            (1 << JOINT3) |
+            (1 << JOINT4) |
+            (1 << DJ_LEFT_1) |
+            (1 << DJ_RIGHT_1) |
+            (1 << DM_LEFT_1) |
+            (1 << DM_RIGHT_1) |
+            (1 << CAP_LOSE) |
+            (1 << REFEREE_LOSE) |
+            (1 << GIMBAL_LOSE) |
+            (1 << TOF_LOSS) |
+            (1 << NAN_EXIST) |
+            (1 << PERIOD_DISORDER),
 };
 void buzzer_detect_init(void)
 {

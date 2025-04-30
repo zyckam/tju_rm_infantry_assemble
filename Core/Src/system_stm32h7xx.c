@@ -310,6 +310,11 @@ void SystemInit(void)
   SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal D1 AXI-RAM or in Internal FLASH */
 #endif /* USER_VECT_TAB_ADDRESS */
   memset((void *)0x24000000, 0, 0x20000);
+  SCB->ITCMCR |= SCB_ITCMCR_EN_Msk;
+  // ÅäÖÃ ITCM ´óÐ¡£¨ÀýÈç 64KB£©
+  SCB->ITCMCR |= (0x6 << SCB_ITCMCR_RMW_Pos);
+  __DSB();
+  __ISB();
 #endif /*DUAL_CORE && CORE_CM4*/
 }
 

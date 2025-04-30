@@ -27,12 +27,15 @@ calculate task code there
 
 uint32_t dwt_count;
 float dwt_period_calculate;
+fp32 dwt_code_calculate = 0;
+static uint32_t dwt_code_calculate_count = 0;
+
 filter_user_t filter_user;
 leg_wheel_turn_around_t leg_wheel_turn_around;
 
 void calculate_task(void const *argument)
 {
-    PRINT("into calculate_task~\n");
+    PRINT("into calculate_task~\n", 1);
     while (acv.init_state.device_online.chassis_online == 0)
     {
         vTaskDelay(10);
@@ -50,11 +53,12 @@ void calculate_task(void const *argument)
     // uint32_t system_clock_calculate = osKernelSysTick();
     while (1)
     {
-
+        DWT_GetDeltaT(&dwt_code_calculate_count);
         dwt_period_calculate = DWT_GetDeltaT(&dwt_count);
         assemble_calculate_loop(&acv);
 
         // vTaskDelayUntil(&system_clock_calculate, 1);
+        dwt_code_calculate = DWT_GetDeltaT(&dwt_code_calculate_count);
         vTaskDelay(1);
     }
 }

@@ -65,7 +65,7 @@ void bsp_set_catalog(catalog_t *catalog_set);
 void bsp_get_catalog(catalog_t *catalog_get);
 void bsp_output_log(uint8_t log_type, uint16_t syslog_index);
 void bsp_set_syslog(uint8_t *data, catalog_t *catalog_get, uint16_t size);
-void bsp_send_no_log(uint8_t *data, uint16_t size);
+void bsp_send_no_log(uint8_t *data, uint16_t size, uint8_t flag);
 void bsp_clear_total_log();
 
 #endif // BSP_OSPI_LOG_H

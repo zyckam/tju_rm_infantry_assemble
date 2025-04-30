@@ -16,7 +16,7 @@
 #include "bsp_dwt.h"
 #include <math.h>
 // #include "bsp_delay.h"
-
+extern SPI_HandleTypeDef hspi2;
 float BMI088_ACCEL_SEN = BMI088_ACCEL_6G_SEN;
 float BMI088_GYRO_SEN = BMI088_GYRO_2000_SEN;
 
@@ -110,6 +110,7 @@ static void Calibrate_MPU_Offset(IMU_Data_t *bmi088);
 
 void BMI088_Init(SPI_HandleTypeDef *bmi088_SPI, uint8_t calibrate)
 {
+
     while (BMI088_init(bmi088_SPI, calibrate))
     {
         ;
@@ -347,12 +348,10 @@ uint8_t bmi088_gyro_init(void)
 
     return BMI088_NO_ERROR;
 }
-
-void BMI088_Read(IMU_Data_t *bmi088)
+ITCM void BMI088_Read(IMU_Data_t *bmi088)
 {
     static uint8_t buf[8] = {0, 0, 0, 0, 0, 0};
     static int16_t bmi088_raw_temp;
-
     BMI088_accel_read_muli_reg(BMI088_ACCEL_XOUT_L, buf, 6);
 
     bmi088_raw_temp = (int16_t)((buf[1]) << 8) | buf[0];

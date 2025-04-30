@@ -19,6 +19,9 @@
 uint32_t dwt_count_fdcan;
 float dwt_period_fdcan;
 
+static uint32_t dwt_code_fdcan_count = 0;
+fp32 dwt_code_fdcan = 0;
+
 typedef struct
 {
     int16_t MotorDriveCurrent[2];
@@ -32,7 +35,7 @@ power_temp_var_t power_var = {0};
 void fdcan_task(void const *argument)
 {
     /****device enable****/
-    PRINT("into fdcan_task~\n");
+    PRINT("into fdcan_task~\n", 1);
     power_init();
     MaxUserPower = 50.0f;
     bsp_fdcan_filterinit(FDCAN1_DEV);
@@ -104,7 +107,7 @@ void fdcan_task(void const *argument)
     LOG_INFO("fdcan_task finish init\n");
     while (1)
     {
-
+        DWT_GetDeltaT(&dwt_code_fdcan_count);
         dwt_period_fdcan = DWT_GetDeltaT(&dwt_count_fdcan);
         dm_send_index++;
         dm_send_index = dm_send_index & 1;
@@ -226,6 +229,7 @@ void fdcan_task(void const *argument)
                                   0);
         }
 
+        dwt_code_fdcan = DWT_GetDeltaT(&dwt_code_fdcan_count);
         vTaskDelayUntil(&system_clock_fdcan, 1);
     }
 }

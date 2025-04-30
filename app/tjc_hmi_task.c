@@ -28,11 +28,14 @@ float run_time = 0;
 float dwt_period_hmi = 0;
 uint32_t dwt_count_hmi = 0;
 
+static uint32_t dwt_code_hmi_count = 0;
+fp32 dwt_code_hmi = 0;
+
 char run_time_str[20] = {0};
 char str_universe1[90] = {""};
 void hmi_task(void const *argument)
 {
-    PRINT("into hmi_task~\n");
+    PRINT("into hmi_task~\n", 1);
     vTaskDelay(200);
     bsp_tjc_hmi_init();
     strcat(str_universe1, "page1.t0.txt+=\"");
@@ -46,6 +49,7 @@ void hmi_task(void const *argument)
     LOG_INFO("hmi_task finish init\n");
     while (1)
     {
+        DWT_GetDeltaT(&dwt_code_hmi_count);
         dwt_period_hmi = DWT_GetDeltaT(&dwt_count_hmi);
         run_time = DWT_GetTimeline_s();
         /****************PAGE1********************/
@@ -256,6 +260,7 @@ void hmi_task(void const *argument)
             }
         }
         last_buzzer_detect.detect_sum = buzzer_detect.detect_state_union.loss_sum;
+        dwt_code_hmi = DWT_GetDeltaT(&dwt_code_hmi_count);
         vTaskDelay(10);
     }
 }

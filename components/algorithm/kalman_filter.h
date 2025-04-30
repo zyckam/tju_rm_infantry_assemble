@@ -28,7 +28,7 @@
 #include "math.h"
 #include "stdint.h"
 #include "stdlib.h"
-
+#include "struct_typedef.h"
 #ifndef user_malloc
 #ifdef _CMSIS_OS_H
 #define user_malloc pvPortMalloc

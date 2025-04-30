@@ -7,19 +7,19 @@
  * @brief   C implementation of kalman filter
  ******************************************************************************
  * @attention
- * �ÿ������˲��������ڴ���������Ƶ�ʲ�ͬ������£���̬��������H R��K��ά������ֵ��
+ * �ÿ������˲��������ڴ���������Ƶ�ʲ�ͬ������£����?��������H R��K��ά������ֵ��
  * This implementation of kalman filter can dynamically adjust dimension and
  * value of matrix H R and K according to the measurement validity under any
  * circumstance that the sampling rate of component sensors are different.
  *
  * ��˾���H��R�ĳ�ʼ���������P A��Q������ͬ������ģ��ڳ�ʼ����������zʱ��Ҫ����д
- * �봫������������Ӧ��״̬���������ķ�ʽ�������������
+ * �봫������������Ӧ��״̬���������ķ�ʽ�������������?
  * Therefore, the initialization of matrix P, F, and Q is sometimes different
  * from that of matrices H R. when initialization. Additionally, the corresponding
  * state and the method of the measurement should be provided when initializing
  * measurement vector z. For more details, please see the example.
  *
- * ������Ҫ��̬������������z���ɼ򵥽��ṹ���е�Use_Auto_Adjustment��ʼ��Ϊ0�������
+ * ������Ҫ��̬������������z���ɼ򵥽��ṹ���е�Use_Auto_Adjustment��ʼ��Ϊ0�������?
  * ʼ������P�����ó��淽ʽ��ʼ��z H R���ɡ�
  * If automatic adjustment is not required, assign zero to the UseAutoAdjustment
  * and initialize z H R in the normal way as matrix P.
@@ -32,7 +32,7 @@
  * (to 0) during each update.
  *
  * ���⣬����P�����������˲�������������Ӧ״̬�Ļ����仯���Ӷ������˲�����ƫ����㷨
- * ͨ�����ƾ���P��Сֵ�ķ���������Ч�����˲����Ĺ�������������������̡�
+ * ͨ�����ƾ���P��Сֵ�ķ���������Ч�����˲����Ĺ�������������������̡�?
  * Additionally, the excessive convergence of matrix P will make filter incapable
  * of adopting the slowly changing state. This implementation can effectively
  * suppress filter excessive convergence through boundary limiting for matrix P.
@@ -73,17 +73,17 @@
  *     // �����Զ�����
  *     Height_KF.UseAutoAdjustment = 1;
  *
- *     // ��ѹ��ø߶� GPS��ø߶� ���ٶȼƲ��z���˶����ٶ�
+ *     // ��ѹ��ø߶�? GPS��ø߶�? ���ٶȼƲ��z���˶����ٶ�
  *     static uint8_t measurement_reference[3] = {1, 1, 3}
  *
  *     static float measurement_degree[3] = {1, 1, 1}
- *     // ����measurement_reference��measurement_degree����H�������£��ڵ�ǰ����ȫ������������Ч����£�
+ *     // ����measurement_reference��measurement_degree����H�������£��ڵ�ǰ����ȫ������������Ч����£�?
  *       |1   0   0|
  *       |1   0   0|
  *       |0   0   1|
  *
  *     static float mat_R_diagonal_elements = {30, 25, 35}
- *     //����mat_R_diagonal_elements����R�������£��ڵ�ǰ����ȫ������������Ч����£�
+ *     //����mat_R_diagonal_elements����R�������£��ڵ�ǰ����ȫ������������Ч����£�?
  *       |30   0   0|
  *       | 0  25   0|
  *       | 0   0  35|
@@ -131,7 +131,6 @@
 uint16_t sizeof_float, sizeof_double;
 
 static void H_K_R_Adjustment(KalmanFilter_t *kf);
-
 void Kalman_Filter_Init(KalmanFilter_t *kf, uint8_t xhatSize, uint8_t uSize, uint8_t zSize)
 {
     sizeof_float = sizeof(float);
@@ -252,10 +251,9 @@ void Kalman_Filter_Init(KalmanFilter_t *kf, uint8_t xhatSize, uint8_t uSize, uin
     kf->SkipEq4 = 0;
     kf->SkipEq5 = 0;
 }
-
 void Kalman_Filter_Measure(KalmanFilter_t *kf)
 {
-    // ����H K R������������Զ�����
+    // ����H K R������������Զ�����?
     // matrix H K R auto adjustment
     if (kf->UseAutoAdjustment != 0)
         H_K_R_Adjustment(kf);
@@ -349,7 +347,6 @@ void Kalman_Filter_P_Update(KalmanFilter_t *kf)
         kf->MatStatus = Matrix_Subtract(&kf->Pminus, &kf->temp_matrix1, &kf->P);
     }
 }
-
 float *Kalman_Filter_Update(KalmanFilter_t *kf)
 {
     Kalman_Filter_Measure(kf);
@@ -363,7 +360,7 @@ float *Kalman_Filter_Update(KalmanFilter_t *kf)
     if (kf->User_Func1_f != NULL)
         kf->User_Func1_f(kf);
 
-    // Ԥ�����
+    // Ԥ�����?
     // 2. P'(k) = A��P(k-1)��AT + Q
     Kalman_Filter_PminusUpdate(kf);
 
@@ -372,7 +369,7 @@ float *Kalman_Filter_Update(KalmanFilter_t *kf)
 
     if (kf->MeasurementValidNum != 0 || kf->UseAutoAdjustment == 0)
     {
-        // �������
+        // �������?
         // 3. K(k) = P'(k)��HT / (H��P'(k)��HT + R)
         Kalman_Filter_SetK(kf);
 
@@ -415,7 +412,6 @@ float *Kalman_Filter_Update(KalmanFilter_t *kf)
 
     return kf->FilteredValue;
 }
-
 static void H_K_R_Adjustment(KalmanFilter_t *kf)
 {
     kf->MeasurementValidNum = 0;

@@ -55,6 +55,8 @@
         "ospi_log_task.h": "c",
         "struct_typedef.h": "c",
         "w25q64.h": "c",
-        "bsp_ospi_log.h": "c"
+        "bsp_ospi_log.h": "c",
+        "freertosconfig.h": "c",
+        "bmi088middleware.h": "c"
     }
 }

@@ -104,6 +104,7 @@ typedef struct
 
     pid_type_def chassis_follow_pid[1];
 } assemble_chassis_t;
+
 extern assemble_chassis_t acv;
 void main_task(void const *argument);
 #endif

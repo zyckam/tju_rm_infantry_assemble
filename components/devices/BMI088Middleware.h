@@ -3,7 +3,7 @@
 
 #include "stdint.h"
 #include "main.h"
-
+#include "struct_typedef.h"
 #define BMI088_USE_SPI
 // #define BMI088_USE_IIC
 

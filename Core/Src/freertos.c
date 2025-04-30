@@ -81,17 +81,51 @@ void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackTy
 void vApplicationIdleHook(void);
 
 /* USER CODE BEGIN 2 */
+#define CPU_USAGE_CALC_TICK 100
+#define CPU_USAGE_LOOP 100
+float cpu_usage = 0;
+static uint32_t total_count;
 __weak void vApplicationIdleHook(void)
 {
-  /* vApplicationIdleHook() will only be called if configUSE_IDLE_HOOK is set
-  to 1 in FreeRTOSConfig.h. It will be called on each iteration of the idle
-  task. It is essential that code added to this hook function never attempts
-  to block in any way (for example, call xQueueReceive() with a block time
-  specified, or call vTaskDelay()). If the application makes use of the
-  vTaskDelete() API function (as this demo application does) then it is also
-  important that vApplicationIdleHook() is permitted to return to its calling
-  function, because it is the responsibility of the idle task to clean up
-  memory allocated by the kernel to any task that has since been deleted. */
+  uint32_t tick;
+  uint32_t count;
+  volatile uint32_t loop;
+
+  if (total_count == 0)
+  {
+    vTaskSuspendAll();
+    tick = HAL_GetTick();
+    while (HAL_GetTick() - tick < CPU_USAGE_CALC_TICK)
+    {
+      total_count++;
+      loop = 0;
+      while (loop < CPU_USAGE_LOOP)
+        loop++;
+    }
+    xTaskResumeAll();
+  }
+
+  count = 0;
+  tick = HAL_GetTick();
+
+  while (HAL_GetTick() - tick < CPU_USAGE_CALC_TICK)
+  {
+    count++;
+    loop = 0;
+    while (loop < CPU_USAGE_LOOP)
+      loop++;
+  }
+
+  if (count < total_count)
+  {
+    count = total_count - count;
+    cpu_usage = (float)(count * 100) / total_count;
+  }
+  else
+  {
+    total_count = count;
+    cpu_usage = 0;
+  }
 }
 /* USER CODE END 2 */
 

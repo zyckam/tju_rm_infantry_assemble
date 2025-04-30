@@ -19,11 +19,14 @@ fp32 INS_angle[3] = {0, 0, 0};
 
 uint32_t INS_DWT_Count = 0;
 fp32 dwt_period_ins = 0, t = 0;
+
+fp32 dwt_code_ins = 0;
+static uint32_t dwt_code_count = 0;
+
 fp32 RefTemp = 40;
 
 static void IMU_Param_Correction(IMU_Param_t *param, fp32 gyro[3], fp32 accel[3]);
-
-void INS_Init(void)
+ITCM void INS_Init(void)
 {
     IMU_Param.scale[X] = 1;
     IMU_Param.scale[Y] = 1;
@@ -42,10 +45,9 @@ void INS_Init(void)
     dwt_period_ins = DWT_GetDeltaT(&INS_DWT_Count);
     DWT_Delay(0.001f);
 }
-
-void ins_task(void const *argument)
+ITCM void ins_task(void const *argument)
 {
-    PRINT("into ins_task~\n");
+    PRINT("into ins_task~\n", 1);
     static uint32_t count = 0;
     const fp32 gravity[3] = {0, 0, 9.81f};
     INS_Init();
@@ -54,7 +56,7 @@ void ins_task(void const *argument)
     {
 
         // taskENTER_CRITICAL();
-
+        DWT_GetDeltaT(&dwt_code_count);
         dwt_period_ins = DWT_GetDeltaT(&INS_DWT_Count);
         t += dwt_period_ins;
 
@@ -106,6 +108,7 @@ void ins_task(void const *argument)
             // IMU_Temperature_Ctrl();
         }
         count++;
+        dwt_code_ins = DWT_GetDeltaT(&dwt_code_count);
         // taskEXIT_CRITICAL();
         vTaskDelayUntil(&system_clock_imu, 1);
     }
@@ -151,8 +154,7 @@ void ins_task(void const *argument)
 //     q[2] = sinPitch * cosRoll * sinYaw + cosPitch * sinRoll * cosYaw;
 //     q[3] = cosPitch * cosRoll * sinYaw - sinPitch * sinRoll * cosYaw;
 // }
-
-void BodyFrameToEarthFrame(const fp32 *vecBF, fp32 *vecEF, fp32 *q)
+ITCM void BodyFrameToEarthFrame(const fp32 *vecBF, fp32 *vecEF, fp32 *q)
 {
     vecEF[0] = 2.0f * ((0.5f - q[2] * q[2] - q[3] * q[3]) * vecBF[0] +
                        (q[1] * q[2] - q[0] * q[3]) * vecBF[1] +
@@ -166,8 +168,7 @@ void BodyFrameToEarthFrame(const fp32 *vecBF, fp32 *vecEF, fp32 *q)
                        (q[2] * q[3] + q[0] * q[1]) * vecBF[1] +
                        (0.5f - q[1] * q[1] - q[2] * q[2]) * vecBF[2]);
 }
-
-void EarthFrameToBodyFrame(const fp32 *vecEF, fp32 *vecBF, fp32 *q)
+ITCM void EarthFrameToBodyFrame(const fp32 *vecEF, fp32 *vecBF, fp32 *q)
 {
     vecBF[0] = 2.0f * ((0.5f - q[2] * q[2] - q[3] * q[3]) * vecEF[0] +
                        (q[1] * q[2] + q[0] * q[3]) * vecEF[1] +
@@ -181,7 +182,6 @@ void EarthFrameToBodyFrame(const fp32 *vecEF, fp32 *vecBF, fp32 *q)
                        (q[2] * q[3] - q[0] * q[1]) * vecEF[1] +
                        (0.5f - q[1] * q[1] - q[2] * q[2]) * vecEF[2]);
 }
-
 static void IMU_Param_Correction(IMU_Param_t *param, fp32 gyro[3], fp32 accel[3])
 {
     static fp32 lastYawOffset, lastPitchOffset, lastRollOffset;
