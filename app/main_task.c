@@ -9,6 +9,7 @@ total logic code there
 #include "buzzer_detect.h"
 #include "bsp_dwt.h"
 #include "power_control.h"
+#include "ospi_log_task.h"
 assemble_chassis_t acv =
     {
         .rc_mode = NO_CURRENT_MODE,
@@ -250,5 +251,124 @@ void acv_control_set(assemble_chassis_t *A)
 
             break;
         }
+    }
+}
+
+void HardFault_Handler_C(uint32_t *stack_frame)
+{
+    // 提取关键寄存器
+    uint32_t r0 = stack_frame[0];
+    uint32_t r1 = stack_frame[1];
+    uint32_t r2 = stack_frame[2];
+    uint32_t r3 = stack_frame[3];
+    uint32_t r12 = stack_frame[4];
+    uint32_t lr = stack_frame[5];  // Link Register (LR)
+    uint32_t pc = stack_frame[6];  // Program Counter (PC)
+    uint32_t psr = stack_frame[7]; // Program Status Register (xPSR)
+    // 打印信息（需提前初始化串口）
+    LOG_INFO("*****HardFault Occurred!*****\n");
+    char buffer[64];
+    snprintf(buffer, sizeof(buffer), "R0  = 0x%08lx\n", r0);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "R1  = 0x%08lx\n", r1);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "R2  = 0x%08lx\n", r2);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "R3  = 0x%08lx\n", r3);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "R12 = 0x%08lx\n", r12);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "LR  = 0x%08lx\n", lr);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "PC  = 0x%08lx\n", pc);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "PSR = 0x%08lx\n", psr);
+    LOG_INFO(buffer);
+
+    // 可选：分析故障原因（如BFAR、CFSR等）
+    uint32_t cfsr = SCB->CFSR;
+    uint32_t hfsr = SCB->HFSR;
+    uint32_t bfar = SCB->BFAR;
+    snprintf(buffer, sizeof(buffer), "CFSR = 0x%08lx\n", cfsr);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "HFSR = 0x%08lx\n", hfsr);
+    LOG_INFO(buffer);
+    snprintf(buffer, sizeof(buffer), "BFAR = 0x%08lx\n", bfar);
+    LOG_INFO(buffer);
+
+    // 解析错误类型
+    LOG_INFO("--- Fault Analysis ---\n");
+    // 1. 检查HFSR.FORCED（强制升级的异常）
+    if (hfsr & SCB_HFSR_FORCED_Msk)
+    {
+        LOG_INFO("[HFSR] Fault escalated to HardFault.\n");
+
+        // 检查具体来源
+        if (cfsr & 0xFFFF0000)
+        { // 用法错误触发
+            LOG_INFO("  Source: Usage Fault.\n");
+        }
+        if (cfsr & 0xFF00)
+        { // 总线错误触发
+            LOG_INFO("  Source: Bus Fault.\n");
+        }
+        if (cfsr & 0xFF)
+        { // 内存管理错误触发
+            LOG_INFO("  Source: MemManage Fault.\n");
+        }
+    }
+
+    // 2. 解析CFSR
+    if (cfsr & 0xFFFF0000)
+    { // 用法错误
+        LOG_INFO("[Usage Fault]\n");
+        if (cfsr & (1 << 0))
+            LOG_INFO("  DIVBYZERO: Divide by zero.\n");
+        if (cfsr & (1 << 1))
+            LOG_INFO("  UNALIGNED: Unaligned access.\n");
+        if (cfsr & (1 << 3))
+            LOG_INFO("  NOCP: Coprocessor access error.\n");
+        if (cfsr & (1 << 8))
+            LOG_INFO("  INVPC: Invalid PC on exception return.\n");
+        if (cfsr & (1 << 9))
+            LOG_INFO("  INVSTATE: Invalid execution state.\n");
+    }
+    if (cfsr & 0xFF00)
+    { // 总线错误
+        LOG_INFO("[Bus Fault]\n");
+        if (cfsr & (1 << 8))
+            LOG_INFO("  IBUSERR: Instruction fetch error.\n");
+        if (cfsr & (1 << 9))
+            LOG_INFO("  PRECISERR: Precise data access error (see BFAR).\n");
+        if (cfsr & (1 << 10))
+            LOG_INFO("  IMPRECISERR: Imprecise data access error.\n");
+        if (cfsr & (1 << 11))
+            LOG_INFO("  UNSTKERR: Bus fault on exception return.\n");
+        if (cfsr & (1 << 12))
+            LOG_INFO("  STKERR: Bus fault on exception entry.\n");
+    }
+    if (cfsr & 0xFF)
+    { // 内存管理错误
+        LOG_INFO("[MemManage Fault]\n");
+        if (cfsr & (1 << 0))
+            LOG_INFO("  IACCVIOL: Instruction access violation.\n");
+        if (cfsr & (1 << 1))
+            LOG_INFO("  DACCVIOL: Data access violation.\n");
+        if (cfsr & (1 << 3))
+            LOG_INFO("  MUNSTKERR: MemManage fault on exception return.\n");
+        if (cfsr & (1 << 4))
+            LOG_INFO("  MSTKERR: MemManage fault on exception entry.\n");
+        if (cfsr & (1 << 7))
+            LOG_INFO("  MMARVALID: MMFAR is valid.\n");
+    }
+
+    // 3. 其他HFSR标志
+    if (hfsr & SCB_HFSR_VECTTBL_Msk)
+    {
+        LOG_INFO("[HFSR] Vector table read error.\n");
+    }
+    if (hfsr & SCB_HFSR_DEBUGEVT_Msk)
+    {
+        LOG_INFO("[HFSR] Debug event triggered HardFault.\n");
     }
 }

@@ -91,14 +91,17 @@ void ospi_log_task(void const *argument)
                 cpu_usage_count++;
             }
             if (cpu_usage_count > 10)
+            {
                 cpu_usage_count = 0;
+            }
+
             count_ = 0;
         }
         count_++;
         if (catalog.syslog_write_point < log_para.write_point - 100)
         {
-            LOG_INFO("test information!\n");
-            vTaskDelay(20);
+            // LOG_INFO("test information!\n");
+            // vTaskDelay(20);
         }
         else if (catalog.syslog_write_point < log_para.write_point - 30)
         {

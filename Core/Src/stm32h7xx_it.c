@@ -26,7 +26,8 @@
 #include "buzzer_detect.h"
 #include "ws2812.h"
 #include "user_lib.h"
-
+#include "bsp_dwt.h"
+#include "main_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -114,17 +115,27 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
-  LOG_INFO("INTO HARDFAULT!!!!\n");
-  LOG_INFO("SYSTEM RESET!!!!\n");
+
+  __asm volatile(
+      "tst lr, #4            \n" // 检查EXC_RETURN的位2，判断使用的堆栈类型
+      "ite eq                 \n"
+      "mrseq r0, msp         \n"  // 若使用MSP（主堆栈指针）
+      "mrsne r0, psp         \n"  // 若使用PSP（进程堆栈指针）
+      "bl HardFault_Handler_C \n" // 跳转到C函数处理
+                                  // "bx lr                  \n" // 异常返回，恢复上下文
+  );
 
   buzzer_detect_init();
+  TIM_Set_PWM(&htim12, TIM_CHANNEL_2, 60);
+  DWT_Delay(2.0f);
+  LOG_INFO("SYSTEM RESET!!!!\n");
+  NVIC_SystemReset();
+  __set_FAULTMASK(1);
   /* USER CODE END HardFault_IRQn 0 */
   while (1)
   {
     /* USER CODE BEGIN W1_HardFault_IRQn 0 */
-    TIM_Set_PWM(&htim12, TIM_CHANNEL_2, 50);
-    NVIC_SystemReset();
-    __set_FAULTMASK(1);
+
     /* USER CODE END W1_HardFault_IRQn 0 */
   }
 }

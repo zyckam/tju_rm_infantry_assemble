@@ -107,4 +107,5 @@ typedef struct
 
 extern assemble_chassis_t acv;
 void main_task(void const *argument);
+void HardFault_Handler_C(uint32_t *stack_frame);
 #endif
