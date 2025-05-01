@@ -58,9 +58,11 @@
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 float log_run_time;
+extern para_t log_para;
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
+extern DMA_HandleTypeDef hdma_adc3;
 extern FDCAN_HandleTypeDef hfdcan1;
 extern FDCAN_HandleTypeDef hfdcan2;
 extern FDCAN_HandleTypeDef hfdcan3;
@@ -88,6 +90,7 @@ extern UART_HandleTypeDef huart10;
 extern TIM_HandleTypeDef htim17;
 
 /* USER CODE BEGIN EV */
+extern IWDG_HandleTypeDef hiwdg1;
 extern TIM_HandleTypeDef htim12;
 /* USER CODE END EV */
 
@@ -117,12 +120,12 @@ void HardFault_Handler(void)
   /* USER CODE BEGIN HardFault_IRQn 0 */
 
   __asm volatile(
-      "tst lr, #4            \n" // ¼ì²éEXC_RETURNµÄÎ»2£¬ÅÐ¶ÏÊ¹ÓÃµÄ¶ÑÕ»ÀàÐÍ
+      "tst lr, #4            \n" // ï¿½ï¿½ï¿½EXC_RETURNï¿½ï¿½Î»2ï¿½ï¿½ï¿½Ð¶ï¿½Ê¹ï¿½ÃµÄ¶ï¿½Õ»ï¿½ï¿½ï¿½ï¿½
       "ite eq                 \n"
-      "mrseq r0, msp         \n"  // ÈôÊ¹ÓÃMSP£¨Ö÷¶ÑÕ»Ö¸Õë£©
-      "mrsne r0, psp         \n"  // ÈôÊ¹ÓÃPSP£¨½ø³Ì¶ÑÕ»Ö¸Õë£©
-      "bl HardFault_Handler_C \n" // Ìø×ªµ½Cº¯Êý´¦Àí
-                                  // "bx lr                  \n" // Òì³£·µ»Ø£¬»Ö¸´ÉÏÏÂÎÄ
+      "mrseq r0, msp         \n"  // ï¿½ï¿½Ê¹ï¿½ï¿½MSPï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ»Ö¸ï¿½ë£©
+      "mrsne r0, psp         \n"  // ï¿½ï¿½Ê¹ï¿½ï¿½PSPï¿½ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½Õ»Ö¸ï¿½ë£©
+      "bl HardFault_Handler_C \n" // ï¿½ï¿½×ªï¿½ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+                                  // "bx lr                  \n" // ï¿½ì³£ï¿½ï¿½ï¿½Ø£ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   );
 
   buzzer_detect_init();
@@ -337,42 +340,43 @@ void FDCAN2_IT0_IRQHandler(void)
 void TIM1_UP_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM1_UP_IRQn 0 */
-  static float r = 1;
-  static float g = 1;
-  static float b = 1;
-  static uint16_t count = 0;
+  static float r = 0;
+  static float g = 0;
+  static float b = 0;
+  static uint32_t count = 0;
   log_run_time += 0.001f;
+  HAL_IWDG_Refresh(&hiwdg1);
   /* USER CODE END TIM1_UP_IRQn 0 */
   HAL_TIM_IRQHandler(&htim1);
   /* USER CODE BEGIN TIM1_UP_IRQn 1 */
+
+  if (count < 600)
+  {
+    r = 0;
+    g = 10;
+    b = 0;
+  }
+  else
+  {
+    if (log_para.log_total_index >= MAX_CATALOG)
+    {
+      r = 10;
+      g = 0;
+      b = 0;
+    }
+    else
+    {
+      r = 0;
+      g = 0;
+      b = 10;
+    }
+  }
   count++;
   buzzer_warning(0.001f);
   VAL_LIMIT(r, 0, 10);
   VAL_LIMIT(g, 0, 10);
   VAL_LIMIT(b, 0, 10);
   WS2812_Ctrl(r, g, b);
-  if (count < 100)
-  {
-    r += 0.01f;
-    g += 0.02f;
-    b -= 0.01f;
-  }
-  else if (count < 300)
-  {
-    r -= 0.01f;
-    g -= 0.01f;
-    b -= 0.002f;
-  }
-  else if (count < 500)
-  {
-    r -= 0.01f;
-    g -= 0.01f;
-    b += 0.01f;
-  }
-  else
-  {
-    count = 0;
-  }
 
   /* USER CODE END TIM1_UP_IRQn 1 */
 }
@@ -529,6 +533,20 @@ void DMA2_Stream4_IRQHandler(void)
   /* USER CODE BEGIN DMA2_Stream4_IRQn 1 */
 
   /* USER CODE END DMA2_Stream4_IRQn 1 */
+}
+
+/**
+ * @brief This function handles DMA2 stream5 global interrupt.
+ */
+void DMA2_Stream5_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA2_Stream5_IRQn 0 */
+
+  /* USER CODE END DMA2_Stream5_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_adc3);
+  /* USER CODE BEGIN DMA2_Stream5_IRQn 1 */
+
+  /* USER CODE END DMA2_Stream5_IRQn 1 */
 }
 
 /**

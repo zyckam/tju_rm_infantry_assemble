@@ -58,6 +58,7 @@ typedef struct
 } catalog_t;
 
 #pragma pack()
+
 void bsp_log_init(void);
 void bsp_get_log_para(para_t *para_get);
 void bsp_set_log_para(para_t *para_set);

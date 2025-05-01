@@ -23,14 +23,15 @@ float dwt_period_referee;
 
 static uint32_t dwt_code_referee_count = 0;
 fp32 dwt_code_referee = 0;
-
+extern QueueHandle_t print_queue;
+extern QueueHandle_t log_queue;
 void referee_usart_task(void const *argument)
 {
-    PRINT("into referee_usart_task~\n", 1);
+    ADD_PRINT("into referee_usart_task~\n");
     init_referee_struct_data();
     fifo_s_init(&referee_fifo, referee_fifo_buf, REFEREE_FIFO_BUF_LENGTH);
     Referee_Init();
-    LOG_INFO("referee task finish init\n");
+    ADD_LOG("referee task finish init\n");
     while (1)
     {
         DWT_GetDeltaT(&dwt_code_referee_count);

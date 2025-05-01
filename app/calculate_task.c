@@ -32,10 +32,11 @@ static uint32_t dwt_code_calculate_count = 0;
 
 filter_user_t filter_user;
 leg_wheel_turn_around_t leg_wheel_turn_around;
-
+extern QueueHandle_t print_queue;
+extern QueueHandle_t log_queue;
 void calculate_task(void const *argument)
 {
-    PRINT("into calculate_task~\n", 1);
+    ADD_PRINT("into calculate_task~\n");
     while (acv.init_state.device_online.chassis_online == 0)
     {
         vTaskDelay(10);
@@ -49,7 +50,7 @@ void calculate_task(void const *argument)
     xvEstimateKF_Init(&vaEstimateKF);
     dwt_period_calculate = DWT_GetDeltaT(&dwt_count);
     vTaskDelay(1);
-    LOG_INFO("calculate_task finish init\n");
+    ADD_LOG("calculate_task finish init\n");
     // uint32_t system_clock_calculate = osKernelSysTick();
     while (1)
     {

@@ -19,7 +19,7 @@ uint8_t log_rx_buffer[8] = {0};
 log_user_info_t log_user;
 
 static const flash_table_t flash_table[3] = {
-    // 0.
+    // 0. 单一地址重复擦除，可换为递增擦除
     {.zone = FLASH_PARA_ZONE, .start_address = 0x0000000, .end_address = 0x0FFF}, // 4Kbytes
     // 1. 目录+参数区：根据编译日期和上电序号进行归类，记录每次日志的存储地址、日志索引、日志大小，通过目录可以获取整个日志文件的概况；
     // 假设一次上电平均记录100字节数据，可记录450次，一天上电90次，可用5天
@@ -44,9 +44,9 @@ void bsp_set_log_para(para_t *para_set)
 {
 
     /*1. clear*/
-    OSPI_W25Qxx_SectorErase(0X00);
+    OSPI_W25Qxx_SectorErase(flash_table[0].start_address);
     /*2. write para_t at first 16 bytes*/
-    OSPI_W25Qxx_WriteBuffer((uint8_t *)para_set, 0x00, sizeof(para_t));
+    OSPI_W25Qxx_WriteBuffer((uint8_t *)para_set, flash_table[0].start_address, sizeof(para_t));
 }
 
 void bsp_set_catalog(catalog_t *catalog_set)
@@ -203,17 +203,15 @@ void bsp_clear_total_log()
     /*0. stop all log output*/
 
     /*1. clear*/
-    for (uint16_t i = 0; i < 10; ++i)
+    bsp_send_no_log("[", 1, 0);
+    for (uint16_t i = 0; i < 124; ++i)
+    {
         OSPI_W25Qxx_BlockErase_64K(i * 0x10000);
-
+        bsp_send_no_log("+", 1, 0);
+    }
+    bsp_send_no_log("]\n", 2, 0);
     /*2. write para_t at first 4k bytes*/
     bsp_set_log_para(&para);
-
-    bsp_send_no_log("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~", sizeof("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~"), 1);
-    // memset(log_tx_buffer, 0, sizeof(log_tx_buffer));
-    // memcpy(log_tx_buffer, "~~~~~~~~~~~ospi flash clear ok~~~~~~~~~", sizeof("~~~~~~~~~~~ospi flash clear ok~~~~~~~~~"));
-    // HAL_UART_Transmit_DMA(&huart7, log_tx_buffer, sizeof(log_tx_buffer));
-    // DWT_Delay(0.01f);
 }
 extern SemaphoreHandle_t print_xSemaphore;
 __attribute__((section(".dma_buffer"), aligned(4)))
@@ -222,7 +220,7 @@ uint8_t print_buffer[256] = {0};
 /*flag: 1with debug  0withoutdebug*/
 void bsp_send_no_log(uint8_t *data, uint16_t size, uint8_t flag)
 {
-    if (acv.test_flag.log_stop == 1)
+    if (acv.test_flag.debug_stop == 1)
         return;
 #if defined(DEBUG_MODE)
     if (xSemaphoreTake(print_xSemaphore, portMAX_DELAY))
@@ -252,10 +250,11 @@ void bsp_send_no_log(uint8_t *data, uint16_t size, uint8_t flag)
         while (!__HAL_UART_GET_FLAG(&huart7, UART_FLAG_TC))
         {
         };
+        // DWT_Delay(0.0003f);
         HAL_UART_Transmit_DMA(&huart7, print_buffer, strlen(print_buffer));
 
         xSemaphoreGive(print_xSemaphore); // 释放互斥量
-        DWT_Delay(0.003f);
+        vTaskDelay(2);
     }
 #endif
 }

@@ -33,9 +33,10 @@ float dwt_period_main;
 
 fp32 dwt_code_main = 0;
 static uint32_t dwt_code_count = 0;
+extern QueueHandle_t print_queue;
 void main_task(void const *argument)
 {
-    PRINT("into main_task~\n", 1);
+    ADD_PRINT("into main_task~\n");
     buzzer_detect_init();
     control_init(&acv);
     while (acv.init_state.device_online.rc_online == 0)

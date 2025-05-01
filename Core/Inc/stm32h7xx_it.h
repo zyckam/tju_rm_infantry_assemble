@@ -73,6 +73,7 @@ void DMA2_Stream1_IRQHandler(void);
 void DMA2_Stream2_IRQHandler(void);
 void DMA2_Stream3_IRQHandler(void);
 void DMA2_Stream4_IRQHandler(void);
+void DMA2_Stream5_IRQHandler(void);
 void UART7_IRQHandler(void);
 void TIM17_IRQHandler(void);
 void USART10_IRQHandler(void);

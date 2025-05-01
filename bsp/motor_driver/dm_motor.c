@@ -1,6 +1,6 @@
 #include "dm_motor.h"
 #include "arm_math.h"
-
+#include "fdcan_task.h"
 #if defined(DM_8009P_USED)
 dm_motor_state_t dm_motor_state[2 + 4];
 #elif defined(GO_8010_USED)
@@ -44,6 +44,7 @@ void dm4310_fbdata(dm_motor_feedback_t *motor, uint8_t *rx_data, uint32_t data_l
         motor->tor = uint_to_float(motor->t_int, T_MIN_4310, T_MAX_4310, 12);
         motor->Tmos = (float)(rx_data[6]);
         motor->Tcoil = (float)(rx_data[7]);
+        motor->rec_count++;
     }
 }
 
@@ -61,6 +62,7 @@ void dm8009_fbdata(dm_motor_feedback_t *motor, uint8_t *rx_data, uint32_t data_l
         motor->tor = uint_to_float(motor->t_int, T_MIN_4310, T_MAX_4310, 12);
         motor->Tmos = (float)(rx_data[6]);
         motor->Tcoil = (float)(rx_data[7]);
+        motor->rec_count++;
     }
 }
 void dm_enable_motor_mode(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, uint16_t mode_id)
@@ -199,7 +201,32 @@ uint8_t canx_send_data(FDCAN_HandleTypeDef *hcan, uint16_t id, uint8_t *data, ui
     TxHeader.FDFormat = FDCAN_CLASSIC_CAN;
     TxHeader.TxEventFifoControl = FDCAN_NO_TX_EVENTS;
     TxHeader.MessageMarker = 0;
+    switch (id)
+    {
 
+    case REC_DM_LEFT:
+        dm_motor_state[0].dm_motor_ctrpara.send_count++;
+        break;
+    case REC_DM_RIGHT:
+        dm_motor_state[1].dm_motor_ctrpara.send_count++;
+        break;
+#if defined(DM_8009P_USED)
+    case SED_DM_8009P_1:
+        dm_motor_state[2].dm_motor_ctrpara.send_count++;
+        break;
+    case SED_DM_8009P_2:
+        dm_motor_state[3].dm_motor_ctrpara.send_count++;
+        break;
+    case SED_DM_8009P_3:
+        dm_motor_state[4].dm_motor_ctrpara.send_count++;
+        break;
+    case SED_DM_8009P_4:
+        dm_motor_state[5].dm_motor_ctrpara.send_count++;
+        break;
+#endif
+    default:
+        break;
+    }
     HAL_FDCAN_AddMessageToTxFifoQ(hcan, &TxHeader, data);
     return 0;
 }

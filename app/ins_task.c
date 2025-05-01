@@ -26,6 +26,8 @@ static uint32_t dwt_code_count = 0;
 fp32 RefTemp = 40;
 
 static void IMU_Param_Correction(IMU_Param_t *param, fp32 gyro[3], fp32 accel[3]);
+extern QueueHandle_t print_queue;
+extern QueueHandle_t log_queue;
 ITCM void INS_Init(void)
 {
     IMU_Param.scale[X] = 1;
@@ -47,11 +49,12 @@ ITCM void INS_Init(void)
 }
 ITCM void ins_task(void const *argument)
 {
-    PRINT("into ins_task~\n", 1);
+    ADD_PRINT("into ins_task~\n");
     static uint32_t count = 0;
     const fp32 gravity[3] = {0, 0, 9.81f};
     INS_Init();
     uint32_t system_clock_imu = osKernelSysTick();
+    ADD_LOG("ins_task finish init\n");
     while (1)
     {
 
@@ -104,7 +107,7 @@ ITCM void ins_task(void const *argument)
 
         if ((count % 60000) == 0)
         {
-            LOG_INFO("MIN++\n");
+            ADD_LOG("MIN++\n");
             // IMU_Temperature_Ctrl();
         }
         count++;

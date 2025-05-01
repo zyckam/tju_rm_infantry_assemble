@@ -24,6 +24,7 @@ typedef struct
     float pos;
     float vel;
     float t_ff;
+    uint32_t send_count;
 } dm_motor_ctrpara_t;
 
 typedef struct
@@ -43,6 +44,7 @@ typedef struct
     float Kd;
     float Tmos;
     float Tcoil;
+    uint32_t rec_count;
 } dm_motor_feedback_t;
 
 typedef struct
@@ -52,6 +54,7 @@ typedef struct
     FDCAN_HandleTypeDef *hcan;
     uint8_t motor_para_enable;
     float init_pos;
+    float loss_rate;
     dm_motor_ctrpara_t dm_motor_ctrpara;
     dm_motor_feedback_t dm_motor_feedback;
 } dm_motor_state_t;

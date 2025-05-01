@@ -22,9 +22,11 @@ fp32 dwt_code_hmi = 0;
 
 char run_time_str[20] = {0};
 char str_universe1[90] = {""};
+extern QueueHandle_t print_queue;
+extern QueueHandle_t log_queue;
 void hmi_task(void const *argument)
 {
-    PRINT("into hmi_task~\n", 1);
+    ADD_PRINT("into hmi_task~\n");
     vTaskDelay(200);
     bsp_tjc_hmi_init();
     strcat(str_universe1, "page1.t0.txt+=\"");
@@ -35,7 +37,7 @@ void hmi_task(void const *argument)
     memset(str_universe1, 0, sizeof(str_universe1));
     vTaskDelay(1000);
 
-    LOG_INFO("hmi_task finish init\n");
+    ADD_LOG("hmi_task finish init\n");
     while (1)
     {
         DWT_GetDeltaT(&dwt_code_hmi_count);

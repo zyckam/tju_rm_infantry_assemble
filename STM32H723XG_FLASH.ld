@@ -16,7 +16,7 @@
 **
 **  Target      : STMicroelectronics STM32
 **
-**  Distribution: The file is distributed “as is,�??? without any warranty
+**  Distribution: The file is distributed “as is,�???? without any warranty
 **                of any kind.
 **
 *****************************************************************************
@@ -82,12 +82,21 @@ SECTIONS
 
   .dma_buffer :
   {
-    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整�??? */
+    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整�???? */
     _sdma_buffer = .;         /* 记录DMA缓冲区起始地址 */
-    KEEP(*(.dma_buffer))      /* 保留所�???.dma_buffer段的内�?? */
+    KEEP(*(.dma_buffer))      /* 保留所�????.dma_buffer段的内�?? */
     . = ALIGN(4);
     _edma_buffer = .;         /* 记录DMA缓冲区结束地址 */
   } >RAM                      /* 分配到AXI SRAM */
+  
+    .bdma_buffer :
+  {
+    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整�???? */
+    _sdma_buffer = .;         /* 记录DMA缓冲区起始地址 */
+    KEEP(*(.bdma_buffer))      /* 保留所�????.dma_buffer段的内�?? */
+    . = ALIGN(4);
+    _edma_buffer = .;         /* 记录DMA缓冲区结束地址 */
+  } >RAM_D3                      /* 分配到AXI SRAM */
   
   /* The program code and other data goes into FLASH */
   .text :

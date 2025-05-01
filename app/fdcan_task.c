@@ -32,10 +32,13 @@ typedef struct
 float MaxUserPower;
 power_temp_var_t power_var = {0};
 void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2]);
+
+extern QueueHandle_t print_queue;
+extern QueueHandle_t log_queue;
 void fdcan_task(void const *argument)
 {
     /****device enable****/
-    PRINT("into fdcan_task~\n", 1);
+    ADD_PRINT("into fdcan_task~\n");
     power_init();
     MaxUserPower = 50.0f;
     bsp_fdcan_filterinit(FDCAN1_DEV);
@@ -104,13 +107,18 @@ void fdcan_task(void const *argument)
 
     static uint16_t cap_send_count = 0;
     static uint8_t dm_send_index = 0;
-    LOG_INFO("fdcan_task finish init\n");
+    ADD_LOG("fdcan_task finish init\n");
     while (1)
     {
         DWT_GetDeltaT(&dwt_code_fdcan_count);
         dwt_period_fdcan = DWT_GetDeltaT(&dwt_count_fdcan);
         dm_send_index++;
         dm_send_index = dm_send_index & 1;
+        if (dm_motor_state[dm_send_index].dm_motor_ctrpara.send_count != 0)
+            dm_motor_state[dm_send_index].loss_rate = (1 -
+                                                       (float)dm_motor_state[dm_send_index].dm_motor_feedback.rec_count /
+                                                           dm_motor_state[dm_send_index].dm_motor_ctrpara.send_count) *
+                                                      100;
         /****helm send****/
         dm_mit_ctrl(dm_motor_state[dm_send_index].hcan,
                     dm_motor_state[dm_send_index].id,
@@ -120,6 +128,11 @@ void fdcan_task(void const *argument)
                     0.08f,
                     0);
 #if defined(DM_8009P_USED)
+        if (dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count != 0)
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].loss_rate = (1 -
+                                                                                  (float)dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_feedback.rec_count /
+                                                                                      dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count) *
+                                                                                 100;
         /*joint send */
         dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].hcan,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].id,

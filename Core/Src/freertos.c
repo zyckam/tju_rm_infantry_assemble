@@ -49,7 +49,8 @@
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
 SemaphoreHandle_t print_xSemaphore;
-
+QueueHandle_t print_queue;
+QueueHandle_t log_queue;
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -168,6 +169,8 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
+  print_queue = xQueueCreate(10, 256);
+  log_queue = xQueueCreate(10, 256);
   // chassis_event_group = xEventGroupCreate();
 
   /* USER CODE END RTOS_QUEUES */
