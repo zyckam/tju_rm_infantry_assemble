@@ -63,7 +63,7 @@ ITCM void ins_task(void const *argument)
         dwt_period_ins = DWT_GetDeltaT(&INS_DWT_Count);
         t += dwt_period_ins;
 
-        if (t > 2)
+        if (t > 1.5)
             ins_ok_flag = 1;
 
         if ((count % 1) == 0)

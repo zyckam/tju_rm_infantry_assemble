@@ -35,6 +35,7 @@ void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_
 
 extern QueueHandle_t print_queue;
 extern QueueHandle_t log_queue;
+extern uint8_t ins_ok_flag;
 void fdcan_task(void const *argument)
 {
     /****device enable****/
@@ -53,8 +54,7 @@ void fdcan_task(void const *argument)
     vTaskDelay(1200);
 
     /****motor enable****/
-#if defined(DM_8009P_USED)
-    for (uint8_t i = 0; i < 4; ++i)
+    for (uint8_t i = 0; i < 3; ++i)
     {
         joint_motor_init(&dm_motor_state[DM_JOINT_MOTOR_INDEX + 0], &hfdcan2, SED_DM_8009P_1, MIT_MODE);
         vTaskDelay(2);
@@ -65,12 +65,6 @@ void fdcan_task(void const *argument)
         joint_motor_init(&dm_motor_state[DM_JOINT_MOTOR_INDEX + 3], &hfdcan2, SED_DM_8009P_4, MIT_MODE);
         vTaskDelay(2);
     }
-#elif defined(GO_8010_USED)
-
-    rs485_uart_init();
-    HAL_UART_Receive_DMA(&huart3, (uint8_t *)RxBuffer[1], sizeof(RxBuffer[1]));
-    HAL_UART_Receive_DMA(&huart2, (uint8_t *)RxBuffer[0], sizeof(RxBuffer[0]));
-#endif
 
     for (uint8_t i = 0; i < 4; ++i)
     {
@@ -95,14 +89,12 @@ void fdcan_task(void const *argument)
                     0);
     }
     vTaskDelay(400);
-#if defined(DM_8009P_USED)
 
-#elif defined(GO_8010_USED)
-
-    joint_motor_cali();
-    static uint16_t rs485_send_index = 0;
-#endif
     uint32_t system_clock_fdcan = osKernelSysTick();
+    while (ins_ok_flag == 0)
+    {
+        vTaskDelay(2);
+    }
     acv.init_state.device_online.chassis_online = 1;
 
     static uint16_t cap_send_count = 0;
@@ -114,48 +106,38 @@ void fdcan_task(void const *argument)
         dwt_period_fdcan = DWT_GetDeltaT(&dwt_count_fdcan);
         dm_send_index++;
         dm_send_index = dm_send_index & 1;
+
+        /****helm send****/
         if (dm_motor_state[dm_send_index].dm_motor_ctrpara.send_count != 0)
             dm_motor_state[dm_send_index].loss_rate = (1 -
                                                        (float)dm_motor_state[dm_send_index].dm_motor_feedback.rec_count /
                                                            dm_motor_state[dm_send_index].dm_motor_ctrpara.send_count) *
                                                       100;
-        /****helm send****/
+
         dm_mit_ctrl(dm_motor_state[dm_send_index].hcan,
                     dm_motor_state[dm_send_index].id,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.pos,
                     0,
-                    1.8f,
-                    0.08f,
-                    0);
-#if defined(DM_8009P_USED)
+                    dm_motor_state[dm_send_index].dm_motor_ctrpara.kp,
+                    dm_motor_state[dm_send_index].dm_motor_ctrpara.kd,
+                    dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff);
+        /*joint send */
         if (dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count != 0)
             dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].loss_rate = (1 -
                                                                                   (float)dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_feedback.rec_count /
                                                                                       dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count) *
                                                                                  100;
-        /*joint send */
+
         dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].hcan,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].id,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.pos,
                     0,
-                    0,
-                    0,
-                    0.0f,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kp,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kd,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.t_ff);
 
-        dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].hcan,
-                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].id,
-                    0,
-                    0,
-                    0,
-                    0.0f,
-                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.t_ff);
-#elif defined(GO_8010_USED)
-        unitree_motor_send_data(&GO_8010_send[rs485_send_index]);
-        rs485_send_index++;
+        vTaskDelay(1);
 
-        if (rs485_send_index > 3)
-            rs485_send_index = 0;
-#endif
         /*cap send*/
         cap_send_count++;
         if (cap_send_count > 10)
@@ -166,7 +148,6 @@ void fdcan_task(void const *argument)
 
         /*function flag*/
 
-#if defined(DM_8009P_USED)
         if ((acv.test_flag.set_helm_zero == 1))
         {
             for (uint8_t i = 0; i < 2; ++i)
@@ -199,33 +180,15 @@ void fdcan_task(void const *argument)
                 vTaskDelay(2);
             }
         }
-
-#elif defined(GO_8010_USED)
-        if ((acv.test_flag.set_helm_zero == 1))
-        {
-            for (uint8_t i = 0; i < 2; ++i)
-            {
-                dm_save_motor_zero(dm_motor_state[i].hcan, dm_motor_state[i].id, dm_motor_state[i].mode);
-            }
-            acv.test_flag.set_helm_zero = 0;
-        }
-        else if ((dm_motor_state[0].dm_motor_feedback.state >= 8) || (dm_motor_state[1].dm_motor_feedback.state >= 8))
-        {
-            dm_enable_motor_mode(dm_motor_state[0].hcan, dm_motor_state[0].id, MIT_MODE);
-            vTaskDelay(2);
-            dm_enable_motor_mode(dm_motor_state[1].hcan, dm_motor_state[1].id, MIT_MODE);
-            vTaskDelay(2);
-        }
-#endif
-        power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
-        power_control(&power_var.MotorDriveCurrent[0],
-                      &power_var.MotorDriveSpeed_RPS[0],
-                      &power_var.MotorRubberCurrent[0],
-                      &power_var.MotorRubberSpeed_RPS[0],
-                      MaxUserPower);
-
         if (acv.rc_mode == WHEEL_NORMAL_MODE || acv.rc_mode == SPIN_NORMAL_MODE)
         {
+            power_para_update(&power_var, &dj_motor_state[0], &dm_motor_state[0]);
+            power_control(&power_var.MotorDriveCurrent[0],
+                          &power_var.MotorDriveSpeed_RPS[0],
+                          &power_var.MotorRubberCurrent[0],
+                          &power_var.MotorRubberSpeed_RPS[0],
+                          MaxUserPower);
+
             /*wheel send*/
             dj_motor_send_current(&hfdcan1, SED_WHEEL,
                                   0,
@@ -241,9 +204,17 @@ void fdcan_task(void const *argument)
                                   (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set),
                                   0);
         }
+        dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].hcan,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].id,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.pos,
+                    0,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.kp,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.kd,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.t_ff);
 
         dwt_code_fdcan = DWT_GetDeltaT(&dwt_code_fdcan_count);
-        vTaskDelayUntil(&system_clock_fdcan, 1);
+        vTaskDelay(1);
+        // vTaskDelayUntil(&system_clock_fdcan, 1);
     }
 }
 
@@ -288,7 +259,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                 else if (dj_motor_state[0].dji_motor_feedback.ecd - dj_motor_state[0].dji_motor_feedback.last_ecd < -acv.chassis_config.wheel_config[0].encode_max / 2)
                     dj_motor_state[0].count++;
 
-                dj_motor_state[0].v = (float)dj_motor_state[0].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[0].wheel_perimeter / 19;
+                dj_motor_state[0].v = (float)dj_motor_state[0].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[0].wheel_perimeter / 14;
                 BUZZER_DETECT(DJ_LEFT_1);
                 break;
             case (REC_WHEEL_RIGHT):
@@ -298,7 +269,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                 else if (dj_motor_state[1].dji_motor_feedback.ecd - dj_motor_state[1].dji_motor_feedback.last_ecd < -acv.chassis_config.wheel_config[1].encode_max / 2)
                     dj_motor_state[1].count++;
 
-                dj_motor_state[1].v = (float)dj_motor_state[1].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[1].wheel_perimeter / 19;
+                dj_motor_state[1].v = (float)dj_motor_state[1].dji_motor_feedback.speed_rpm / 60 * acv.chassis_config.wheel_config[1].wheel_perimeter / 14;
                 BUZZER_DETECT(DJ_RIGHT_1);
                 break;
 
@@ -311,24 +282,24 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &RxHeader, RxData);
             switch (RxHeader.Identifier)
             {
-#if defined(DM_8009P_USED)
+
             case (REC_DM_8009P_1):
                 dm8009_fbdata(&dm_motor_state[2].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_8009_1);
+                BUZZER_DETECT(JOINT1);
                 break;
             case (REC_DM_8009P_2):
                 dm8009_fbdata(&dm_motor_state[3].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_8009_2);
+                BUZZER_DETECT(JOINT2);
                 break;
             case (REC_DM_8009P_3):
                 dm8009_fbdata(&dm_motor_state[4].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_8009_3);
+                BUZZER_DETECT(JOINT3);
                 break;
             case (REC_DM_8009P_4):
                 dm8009_fbdata(&dm_motor_state[5].dm_motor_feedback, RxData, 8);
-                BUZZER_DETECT(DM_8009_4);
+                BUZZER_DETECT(JOINT4);
                 break;
-#endif
+
             case (CAP_TO_CHASSIS):
                 get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
                 acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
@@ -359,29 +330,6 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
     }
 }
 
-// void HAL_FDCAN_RxFifo1Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo1ITs)
-// {
-//     if ((RxFifo1ITs & FDCAN_IT_RX_FIFO1_NEW_MESSAGE) != RESET)
-//     {
-//         FDCAN_RxHeaderTypeDef RxHeader;
-//         uint8_t RxData[8];
-//         if (hfdcan->Instance == FDCAN2)
-//         {
-//             HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO1, &RxHeader, RxData);
-//             switch (RxHeader.Identifier)
-//             {
-//             case (CAP_TO_CHASSIS):
-//                 get_Newcap_measure(&acv.cap_state.cap_recv_msg, RxData);
-//                 acv.cap_state.cap_recv_period = DWT_GetDeltaT(&acv.cap_state.cap_recv_count);
-//                 break;
-
-//             default:
-//                 break;
-//             }
-//         }
-//     }
-// }
-
 void get_power_cali_device(uint8_t *rx_data)
 {
     float voltage = 0.0f;
@@ -402,67 +350,3 @@ void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_
     para->MotorRubberSpeed_RPS[0] = (int16_t)(dm_motor[0].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
     para->MotorRubberSpeed_RPS[1] = (int16_t)(dm_motor[1].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
 }
-#if defined(DM_8009P_USED)
-
-#elif defined(GO_8010_USED)
-void joint_motor_cali(void)
-{
-    acv.init_state.state_init.init_pos = 0;
-    acv.init_state.state_init.leg_init[3] = 0;
-    acv.init_state.state_init.leg_init[1] = 0;
-    acv.init_state.state_init.leg_init[0] = 0;
-    acv.init_state.state_init.leg_init[2] = 0;
-    vTaskDelay(10);
-    GO_8010_send[1].W = 1.4f;
-    GO_8010_send[1].K_W = 0.12f;
-    GO_8010_send[3].W = 1.4f;
-    GO_8010_send[3].K_W = 0.12f;
-    while (
-        // (acv.init_state.state_init.leg_init[0] == 0) ||
-        (acv.init_state.state_init.leg_init[1] == 0) ||
-        // (acv.init_state.state_init.leg_init[2] == 0) ||
-        (acv.init_state.state_init.leg_init[3] == 0))
-    {
-        for (uint8_t j = 0; j < 4; ++j)
-        {
-            unitree_motor_send_data(&GO_8010_send[j]);
-            vTaskDelay(1);
-            if (fabs(GO_8010_recv[j].W - GO_8010_send[j].W) > 1.1f)
-            {
-
-                acv.init_state.state_init.leg_init_count[j]++;
-                if (acv.init_state.state_init.leg_init_count[j] > 50)
-                {
-                    acv.init_state.state_init.leg_init_count[j] = 0;
-                    acv.init_state.state_init.leg_init[j] = 1;
-                }
-            }
-        }
-    }
-
-    /*200ms*/
-    for (uint16_t i = 0; i < 50; ++i)
-    {
-        for (uint8_t j = 0; j < 4; ++j)
-        {
-            unitree_motor_send_data(&GO_8010_send[j]);
-            GO_8010_recv[j].init_pos_offset += GO_8010_recv[j].Pos;
-            vTaskDelay(1);
-        }
-    }
-    for (uint8_t i = 0; i < 4; ++i)
-    {
-        GO_8010_recv[i].init_pos_offset /= 50;
-        GO_8010_send[i].W = 0.0f;
-        GO_8010_send[i].K_W = 0.02f;
-        unitree_motor_send_data(&GO_8010_send[i]);
-        vTaskDelay(1);
-    }
-    acv.init_state.state_init.init_pos = 1;
-
-    GO_8010_send[1].W = 0.0f;
-    GO_8010_send[1].K_W = 0.02f;
-    GO_8010_send[3].W = 0.0f;
-    GO_8010_send[3].K_W = 0.02f;
-}
-#endif

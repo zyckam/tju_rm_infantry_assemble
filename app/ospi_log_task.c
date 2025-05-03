@@ -204,7 +204,7 @@ void ospi_log_task(void const *argument)
         vTaskDelay(1);
     }
 }
-
+float pos_diff;
 void print_with_num(uint8_t *str, float period, uint8_t flag)
 {
     char temp_print_str[64];
@@ -264,19 +264,19 @@ void log_detect()
     {
         _power_flag = 1;
         LOG_INFO("STM32 LOW VOLT!!!!!\n");
-        print_with_num("stm32 volt is: ", verf_volt, 1);
+        // print_with_num("stm32 volt is: ", verf_volt, 1);
     }
     else if (verf_volt > 3.6f && _power_flag != 2)
     {
         _power_flag = 2;
         LOG_INFO("STM32 HIGN VOLT!!!!!\n");
-        print_with_num("stm32 volt is: ", verf_volt, 1);
+        // print_with_num("stm32 volt is: ", verf_volt, 1);
     }
     else if (verf_volt > 3.1f && verf_volt < 3.5f && _power_flag != 3)
     {
         _power_flag = 3;
         LOG_INFO("STM32 VOLT OK!\n");
-        print_with_num("stm32 volt is: ", verf_volt, 1);
+        // print_with_num("stm32 volt is: ", verf_volt, 1);
     }
 
     for (uint8_t i = 0; i < 8; i++)
@@ -300,8 +300,9 @@ void log_detect()
             }
         }
 #endif
-        float temp = (i < 4) ? GO_8010_recv[i].Temp : (i < 6) ? dm_motor_state[i - 4].dm_motor_feedback.Tcoil
-                                                              : dj_motor_state[i - 6].dji_motor_feedback.temperate;
+
+        float temp = (i < 4) ? dm_motor_state[i + 2].dm_motor_feedback.Tcoil : (i < 6) ? dm_motor_state[i - 4].dm_motor_feedback.Tcoil
+                                                                                       : dj_motor_state[i - 6].dji_motor_feedback.temperate;
 
         if (temp > 65)
         {
@@ -318,21 +319,23 @@ void log_detect()
             }
         }
 
-        float pos_diff = (i < 4) ? fabs(last_joint_pos[i] - GO_8010_recv[i].Pos) : (i < 6) ? fabs(last_helm_pos[i] - dm_motor_state[i - 4].dm_motor_feedback.pos)
-                                                                                           : 0;
+        // pos_diff = (i < 4) ? fabs(last_joint_pos[i] - dm_motor_state[i + 2].dm_motor_feedback.pos) : (i < 6) ? fabs(last_helm_pos[i] - dm_motor_state[i - 4].dm_motor_feedback.pos)
+        //                                                                                                      : 0;
 
-        if (pos_diff > 0.5f && log_run_time > 5.0f)
-        {
-            char log_message[50];
-            snprintf(log_message, sizeof(log_message), "%s%d pos MUTATION\n",
-                     (i < 4) ? "joint" : "helm", i % 4 + 1);
-            LOG_INFO(log_message);
-        }
+        // if (pos_diff > 0.5f && log_run_time > 5.0f)
+        // {
+        //     char log_message[50];
+        //     snprintf(log_message, sizeof(log_message), "%s%d pos MUTATION\n",
+        //              (i < 4) ? "joint" : "helm", i % 4 + 1);
+        //     LOG_INFO(log_message);
+        // }
 
-        if (i < 4)
-            last_joint_pos[i] = GO_8010_recv[i].Pos;
-        else if (i < 6)
-            last_helm_pos[i] = dm_motor_state[i - 4].dm_motor_feedback.pos;
+        // if (i < 4)
+
+        //     last_joint_pos[i] = dm_motor_state[i + 2].dm_motor_feedback.pos;
+
+        // else if (i < 6)
+        //     last_helm_pos[i] = dm_motor_state[i - 4].dm_motor_feedback.pos;
     }
 
     if (fabs(dj_motor_state[0].dji_motor_feedback.feedback_current) > 1500.0f && buzzer_detect.detect_state_union.detect_target.dj_left_1)

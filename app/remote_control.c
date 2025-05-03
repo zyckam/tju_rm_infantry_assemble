@@ -85,11 +85,10 @@ void slove_data_error(void)
 
 void UART5_IRQHandler(void)
 {
-    // if (huart5.Instance->ISR & UART_FLAG_RXNE)
-    // {
-    //     __HAL_UART_CLEAR_PEFLAG(&huart5);
-    // }
-    // else
+    if (huart5.Instance->ISR & UART_FLAG_RXNE)
+    {
+        __HAL_UART_CLEAR_PEFLAG(&huart5);
+    }
     if (UART5->ISR & UART_FLAG_IDLE)
     {
         uint16_t this_time_rx_len = 0;
@@ -116,7 +115,7 @@ void UART5_IRQHandler(void)
             __HAL_DMA_DISABLE(&hdma_uart5_rx);
             this_time_rx_len = SBUS_RX_BUF_NUM - ((DMA_Stream_TypeDef *)hdma_uart5_rx.Instance)->NDTR;
             ((DMA_Stream_TypeDef *)hdma_uart5_rx.Instance)->NDTR = SBUS_RX_BUF_NUM;
-            DMA1_Stream4->CR &= ~(DMA_SxCR_CT);
+            ((DMA_Stream_TypeDef *)(hdma_uart5_rx.Instance))->CR &= ~(DMA_SxCR_CT);
             __HAL_DMA_ENABLE(&hdma_uart5_rx);
 
             if (this_time_rx_len == RC_FRAME_LENGTH)

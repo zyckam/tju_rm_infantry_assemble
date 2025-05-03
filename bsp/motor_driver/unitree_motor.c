@@ -274,11 +274,3 @@ void extract_data(MotorData_t *motor_r)
     }
 }
 #endif
-float Joint_Friction_Compensation(float torque, float forward_torque)
-{
-    if (fabsf(torque) < 0.02f)
-        torque += forward_torque * sign(torque) * fabsf(torque) / 0.02f;
-    else
-        torque += forward_torque * sign(torque);
-    return torque;
-}

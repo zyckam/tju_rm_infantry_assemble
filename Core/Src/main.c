@@ -127,12 +127,13 @@ int main(void)
   MX_IWDG1_Init();
   /* USER CODE BEGIN 2 */
 
-  remote_control_init();
   HAL_TIM_Base_Start_IT(&htim1);
   HAL_TIM_Base_Start(&htim3);
+
   HAL_ADCEx_Calibration_Start(&hadc3, ADC_CALIB_OFFSET, ADC_SINGLE_ENDED);
   HAL_ADC_Start_DMA(&hadc3, (uint32_t *)&verf_buffer, 1);
   HAL_IWDG_Refresh(&hiwdg1);
+
   // HAL_GPIO_WritePin(EN_5V_GPIO_Port, EN_5V_Pin, GPIO_PIN_SET);
   while (BMI088_init(&hspi2, 0) != BMI088_NO_ERROR)
   {
@@ -141,9 +142,12 @@ int main(void)
   // HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
 
   OSPI_W25Qxx_Init();
+
   bsp_log_init();
   // memcpy(init_uart_tx_buffer,"board inir down in main.c\n")
   HAL_UART_Transmit_DMA(&huart7, "board init ok in main.c\n", sizeof("board init ok in main.c\n"));
+  remote_control_init();
+  DWT_Delay(0.1f);
   /* USER CODE END 2 */
 
   /* Call init function for freertos objects (in cmsis_os2.c) */

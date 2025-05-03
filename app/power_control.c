@@ -4,11 +4,12 @@
 #include "calculate_task.h"
 /*******************************数据定义************************************/
 PowerData_t power_data;
-static float power_GetCurrent(float MaxUserPower);
+float power_GetCurrent(float MaxUserPower);
 static void power_GetPower(int16_t MotorDriveCurrent[2], int16_t MotorDriveSpeed_RPS[2],
                            int16_t MotorRubberCurrent[2], int16_t MotorRubberSpeed_RPS[2]);
 void power_init(void)
 {
+    Butter_worth_Filter_init(&filter_user.power_ratio_bw, 10, 0.001);
     for (int i = 0; i < 2; i++)
     {
         power_data.MotorDrivePower[i].Pw_k1 = MotorDrive_PW_K1;
@@ -70,7 +71,7 @@ static void power_GetPower(int16_t MotorDriveCurrent[2], int16_t MotorDriveSpeed
     }
 }
 
-static float power_GetCurrent(float MaxUserPower)
+float power_GetCurrent(float MaxUserPower)
 {
     power_data.WorkPower = MaxUserPower;
     power_data.Motors_AllPin = power_data.MotorDrive_AllPin + power_data.MotorRudder_AllPin;
@@ -101,7 +102,7 @@ static float power_GetCurrent(float MaxUserPower)
     {
         power_data.Ratio = 1;
     }
-    power_data.Ratio = Butter_worth_Filter_calc(&filter_user.power_ratio_bw, power_data.Ratio);
+    // power_data.Ratio = Butter_worth_Filter_calc(&filter_user.power_ratio_bw, power_data.Ratio);
 
     VAL_LIMIT(power_data.Ratio, 0.0f, 1.0f);
     return power_data.Ratio;

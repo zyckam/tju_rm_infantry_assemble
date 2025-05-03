@@ -3,27 +3,27 @@
 #include "main.h"
 #include "stdint.h"
 
-// #define DM_8009P_USED
-#define GO_8010_USED
+#define DM_8009P_USED
+// #define GO_8010_USED
 typedef enum
 {
     /* data */
-    REC_DM_LEFT = 0X001,
-    REC_DM_RIGHT = 0X002,
+    REC_DM_LEFT = 0X002,
+    REC_DM_RIGHT = 0X001,
 
-    SED_DM_8009P_1 = 0X011,
-    SED_DM_8009P_2 = 0X012,
+    SED_DM_8009P_1 = 0X012,
+    SED_DM_8009P_2 = 0X011,
     SED_DM_8009P_3 = 0X013,
     SED_DM_8009P_4 = 0X014,
 
-    REC_DM_8009P_1 = 0X021,
-    REC_DM_8009P_2 = 0X022,
+    REC_DM_8009P_1 = 0X022,
+    REC_DM_8009P_2 = 0X021,
     REC_DM_8009P_3 = 0X023,
     REC_DM_8009P_4 = 0X024,
 
     SED_WHEEL = 0X200, /*0x200 control 1,2,3,4,*/
-    REC_WHEEL_LEFT = 0X202,
-    REC_WHEEL_RIGHT = 0X203,
+    REC_WHEEL_LEFT = 0X203,
+    REC_WHEEL_RIGHT = 0X202,
     REC_POWER_CALI = 0X212,
     /*µ×ÅÌÏñÔÆÌ¨Í¨ÐÅID*/
     CHASSIS_TO_GIMBAL_ID = 0X222,

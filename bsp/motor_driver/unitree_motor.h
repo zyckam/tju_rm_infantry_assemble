@@ -139,5 +139,5 @@ extern MotorData_t GO_8010_recv[4];
 void unitree_motor_send_data(MotorCmd_t *motor_s);
 void extract_data(MotorData_t *motor_r);
 void rs485_uart_init(void);
-float Joint_Friction_Compensation(float torque, float forward_torque);
+
 #endif

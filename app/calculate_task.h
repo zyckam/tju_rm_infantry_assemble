@@ -7,6 +7,7 @@
 #include "Average_Filter.h"
 #include "Butterworth_Filter.h"
 #include "user_lib.h"
+#include "TD.h"
 /*WHEEL_NORMAL_MODE control*/
 typedef struct
 {
@@ -98,6 +99,8 @@ typedef struct
     Butter_worth_Filter_t theta3_dot_bw[2];
     Butter_worth_Filter_t pitch_v_bw;
     Butter_worth_Filter_t power_ratio_bw;
+    TD_t leg_height_set_td;
+
 } filter_user_t;
 typedef struct
 {
@@ -105,6 +108,7 @@ typedef struct
     leg_wheel_state_t leg_wheel_state;
     lqr_para_t lqr_para[1];
     pid_type_def leg_vertical_pid[2];
+    pid_type_def leg_vertical_v_pid[2];
     pid_type_def leg_roll_pid[1];
     pid_type_def leg_consistant_pid[1];
 
@@ -144,4 +148,5 @@ void calculate_task(void const *argument);
 void clear_legwheelmode_para();
 void clear_mergemode_ramp_para();
 void clear_mergemode_para();
+float Joint_Friction_Compensation(float torque, float forward_torque);
 #endif // CALCULATE_TASK_H

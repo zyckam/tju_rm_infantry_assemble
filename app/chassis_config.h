@@ -13,7 +13,7 @@
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
         .linear_torque = 0.63895f,  \
-        .reduction_ratio = 6.33f,   \
+        .reduction_ratio = 9.0f,    \
     }
 
 #define JOINT_LEFT2                 \
@@ -26,7 +26,7 @@
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
         .linear_torque = 0.63895f,  \
-        .reduction_ratio = 6.33f,   \
+        .reduction_ratio = 9.0f,    \
     }
 #define JOINT_RIGHT1                \
     {                               \
@@ -38,7 +38,7 @@
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
         .linear_torque = 0.63895f,  \
-        .reduction_ratio = 6.33f,   \
+        .reduction_ratio = 9.0f,    \
     }
 
 #define JOINT_RIGHT2                \
@@ -51,7 +51,7 @@
         .max_safe_angle = 3.14159,  \
         .angle_offset = 0,          \
         .linear_torque = 0.63895f,  \
-        .reduction_ratio = 6.33f,   \
+        .reduction_ratio = 9.0f,    \
     }
 
 #define HELM_LEFT1             \
@@ -84,23 +84,23 @@
         .reduction_ratio = 19,      \
     }
 
-#define CHASSIS_PARA_CONFIG                \
-    {                                      \
-        .joint1_3_forward_torque = -0.02f, \
-        .chassis_angle_offset = 0,         \
-        .chassis_length = 0.6f,            \
-        .chassis_width = 0.6f,             \
-        .leg_l1_length = 0.180f,           \
-        .leg_l2_length = 0.240f,           \
-        .chassis_weight = 2.0f,            \
-        .wheel_weight_kj = 1,              \
-        .chassis_min_height = 0.11f,       \
-        .chassis_max_height = 0.45f,       \
-        .chassis_offset_height = 0.16f,    \
-        .chassis_vx_max = 2.0f,            \
-        .chassis_vy_max = 2.0f,            \
-        .chassis_w_max = 2.5f,             \
-        .chassis_radius = 0.3f,            \
+#define CHASSIS_PARA_CONFIG                 \
+    {                                       \
+        .joint1_3_forward_torque = -0.005f, \
+        .chassis_angle_offset = 0,          \
+        .chassis_length = 0.6f,             \
+        .chassis_width = 0.6f,              \
+        .leg_l1_length = 0.180f,            \
+        .leg_l2_length = 0.240f,            \
+        .chassis_weight = 17.0f,            \
+        .wheel_weight_kj = 1,               \
+        .chassis_min_height = 0.11f,        \
+        .chassis_max_height = 0.45f,        \
+        .chassis_offset_height = 0.245f,    \
+        .chassis_vx_max = 2.0f,             \
+        .chassis_vy_max = 2.0f,             \
+        .chassis_w_max = 2.5f,              \
+        .chassis_radius = 0.3f,             \
     }
 // .leg_l1_length = 0.180f,
 // .leg_l2_length = 0.26806f,

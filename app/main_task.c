@@ -8,8 +8,11 @@ total logic code there
 #include "tof_sense.h"
 #include "buzzer_detect.h"
 #include "bsp_dwt.h"
+#include "bsp_fdcan.h"
 #include "power_control.h"
 #include "ospi_log_task.h"
+#include "bsp_rc.h"
+#include "TD.h"
 assemble_chassis_t acv =
     {
         .rc_mode = NO_CURRENT_MODE,
@@ -19,27 +22,39 @@ assemble_chassis_t acv =
         .chassis_config.chassis_para_config = {CHASSIS_PARA_CONFIG},
         .leg_wheel_caculate.lqr_para = {LQR_PARA_CONFIG},
         .leg_wheel_caculate.leg_vertical_pid = {LEFT_LEG_VERTICAL_PID, RIGHT_LEG_VERTICAL_PID},
+        .leg_wheel_caculate.leg_vertical_v_pid = {LEFT_LEG_VERTICAL_V_PID, RIGHT_LEG_VERTICAL_V_PID},
         .leg_wheel_caculate.leg_roll_pid = {LEG_ROLL_PID},
-        .leg_wheel_caculate.leg_wheel_state.leg_height_set = {0.15f, 0.15f},
+        .leg_wheel_caculate.leg_wheel_state.leg_height_set = {0.22f, 0.22f},
         .helm_omni_state.wheel_speed_pid = {LEFT_WHEEL_PID, RIGHT_WHEEL_PID},
         .helm_omni_state.helm_angle_pid = {LEFT_HELM_PID, RIGHT_HELM_PID},
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
+        .chassis_follow_v_pid = {CHASSIS_FOLLOW_V_PID},
         .leg_wheel_caculate.leg_consistant_pid = {LEG_CONSISTANT_PID},
         .test_flag.no_lift_test = 0,
         .test_flag.no_gimbal_mode = 1,
 };
+#define LEG_TD_R 3
 uint32_t dwt_count_main;
 float dwt_period_main;
 
 fp32 dwt_code_main = 0;
 static uint32_t dwt_code_count = 0;
 extern QueueHandle_t print_queue;
+void control_data_update(assemble_chassis_t *A);
 void main_task(void const *argument)
 {
+    RC_restart(36);
     ADD_PRINT("into main_task~\n");
     buzzer_detect_init();
+    TD_init(&filter_user.leg_height_set_td, LEG_TD_R, 2, 0.001f, 0.2f);
     control_init(&acv);
     while (acv.init_state.device_online.rc_online == 0)
+    {
+        dwt_period_main = DWT_GetDeltaT(&dwt_count_main);
+        vTaskDelay(1);
+    };
+
+    while (acv.init_state.device_online.chassis_online == 0)
     {
         dwt_period_main = DWT_GetDeltaT(&dwt_count_main);
         vTaskDelay(1);
@@ -53,7 +68,7 @@ void main_task(void const *argument)
 
         // taskENTER_CRITICAL();
         /*account to */
-
+        control_data_update(&acv);
         rc_mode_update(&acv);
         acv_control_set(&acv);
         // buzzer_warning(dwt_period_main);
@@ -74,10 +89,37 @@ void control_init(assemble_chassis_t *A)
 
 void control_data_update(assemble_chassis_t *A)
 {
+    static uint32_t last_can_psr[3] = {0};
+    for (uint8_t i = 0; i < 3; i++)
+    {
+        uint32_t psr = (i == 0) ? hfdcan1.Instance->PSR : (i == 1) ? hfdcan2.Instance->PSR
+                                                                   : hfdcan3.Instance->PSR;
+        if ((psr & 0X00F0) == 0x00E0 && (last_can_psr[i] & 0X00F0) != 0x00E0)
+        {
+            char log_message[50];
+            snprintf(log_message, sizeof(log_message), "CAN%d busoff!\n", i + 1);
+            LOG_INFO(log_message);
+            snprintf(log_message, sizeof(log_message), "CAN%d RESET!!!!\n", i + 1);
+            LOG_INFO(log_message);
+            HAL_FDCAN_Init((i == 0) ? &hfdcan1 : (i == 1) ? &hfdcan2
+                                                          : &hfdcan3);
+            bsp_fdcan_filterinit((i == 0) ? FDCAN1_DEV : (i == 1) ? FDCAN2_DEV
+                                                                  : FDCAN3_DEV);
+        }
+
+        last_can_psr[i] = psr;
+    }
+
+    if (isnan(acv.sensor_state.ins_angle[0]) || isnan(acv.leg_wheel_caculate.leg_wheel_state.v_kf) || isinf(acv.leg_wheel_caculate.leg_wheel_state.v_kf))
+    {
+        NVIC_SystemReset();
+        __set_FAULTMASK(1);
+    }
 }
 void rc_mode_update(assemble_chassis_t *A)
 {
 
+    static uint8_t last_rc_mode = NO_CURRENT_MODE;
     if (A->debug_mode == 0)
     {
         if (switch_is_down(A->rc_data->rc.s[RIGHT_CHANNEL])) // no current mode
@@ -86,10 +128,10 @@ void rc_mode_update(assemble_chassis_t *A)
         }
         else if (switch_is_mid(A->rc_data->rc.s[RIGHT_CHANNEL])) // four wheel normal car
         {
-            if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < -650)
-            {
-                A->test_flag.turn_around = 1;
-            }
+            // if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < -650)
+            // {
+            //     A->test_flag.turn_around = 1;
+            // }
             if (A->test_flag.turn_around == 0)
             {
                 A->rc_mode = WHEEL_NORMAL_MODE;
@@ -112,20 +154,31 @@ void rc_mode_update(assemble_chassis_t *A)
         {
             A->rc_mode = NO_CURRENT_MODE;
         }
+
+        if (last_rc_mode == NO_CURRENT_MODE && A->rc_mode != NO_CURRENT_MODE)
+        {
+            last_rc_mode = A->rc_mode;
+            A->rc_mode = NO_CURRENT_MODE;
+        }
+        else
+        {
+            last_rc_mode = A->rc_mode;
+        }
     }
 
     /*UPDATE THE CONTROL MODE*/
-    static uint8_t rc_mode_last = NO_CURRENT_MODE;
+    static uint8_t rc_mode_last = 0xff;
     switch (A->rc_mode)
     {
         /*no current*/
     case NO_CURRENT_MODE:
-        if (rc_mode_last != A->rc_mode)
-        {
-            dm_motor_state->motor_para_enable = 0;
-            clear_legwheelmode_para();
-            clear_mergemode_ramp_para();
-        }
+        // if (rc_mode_last != A->rc_mode)
+        // {
+        dm_motor_state->motor_para_enable = 0;
+        clear_legwheelmode_para();
+        clear_mergemode_para();
+        clear_mergemode_ramp_para();
+        // }
         break;
         /*four wheel normal car*/
     case WHEEL_NORMAL_MODE:
@@ -134,6 +187,7 @@ void rc_mode_update(assemble_chassis_t *A)
             dm_motor_state->motor_para_enable = 1;
             A->helm_omni_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
             clear_legwheelmode_para();
+            clear_mergemode_para();
             clear_mergemode_ramp_para();
         }
         break;
@@ -143,7 +197,7 @@ void rc_mode_update(assemble_chassis_t *A)
         {
             dm_motor_state->motor_para_enable = 1;
             A->helm_omni_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
-
+            clear_mergemode_para();
             clear_legwheelmode_para();
             clear_mergemode_ramp_para();
         }
@@ -155,6 +209,10 @@ void rc_mode_update(assemble_chassis_t *A)
             dm_motor_state->motor_para_enable = 1;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
             clear_mergemode_para();
+            clear_legwheelmode_para();
+            A->leg_wheel_caculate.leg_vertical_v_pid[0].out = 0;
+            A->leg_wheel_caculate.leg_vertical_v_pid[0].out = 0;
+            TD_init(&filter_user.leg_height_set_td, LEG_TD_R, 2, 0.001f, 0.16f);
         }
         break;
         /*wheel leg spin mode*/
@@ -210,6 +268,7 @@ void acv_control_set(assemble_chassis_t *A)
                 A->chassis_follow_pid[0].Iout = 0;
             }
             A->helm_omni_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->helm_omni_state.chassis_angle_set);
+            A->helm_omni_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->sensor_state.ins_gyro[YAW_ADDR], -A->helm_omni_state.w_set);
             __asm__("nop");
             break;
         case SPIN_NORMAL_MODE:
@@ -221,21 +280,23 @@ void acv_control_set(assemble_chassis_t *A)
             A->helm_omni_state.vy_set = -sin_yaw * vx_set_raw + cos_yaw * vy_set_raw;
             A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
             A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
-            A->helm_omni_state.w_set = 1.3f;
+            A->helm_omni_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->sensor_state.ins_gyro[YAW_ADDR], 5.0f);
 
             break;
         case WHEEL_LEG_MODE:
-            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 4;
-            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 4;
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 1.2f;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 1.2f;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = rad_format(A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
             A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
-            A->leg_wheel_caculate.leg_wheel_state.leg_height_set[1] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = TD_calc(&filter_user.leg_height_set_td, A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0]);
+            A->leg_wheel_caculate.leg_wheel_state.leg_height_set[1] = A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0];
+
             break;
         case SPIN_LEG_MODE:
-            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 3;
-            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 3;
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 1.2f;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 1.2f;
             A->leg_wheel_caculate.leg_wheel_state.w_set = 2.0f;
             break;
         case UPSTAIR_LEG_MODE:
@@ -257,119 +318,119 @@ void acv_control_set(assemble_chassis_t *A)
 
 void HardFault_Handler_C(uint32_t *stack_frame)
 {
-    // 提取关键寄存器
-    uint32_t r0 = stack_frame[0];
-    uint32_t r1 = stack_frame[1];
-    uint32_t r2 = stack_frame[2];
-    uint32_t r3 = stack_frame[3];
-    uint32_t r12 = stack_frame[4];
-    uint32_t lr = stack_frame[5];  // Link Register (LR)
-    uint32_t pc = stack_frame[6];  // Program Counter (PC)
-    uint32_t psr = stack_frame[7]; // Program Status Register (xPSR)
-    // 打印信息（需提前初始化串口）
-    LOG_INFO("*****HardFault Occurred!*****\n");
-    char buffer[64];
-    snprintf(buffer, sizeof(buffer), "R0  = 0x%08lx\n", r0);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "R1  = 0x%08lx\n", r1);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "R2  = 0x%08lx\n", r2);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "R3  = 0x%08lx\n", r3);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "R12 = 0x%08lx\n", r12);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "LR  = 0x%08lx\n", lr);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "PC  = 0x%08lx\n", pc);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "PSR = 0x%08lx\n", psr);
-    LOG_INFO(buffer);
+    // // 提取关键寄存器
+    // uint32_t r0 = stack_frame[0];
+    // uint32_t r1 = stack_frame[1];
+    // uint32_t r2 = stack_frame[2];
+    // uint32_t r3 = stack_frame[3];
+    // uint32_t r12 = stack_frame[4];
+    // uint32_t lr = stack_frame[5];  // Link Register (LR)
+    // uint32_t pc = stack_frame[6];  // Program Counter (PC)
+    // uint32_t psr = stack_frame[7]; // Program Status Register (xPSR)
+    // // 打印信息（需提前初始化串口）
+    // LOG_INFO("*****HardFault Occurred!*****\n");
+    // char buffer[64];
+    // snprintf(buffer, sizeof(buffer), "R0  = 0x%08lx\n", r0);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "R1  = 0x%08lx\n", r1);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "R2  = 0x%08lx\n", r2);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "R3  = 0x%08lx\n", r3);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "R12 = 0x%08lx\n", r12);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "LR  = 0x%08lx\n", lr);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "PC  = 0x%08lx\n", pc);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "PSR = 0x%08lx\n", psr);
+    // LOG_INFO(buffer);
 
-    // 可选：分析故障原因（如BFAR、CFSR等）
-    uint32_t cfsr = SCB->CFSR;
-    uint32_t hfsr = SCB->HFSR;
-    uint32_t bfar = SCB->BFAR;
-    snprintf(buffer, sizeof(buffer), "CFSR = 0x%08lx\n", cfsr);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "HFSR = 0x%08lx\n", hfsr);
-    LOG_INFO(buffer);
-    snprintf(buffer, sizeof(buffer), "BFAR = 0x%08lx\n", bfar);
-    LOG_INFO(buffer);
+    // // 可选：分析故障原因（如BFAR、CFSR等）
+    // uint32_t cfsr = SCB->CFSR;
+    // uint32_t hfsr = SCB->HFSR;
+    // uint32_t bfar = SCB->BFAR;
+    // snprintf(buffer, sizeof(buffer), "CFSR = 0x%08lx\n", cfsr);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "HFSR = 0x%08lx\n", hfsr);
+    // LOG_INFO(buffer);
+    // snprintf(buffer, sizeof(buffer), "BFAR = 0x%08lx\n", bfar);
+    // LOG_INFO(buffer);
 
-    // 解析错误类型
-    LOG_INFO("--- Fault Analysis ---\n");
-    // 1. 检查HFSR.FORCED（强制升级的异常）
-    if (hfsr & SCB_HFSR_FORCED_Msk)
-    {
-        LOG_INFO("[HFSR] Fault escalated to HardFault.\n");
+    // // 解析错误类型
+    // LOG_INFO("--- Fault Analysis ---\n");
+    // // 1. 检查HFSR.FORCED（强制升级的异常）
+    // if (hfsr & SCB_HFSR_FORCED_Msk)
+    // {
+    //     LOG_INFO("[HFSR] Fault escalated to HardFault.\n");
 
-        // 检查具体来源
-        if (cfsr & 0xFFFF0000)
-        { // 用法错误触发
-            LOG_INFO("  Source: Usage Fault.\n");
-        }
-        if (cfsr & 0xFF00)
-        { // 总线错误触发
-            LOG_INFO("  Source: Bus Fault.\n");
-        }
-        if (cfsr & 0xFF)
-        { // 内存管理错误触发
-            LOG_INFO("  Source: MemManage Fault.\n");
-        }
-    }
+    //     // 检查具体来源
+    //     if (cfsr & 0xFFFF0000)
+    //     { // 用法错误触发
+    //         LOG_INFO("  Source: Usage Fault.\n");
+    //     }
+    //     if (cfsr & 0xFF00)
+    //     { // 总线错误触发
+    //         LOG_INFO("  Source: Bus Fault.\n");
+    //     }
+    //     if (cfsr & 0xFF)
+    //     { // 内存管理错误触发
+    //         LOG_INFO("  Source: MemManage Fault.\n");
+    //     }
+    // }
 
-    // 2. 解析CFSR
-    if (cfsr & 0xFFFF0000)
-    { // 用法错误
-        LOG_INFO("[Usage Fault]\n");
-        if (cfsr & (1 << 0))
-            LOG_INFO("  DIVBYZERO: Divide by zero.\n");
-        if (cfsr & (1 << 1))
-            LOG_INFO("  UNALIGNED: Unaligned access.\n");
-        if (cfsr & (1 << 3))
-            LOG_INFO("  NOCP: Coprocessor access error.\n");
-        if (cfsr & (1 << 8))
-            LOG_INFO("  INVPC: Invalid PC on exception return.\n");
-        if (cfsr & (1 << 9))
-            LOG_INFO("  INVSTATE: Invalid execution state.\n");
-    }
-    if (cfsr & 0xFF00)
-    { // 总线错误
-        LOG_INFO("[Bus Fault]\n");
-        if (cfsr & (1 << 8))
-            LOG_INFO("  IBUSERR: Instruction fetch error.\n");
-        if (cfsr & (1 << 9))
-            LOG_INFO("  PRECISERR: Precise data access error (see BFAR).\n");
-        if (cfsr & (1 << 10))
-            LOG_INFO("  IMPRECISERR: Imprecise data access error.\n");
-        if (cfsr & (1 << 11))
-            LOG_INFO("  UNSTKERR: Bus fault on exception return.\n");
-        if (cfsr & (1 << 12))
-            LOG_INFO("  STKERR: Bus fault on exception entry.\n");
-    }
-    if (cfsr & 0xFF)
-    { // 内存管理错误
-        LOG_INFO("[MemManage Fault]\n");
-        if (cfsr & (1 << 0))
-            LOG_INFO("  IACCVIOL: Instruction access violation.\n");
-        if (cfsr & (1 << 1))
-            LOG_INFO("  DACCVIOL: Data access violation.\n");
-        if (cfsr & (1 << 3))
-            LOG_INFO("  MUNSTKERR: MemManage fault on exception return.\n");
-        if (cfsr & (1 << 4))
-            LOG_INFO("  MSTKERR: MemManage fault on exception entry.\n");
-        if (cfsr & (1 << 7))
-            LOG_INFO("  MMARVALID: MMFAR is valid.\n");
-    }
+    // // 2. 解析CFSR
+    // if (cfsr & 0xFFFF0000)
+    // { // 用法错误
+    //     LOG_INFO("[Usage Fault]\n");
+    //     if (cfsr & (1 << 0))
+    //         LOG_INFO("  DIVBYZERO: Divide by zero.\n");
+    //     if (cfsr & (1 << 1))
+    //         LOG_INFO("  UNALIGNED: Unaligned access.\n");
+    //     if (cfsr & (1 << 3))
+    //         LOG_INFO("  NOCP: Coprocessor access error.\n");
+    //     if (cfsr & (1 << 8))
+    //         LOG_INFO("  INVPC: Invalid PC on exception return.\n");
+    //     if (cfsr & (1 << 9))
+    //         LOG_INFO("  INVSTATE: Invalid execution state.\n");
+    // }
+    // if (cfsr & 0xFF00)
+    // { // 总线错误
+    //     LOG_INFO("[Bus Fault]\n");
+    //     if (cfsr & (1 << 8))
+    //         LOG_INFO("  IBUSERR: Instruction fetch error.\n");
+    //     if (cfsr & (1 << 9))
+    //         LOG_INFO("  PRECISERR: Precise data access error (see BFAR).\n");
+    //     if (cfsr & (1 << 10))
+    //         LOG_INFO("  IMPRECISERR: Imprecise data access error.\n");
+    //     if (cfsr & (1 << 11))
+    //         LOG_INFO("  UNSTKERR: Bus fault on exception return.\n");
+    //     if (cfsr & (1 << 12))
+    //         LOG_INFO("  STKERR: Bus fault on exception entry.\n");
+    // }
+    // if (cfsr & 0xFF)
+    // { // 内存管理错误
+    //     LOG_INFO("[MemManage Fault]\n");
+    //     if (cfsr & (1 << 0))
+    //         LOG_INFO("  IACCVIOL: Instruction access violation.\n");
+    //     if (cfsr & (1 << 1))
+    //         LOG_INFO("  DACCVIOL: Data access violation.\n");
+    //     if (cfsr & (1 << 3))
+    //         LOG_INFO("  MUNSTKERR: MemManage fault on exception return.\n");
+    //     if (cfsr & (1 << 4))
+    //         LOG_INFO("  MSTKERR: MemManage fault on exception entry.\n");
+    //     if (cfsr & (1 << 7))
+    //         LOG_INFO("  MMARVALID: MMFAR is valid.\n");
+    // }
 
-    // 3. 其他HFSR标志
-    if (hfsr & SCB_HFSR_VECTTBL_Msk)
-    {
-        LOG_INFO("[HFSR] Vector table read error.\n");
-    }
-    if (hfsr & SCB_HFSR_DEBUGEVT_Msk)
-    {
-        LOG_INFO("[HFSR] Debug event triggered HardFault.\n");
-    }
+    // // 3. 其他HFSR标志
+    // if (hfsr & SCB_HFSR_VECTTBL_Msk)
+    // {
+    //     LOG_INFO("[HFSR] Vector table read error.\n");
+    // }
+    // if (hfsr & SCB_HFSR_DEBUGEVT_Msk)
+    // {
+    //     LOG_INFO("[HFSR] Debug event triggered HardFault.\n");
+    // }
 }

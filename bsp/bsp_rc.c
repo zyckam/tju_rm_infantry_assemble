@@ -8,7 +8,7 @@ void RC_Init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_num)
 {
     SET_BIT(huart5.Instance->CR3, USART_CR3_DMAR);
     __HAL_UART_ENABLE_IT(&huart5, UART_IT_IDLE);
-
+    __HAL_UART_CLEAR_IDLEFLAG(&huart5);
     __HAL_DMA_DISABLE(&hdma_uart5_rx);
     while (((DMA_Stream_TypeDef *)hdma_uart5_rx.Instance)->CR & DMA_SxCR_EN)
     {

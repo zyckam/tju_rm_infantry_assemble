@@ -1,11 +1,9 @@
 #include "dm_motor.h"
 #include "arm_math.h"
 #include "fdcan_task.h"
-#if defined(DM_8009P_USED)
+
 dm_motor_state_t dm_motor_state[2 + 4];
-#elif defined(GO_8010_USED)
-dm_motor_state_t dm_motor_state[2];
-#endif
+
 float Hex_To_Float(uint32_t *Byte, int num)
 {
     return *((float *)Byte);
@@ -36,9 +34,9 @@ void dm4310_fbdata(dm_motor_feedback_t *motor, uint8_t *rx_data, uint32_t data_l
     {
         motor->id = (rx_data[0]) & 0x0F;
         motor->state = (rx_data[0]) >> 4;
-        motor->p_int = (rx_data[1] << 8) | rx_data[2];
-        motor->v_int = (rx_data[3] << 4) | (rx_data[4] >> 4);
-        motor->t_int = ((rx_data[4] & 0xF) << 8) | rx_data[5];
+        motor->p_int = ((uint16_t)rx_data[1] << 8) | rx_data[2];
+        motor->v_int = ((uint16_t)rx_data[3] << 4) | (rx_data[4] >> 4);
+        motor->t_int = ((uint16_t)(rx_data[4] & 0xF) << 8) | rx_data[5];
         motor->pos = uint_to_float(motor->p_int, P_MIN_4310, P_MAX_4310, 16);
         motor->vel = uint_to_float(motor->v_int, V_MIN_4310, V_MAX_4310, 12);
         motor->tor = uint_to_float(motor->t_int, T_MIN_4310, T_MAX_4310, 12);
@@ -54,12 +52,12 @@ void dm8009_fbdata(dm_motor_feedback_t *motor, uint8_t *rx_data, uint32_t data_l
     {
         motor->id = (rx_data[0]) & 0x0F;
         motor->state = (rx_data[0]) >> 4;
-        motor->p_int = (rx_data[1] << 8) | rx_data[2];
-        motor->v_int = (rx_data[3] << 4) | (rx_data[4] >> 4);
-        motor->t_int = ((rx_data[4] & 0xF) << 8) | rx_data[5];
+        motor->p_int = ((uint16_t)rx_data[1] << 8) | rx_data[2];
+        motor->v_int = ((uint16_t)rx_data[3] << 4) | (rx_data[4] >> 4);
+        motor->t_int = ((uint16_t)(rx_data[4] & 0xF) << 8) | rx_data[5];
         motor->pos = uint_to_float(motor->p_int, P_MIN_4310, P_MAX_4310, 16);
         motor->vel = uint_to_float(motor->v_int, V_MIN_4310, V_MAX_4310, 12);
-        motor->tor = uint_to_float(motor->t_int, T_MIN_4310, T_MAX_4310, 12);
+        motor->tor = uint_to_float(motor->t_int, -20.0f, 20.0f, 12);
         motor->Tmos = (float)(rx_data[6]);
         motor->Tcoil = (float)(rx_data[7]);
         motor->rec_count++;
@@ -126,7 +124,7 @@ void dm_mit_ctrl(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, float pos, float 
     vel_tmp = float_to_uint(vel, V_MIN_4310, V_MAX_4310, 12);
     kp_tmp = float_to_uint(kp, KP_MIN_4310, KP_MAX_4310, 12);
     kd_tmp = float_to_uint(kd, KD_MIN_4310, KD_MAX_4310, 12);
-    tor_tmp = float_to_uint(torq, T_MIN_4310, T_MAX_4310, 12);
+    tor_tmp = float_to_uint(torq, -20.01f, 20.01f, 12);
 
     data[0] = (pos_tmp >> 8);
     data[1] = pos_tmp;

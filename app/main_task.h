@@ -103,6 +103,7 @@ typedef struct
     leg_wheel_caculate_t leg_wheel_caculate;
 
     pid_type_def chassis_follow_pid[1];
+    pid_type_def chassis_follow_v_pid[1];
 } assemble_chassis_t;
 
 extern assemble_chassis_t acv;

@@ -58,12 +58,9 @@ typedef struct
     dm_motor_ctrpara_t dm_motor_ctrpara;
     dm_motor_feedback_t dm_motor_feedback;
 } dm_motor_state_t;
-#if defined(DM_8009P_USED)
-extern dm_motor_state_t dm_motor_state[2 + 4];
 #define DM_JOINT_MOTOR_INDEX 2
-#elif defined(GO_8010_USED)
-extern dm_motor_state_t dm_motor_state[2];
-#endif
+extern dm_motor_state_t dm_motor_state[2 + 4];
+
 void dm4310_fbdata(dm_motor_feedback_t *motor, uint8_t *rx_data, uint32_t data_len);
 void dm8009_fbdata(dm_motor_feedback_t *motor, uint8_t *rx_data, uint32_t data_len);
 void dm_enable_motor_mode(FDCAN_HandleTypeDef *hcan, uint16_t motor_id, uint16_t mode_id);
