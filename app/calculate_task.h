@@ -79,6 +79,8 @@ typedef struct
     float pitch_err;
     float pitch_v_err;
     float pitch_v_err_bw;
+
+    float yaw_v_bw;
     float alpha_err[2];
     float alpha_v_err[2];
 
@@ -98,6 +100,7 @@ typedef struct
     Butter_worth_Filter_t acc_x_bw;
     Butter_worth_Filter_t theta3_dot_bw[2];
     Butter_worth_Filter_t pitch_v_bw;
+    Butter_worth_Filter_t yaw_v_bw;
     Butter_worth_Filter_t power_ratio_bw;
     TD_t leg_height_set_td;
 
@@ -111,6 +114,7 @@ typedef struct
     pid_type_def leg_vertical_v_pid[2];
     pid_type_def leg_roll_pid[1];
     pid_type_def leg_consistant_pid[1];
+    pid_type_def gravity_fit_pid[1];
 
     float leg_consistant_conpensate;
     /*关节角度  相�?�摆�?*/
