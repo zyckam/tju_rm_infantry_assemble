@@ -30,6 +30,9 @@ typedef struct
 
     ramp_function_source_t joint1_rp[2];
     ramp_function_source_t joint2_rp[2];
+
+    float output_joint_forward_torque[2];
+
     int16_t output_wheel_current[2];
     float output_helm_torque[2];
 } helm_omni_state_t;
@@ -110,7 +113,7 @@ typedef struct
 {
 
     leg_wheel_state_t leg_wheel_state;
-    lqr_para_t lqr_para[1];
+    lqr_para_t lqr_para[2];
     pid_type_def leg_vertical_pid[2];
     pid_type_def leg_vertical_v_pid[2];
     pid_type_def leg_roll_pid[1];

@@ -18,6 +18,14 @@
         .k26 = 1.19f,   \
     }
 
+#define LQR_PARA_FOUR_CONFIG \
+    {                        \
+        .k22 = 1.2f,         \
+        .k23 = 0.0f,         \
+        .k24 = 0.0f,         \
+        .k25 = 2.0f,         \
+        .k26 = 0.1f,         \
+    }
 #define GRAV_FIT_PID          \
     {                         \
         .mode = PID_POSITION, \
@@ -30,7 +38,7 @@
 #define LEG_CONSISTANT_PID    \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.25f,          \
+        .Kp = 0.95f,          \
         .Ki = 0.001f,         \
         .Kd = 0.01f,          \
         .max_out = 1.75f,     \
