@@ -24,6 +24,7 @@ typedef struct
     float wheel_speed_set[2];
     float wheel_degrade_gain[2];
 
+    float init_speed;
     pid_type_def wheel_speed_pid[2];
     pid_type_def helm_angle_pid[2];
 

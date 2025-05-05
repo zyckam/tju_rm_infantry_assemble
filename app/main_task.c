@@ -28,6 +28,7 @@ assemble_chassis_t acv =
         .leg_wheel_caculate.leg_wheel_state.leg_height_set = {0.22f, 0.22f},
         .helm_omni_state.wheel_speed_pid = {LEFT_WHEEL_PID, RIGHT_WHEEL_PID},
         .helm_omni_state.helm_angle_pid = {LEFT_HELM_PID, RIGHT_HELM_PID},
+        .helm_omni_state.init_speed = 1.7f,
         .chassis_follow_pid = {CHASSIS_FOLLOW_PID},
         .chassis_follow_v_pid = {CHASSIS_FOLLOW_V_PID},
         .leg_wheel_caculate.leg_consistant_pid = {LEG_CONSISTANT_PID},
@@ -146,10 +147,17 @@ void rc_mode_update(assemble_chassis_t *A)
         }
         else if (switch_is_up(A->rc_data->rc.s[RIGHT_CHANNEL])) // wheel leg mode
         {
-            if (A->test_flag.turn_around == 0)
-                A->rc_mode = WHEEL_LEG_MODE;
+            if ((A->test_flag.left_balance_init == 1) && (A->test_flag.right_balance_init == 1))
+            {
+                if (A->test_flag.turn_around == 0)
+                    A->rc_mode = WHEEL_LEG_MODE;
+                else
+                    A->rc_mode = TURN_AROUND_MODE;
+            }
             else
-                A->rc_mode = TURN_AROUND_MODE;
+            {
+                A->rc_mode = WHEEL_NORMAL_MODE;
+            }
         }
         else
         {
@@ -185,6 +193,14 @@ void rc_mode_update(assemble_chassis_t *A)
     case WHEEL_NORMAL_MODE:
         if (rc_mode_last != A->rc_mode)
         {
+            if (rc_mode_last == WHEEL_LEG_MODE)
+            {
+                A->helm_omni_state.init_speed = 0.5f;
+            }
+            else
+            {
+                A->helm_omni_state.init_speed = 1.8f;
+            }
             dm_motor_state->motor_para_enable = 1;
             A->helm_omni_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
             clear_legwheelmode_para();
@@ -264,6 +280,7 @@ void acv_control_set(assemble_chassis_t *A)
             A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * power_data.Ratio;
             A->chassis_follow_pid[0].Kd = 0.1f;
             A->chassis_follow_v_pid[0].Kp = 1.0f;
+            A->chassis_follow_v_pid[0].max_out = 5.0f;
             A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
             A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
             if (fabs(A->helm_omni_state.chassis_angle) < 0.25f)
@@ -291,14 +308,15 @@ void acv_control_set(assemble_chassis_t *A)
             A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 1.1f;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main / 1.4f;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = rad_format(A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
-            A->chassis_follow_pid[0].Kd = 310.0f;
+            A->chassis_follow_pid[0].Kd = 450.0f;
             A->chassis_follow_v_pid[0].Kp = 2.0f;
-            A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set) * 2;
-            A->helm_omni_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->leg_wheel_caculate.leg_wheel_state.yaw_v_bw, -A->leg_wheel_caculate.leg_wheel_state.w_set) * 2;
-            if (fabs(A->helm_omni_state.w_set) > 2.0f)
+            A->chassis_follow_v_pid[0].max_out = 1.5f;
+            A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
+            A->helm_omni_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->leg_wheel_caculate.leg_wheel_state.yaw_v_bw, -A->leg_wheel_caculate.leg_wheel_state.w_set);
+            if (fabs(A->helm_omni_state.w_set) > 0.8f)
             {
-                A->leg_wheel_caculate.leg_wheel_state.vx_set *= 0.65f + 0.35f * (A->chassis_follow_v_pid[0].max_out - fabs(A->helm_omni_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 2.0f);
-                A->leg_wheel_caculate.leg_wheel_state.vy_set *= 0.65f + 0.35f * (A->chassis_follow_v_pid[0].max_out - fabs(A->helm_omni_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 2.0f);
+                A->leg_wheel_caculate.leg_wheel_state.vx_set *= 0.3f + 0.7f * (A->chassis_follow_v_pid[0].max_out - fabs(A->helm_omni_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.8f);
+                A->leg_wheel_caculate.leg_wheel_state.vy_set *= 0.3f + 0.7f * (A->chassis_follow_v_pid[0].max_out - fabs(A->helm_omni_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.8f);
             }
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = TD_calc(&filter_user.leg_height_set_td, A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0]);

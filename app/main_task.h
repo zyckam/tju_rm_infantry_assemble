@@ -39,6 +39,8 @@ typedef struct
     uint8_t log_init_down : 1;
     uint8_t log_stop : 1;
     uint8_t debug_stop : 1;
+    uint8_t left_balance_init : 1;
+    uint8_t right_balance_init : 1;
 
 } test_flag_t;
 /* Define the structure for initialization state */
