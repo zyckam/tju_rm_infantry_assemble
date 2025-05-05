@@ -1,6 +1,6 @@
 #include "cap_msg.h"
 #include "bsp_fdcan.h"
-
+#include "main_task.h"
 void get_Newcap_measure(cap_recv_msg_t *newcap_msg, uint8_t rx_data[8])
 {
     newcap_msg->cap_power = (float)(rx_data[0] << 8 | rx_data[1]) / 100 - 250;
@@ -22,8 +22,8 @@ void CAN_cmd_cap(cap_send_msg_t *cap_msg)
 
     cap_msg->cap_send[0] = 0;
     cap_msg->cap_send[1] = 0;
-    cap_msg->cap_send[2] = 50;
-    cap_msg->cap_send[3] = 60;
+    cap_msg->cap_send[2] = acv.hardware_set.power_limit;
+    cap_msg->cap_send[3] = acv.hardware_set.power_buffer;
     cap_msg->cap_send[4] = 60;
     cap_msg->cap_send[5] = cap_msg->use_cap;      // 置1使用电容、并进行充放电;置0不使用电容、相当于物理上去掉电容
     cap_msg->cap_send[6] = cap_msg->kill_myself;  // 置1底盘断电、之后自动上电

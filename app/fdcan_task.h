@@ -42,8 +42,7 @@ typedef enum
     REC_TOF_ID = 0X207,
 
 } fdcan3_id_t;
-extern float MaxUserPower;
 
 void fdcan_task(void const *argument);
-void joint_motor_cali(void);
+
 #endif

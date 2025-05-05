@@ -6,6 +6,5 @@
 #define REFEREE_FIFO_BUF_LENGTH 1024
 
 void referee_usart_task(void const *argument);
-void USER_USART1_RxHandler(UART_HandleTypeDef *huart, uint16_t Size);
-void Referee_Init(void);
+void referee_init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_num);
 #endif

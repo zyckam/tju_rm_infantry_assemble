@@ -3,7 +3,7 @@
 #include "stdio.h"
 #include "CRC8_CRC16.h"
 #include "protocol.h"
-
+#include "main_task.h"
 frame_header_struct_t referee_receive_header;
 frame_header_struct_t referee_send_header;
 
@@ -16,6 +16,7 @@ void init_referee_struct_data(void)
 
 void referee_data_solve(uint8_t *frame)
 {
+
     uint16_t cmd_id = 0;
 
     uint8_t index = 0;
@@ -27,6 +28,7 @@ void referee_data_solve(uint8_t *frame)
     memcpy(&cmd_id, frame + index, sizeof(uint16_t));
     index += sizeof(uint16_t);
 
+    acv.init_state.device_online.referee_online = 1;
     switch (cmd_id)
     {
     case GAME_STATE_CMD_ID:

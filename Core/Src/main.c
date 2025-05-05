@@ -38,6 +38,7 @@
 #include "remote_control.h"
 #include "w25q64.h"
 #include "bsp_ospi_log.h"
+#include "referee_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -73,6 +74,7 @@ void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN 0 */
 __attribute__((section(".dma_buffer"), aligned(4)))
 uint32_t verf_buffer = 0;
+extern uint8_t referee_buf[2][USART_RX_BUF_LENGHT];
 /* USER CODE END 0 */
 
 /**
@@ -115,8 +117,6 @@ int main(void)
   MX_SPI2_Init();
   MX_TIM3_Init();
   MX_USART1_UART_Init();
-  MX_USART2_UART_Init();
-  MX_USART3_UART_Init();
   MX_UART5_Init();
   MX_TIM12_Init();
   MX_USART10_UART_Init();
@@ -126,7 +126,7 @@ int main(void)
   MX_OCTOSPI2_Init();
   MX_IWDG1_Init();
   /* USER CODE BEGIN 2 */
-
+  referee_init(referee_buf[0], referee_buf[1], USART_RX_BUF_LENGHT);
   HAL_TIM_Base_Start_IT(&htim1);
   HAL_TIM_Base_Start(&htim3);
 

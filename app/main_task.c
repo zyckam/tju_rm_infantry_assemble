@@ -13,6 +13,7 @@ total logic code there
 #include "ospi_log_task.h"
 #include "bsp_rc.h"
 #include "TD.h"
+#include "referee.h"
 assemble_chassis_t acv =
     {
         .rc_mode = NO_CURRENT_MODE,
@@ -91,6 +92,24 @@ void control_init(assemble_chassis_t *A)
 
 void control_data_update(assemble_chassis_t *A)
 {
+
+    if (A->init_state.device_online.referee_online == 1)
+    {
+        A->hardware_set.power_limit = referee_data.robot_status.chassis_power_limit;
+        A->hardware_set.power_buffer = (float)referee_data.power_heat.buffer_energy;
+        if (A->hardware_set.power_buffer < 30)
+            A->hardware_set.buffer_rate = (float)A->hardware_set.power_buffer / 30;
+        else
+            A->hardware_set.buffer_rate = 1;
+    }
+
+    else
+    {
+        A->hardware_set.power_limit = 50;
+        A->hardware_set.power_buffer = 60;
+        A->hardware_set.buffer_rate = A->hardware_set.power_buffer / 60;
+    }
+
     static uint32_t last_can_psr[3] = {0};
     for (uint8_t i = 0; i < 3; i++)
     {
@@ -98,11 +117,11 @@ void control_data_update(assemble_chassis_t *A)
                                                                    : hfdcan3.Instance->PSR;
         if ((psr & 0X00F0) == 0x00E0 && (last_can_psr[i] & 0X00F0) != 0x00E0)
         {
-            char log_message[50];
-            snprintf(log_message, sizeof(log_message), "CAN%d busoff!\n", i + 1);
-            LOG_INFO(log_message);
-            snprintf(log_message, sizeof(log_message), "CAN%d RESET!!!!\n", i + 1);
-            LOG_INFO(log_message);
+            // char log_message[50];
+            // snprintf(log_message, sizeof(log_message), "CAN%d busoff!\n", i + 1);
+            // LOG_INFO(log_message);
+            // snprintf(log_message, sizeof(log_message), "CAN%d RESET!!!!\n", i + 1);
+            // LOG_INFO(log_message);
             HAL_FDCAN_Init((i == 0) ? &hfdcan1 : (i == 1) ? &hfdcan2
                                                           : &hfdcan3);
             bsp_fdcan_filterinit((i == 0) ? FDCAN1_DEV : (i == 1) ? FDCAN2_DEV
@@ -147,16 +166,43 @@ void rc_mode_update(assemble_chassis_t *A)
         }
         else if (switch_is_up(A->rc_data->rc.s[RIGHT_CHANNEL])) // wheel leg mode
         {
+            static uint8_t spin_mode = 0;
             if ((A->test_flag.left_balance_init == 1) && (A->test_flag.right_balance_init == 1))
             {
                 if (A->test_flag.turn_around == 0)
-                    A->rc_mode = WHEEL_LEG_MODE;
+                {
+                    if ((spin_mode == 1) && (fabs(A->sensor_state.ins_gyro[YAW_ADDR]) < 0.3f))
+                    {
+                        spin_mode = 0;
+                    }
+
+                    if (spin_mode == 0)
+                    {
+                        A->rc_mode = WHEEL_LEG_MODE;
+                    }
+                    else
+                    {
+                        A->rc_mode = WHEEL_NORMAL_MODE;
+                    }
+
+                    if (roller_is_down(A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL]))
+                    {
+                        A->rc_mode = SPIN_NORMAL_MODE;
+                        spin_mode = 1;
+                    }
+                }
+
                 else
                     A->rc_mode = TURN_AROUND_MODE;
             }
             else
             {
                 A->rc_mode = WHEEL_NORMAL_MODE;
+                if (roller_is_down(A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL]))
+                {
+                    A->rc_mode = SPIN_NORMAL_MODE;
+                    spin_mode = 1;
+                }
             }
         }
         else
@@ -212,6 +258,14 @@ void rc_mode_update(assemble_chassis_t *A)
     case SPIN_NORMAL_MODE:
         if (rc_mode_last != A->rc_mode)
         {
+            if (rc_mode_last == WHEEL_LEG_MODE)
+            {
+                A->helm_omni_state.init_speed = 0.5f;
+            }
+            else
+            {
+                A->helm_omni_state.init_speed = 1.8f;
+            }
             dm_motor_state->motor_para_enable = 1;
             A->helm_omni_state.chassis_angle_set = A->sensor_state.ins_angle[ANGLE_Z_ADDR];
             clear_mergemode_para();
@@ -298,14 +352,17 @@ void acv_control_set(assemble_chassis_t *A)
             float vy_set_raw = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * power_data.Ratio;
             A->helm_omni_state.vx_set = cos_yaw * vx_set_raw + sin_yaw * vy_set_raw;
             A->helm_omni_state.vy_set = -sin_yaw * vx_set_raw + cos_yaw * vy_set_raw;
+            A->chassis_follow_pid[0].Kd = 0.1f;
+            A->chassis_follow_v_pid[0].Kp = 1.0f;
+            A->chassis_follow_v_pid[0].max_out = 5.0f;
             A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
             A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
-            A->helm_omni_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->sensor_state.ins_gyro[YAW_ADDR], 5.0f);
+            A->helm_omni_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->sensor_state.ins_gyro[YAW_ADDR], 5.0f * power_data.Ratio);
 
             break;
         case WHEEL_LEG_MODE:
-            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION / 1.1f;
-            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION / 1.1f;
+            A->leg_wheel_caculate.leg_wheel_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION;
+            A->leg_wheel_caculate.leg_wheel_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main / 1.4f;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = rad_format(A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
             A->chassis_follow_pid[0].Kd = 450.0f;
@@ -318,7 +375,11 @@ void acv_control_set(assemble_chassis_t *A)
                 A->leg_wheel_caculate.leg_wheel_state.vx_set *= 0.3f + 0.7f * (A->chassis_follow_v_pid[0].max_out - fabs(A->helm_omni_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.8f);
                 A->leg_wheel_caculate.leg_wheel_state.vy_set *= 0.3f + 0.7f * (A->chassis_follow_v_pid[0].max_out - fabs(A->helm_omni_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.8f);
             }
-            A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
+
+            if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < 0)
+                A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
+            else
+                A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height;
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = TD_calc(&filter_user.leg_height_set_td, A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0]);
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[1] = A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0];
 

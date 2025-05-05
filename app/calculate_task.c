@@ -12,6 +12,7 @@ calculate task code there
 #include "Average_Filter.h"
 #include "observe_task.h"
 #include "fdcan_task.h"
+#include "referee.h"
 
 #define INIT_THETA2 (180.0f - 44.07f) / 57.06f
 uint32_t dwt_count;
@@ -308,7 +309,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             A->leg_wheel_caculate.matrix_convert[i][3] /= A->leg_wheel_caculate.leg_wheel_state.leg_length[i];
         }
         /**********************/
-        if ((fabs(A->leg_wheel_caculate.leg_wheel_state.alpha_err[i]) > 1.0f) ||
+        if (((fabs(A->leg_wheel_caculate.leg_wheel_state.alpha_err[i]) > 0.6f) && fabs(A->leg_wheel_caculate.leg_wheel_state.pitch_err) > 0.25f) ||
             (fabs(dm_motor_state[i].dm_motor_feedback.pos) > 0.8f))
         {
             A->test_flag.left_balance_init = 0;
@@ -680,6 +681,7 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
             dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2].dm_motor_ctrpara.t_ff = 0;
             dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.t_ff = 0;
         }
+
         if (joint1_init_ok[i] && joint2_init_ok[i])
         {
             if (i == 0)
@@ -704,10 +706,13 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
                 A->test_flag.right_balance_init = 0;
             }
         }
-        // }
+
         float wheel_vx_set = 0;
-        if (fabs(H->vx_set) < 0.01f && fabs(H->vy_set) > 0.01f && fabs(H->w_set) < 0.15f)
+        if (((fabs(H->vx_set) < 0.1f && (fabs(H->vy_set) > 0.01f && fabs(H->vy_set) < 1.0f) && fabs(H->w_set) < 0.1f) ||
+             ((fabs(H->vx_set) < 0.1f && fabs(H->vy_set) > 1.0f))) &&
+            (A->rc_mode == WHEEL_NORMAL_MODE))
         {
+            H->vx_set = 0.005f;
             wheel_vx_set = H->vx_set;
         }
         else
@@ -739,7 +744,7 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         //     dm_motor_state[i].dm_motor_ctrpara.pos -= 3.1415926f;
         // }
 
-        if (fabs(H->vx_set) < 0.01f && fabs(H->vy_set) > 0.01f)
+        if ((fabs(H->vx_set) < 0.1f && fabs(H->vy_set) > 0.01f) && (A->rc_mode == WHEEL_NORMAL_MODE))
         {
             /*none*/
             if (H->vy_set < 0)
@@ -774,9 +779,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
 
         static float last_dm_pos[2] = {0};
 
-        if (fabs(H->vx_set) < 0.01f && fabs(H->vy_set) < 0.01f && fabs(H->w_set) < 0.1f)
+        if ((fabs(H->vx_set) < 0.01f && fabs(H->vy_set) < 0.01f && fabs(H->w_set) < 0.1f) && (A->rc_mode == WHEEL_NORMAL_MODE))
         {
-
             dm_motor_state[i].dm_motor_ctrpara.pos = last_dm_pos[i];
         }
         else
@@ -803,8 +807,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
                                             dm_motor_state[i].dm_motor_ctrpara.pos);
 
         /*output*/
-        dm_motor_state[i].dm_motor_ctrpara.kp = 1.4f;
-        dm_motor_state[i].dm_motor_ctrpara.kd = 0.09f;
+        dm_motor_state[i].dm_motor_ctrpara.kp = 3.4f;
+        dm_motor_state[i].dm_motor_ctrpara.kd = 0.29f;
         // dm_motor_state[i].dm_motor_ctrpara.t_ff = H->output_helm_torque[i];
         // dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2].dm_motor_ctrpara.t_ff = fabs(H->w_set) / 100 * (2 * i - 1);
         // dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.t_ff = -fabs(H->w_set) / 100 * (2 * i - 1);

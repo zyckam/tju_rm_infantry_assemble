@@ -16,6 +16,7 @@
 #include "power_control.h"
 #include "cap_msg.h"
 #include "buzzer_detect.h"
+#include "referee.h"
 uint32_t dwt_count_fdcan;
 float dwt_period_fdcan;
 
@@ -29,7 +30,7 @@ typedef struct
     int16_t MotorRubberCurrent[2];
     int16_t MotorRubberSpeed_RPS[2];
 } power_temp_var_t;
-float MaxUserPower;
+
 power_temp_var_t power_var = {0};
 void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_motor_state_t dm_motor[2]);
 
@@ -41,7 +42,7 @@ void fdcan_task(void const *argument)
     /****device enable****/
     ADD_PRINT("into fdcan_task~\n");
     power_init();
-    MaxUserPower = 50.0f;
+
     bsp_fdcan_filterinit(FDCAN1_DEV);
     bsp_fdcan_filterinit(FDCAN2_DEV);
     bsp_fdcan_filterinit(FDCAN3_DEV);
@@ -118,9 +119,9 @@ void fdcan_task(void const *argument)
                     dm_motor_state[dm_send_index].id,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.pos,
                     0,
-                    dm_motor_state[dm_send_index].dm_motor_ctrpara.kp,
+                    dm_motor_state[dm_send_index].dm_motor_ctrpara.kp * acv.hardware_set.buffer_rate,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.kd,
-                    dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff);
+                    dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff * acv.hardware_set.buffer_rate);
         /*joint send */
         if (dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count != 0)
             dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].loss_rate = (1 -
@@ -187,21 +188,21 @@ void fdcan_task(void const *argument)
                           &power_var.MotorDriveSpeed_RPS[0],
                           &power_var.MotorRubberCurrent[0],
                           &power_var.MotorRubberSpeed_RPS[0],
-                          MaxUserPower);
+                          acv.hardware_set.power_limit);
 
             /*wheel send*/
             dj_motor_send_current(&hfdcan1, SED_WHEEL,
                                   0,
-                                  (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio),
-                                  (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * power_data.Ratio),
+                                  (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * power_data.Ratio * acv.hardware_set.buffer_rate),
+                                  (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * power_data.Ratio * acv.hardware_set.buffer_rate),
                                   0);
         }
         else
         {
             dj_motor_send_current(&hfdcan1, SED_WHEEL,
                                   0,
-                                  (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set),
-                                  (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set),
+                                  (int16_t)((float)dj_motor_state[0].dji_motor_ctrpara.current_set * acv.hardware_set.buffer_rate),
+                                  (int16_t)((float)dj_motor_state[1].dji_motor_ctrpara.current_set * acv.hardware_set.buffer_rate),
                                   0);
         }
         dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].hcan,

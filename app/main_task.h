@@ -90,6 +90,12 @@ typedef struct
 
 typedef struct
 {
+    float power_limit;
+    float power_buffer;
+    float buffer_rate;
+} hardware_set_t;
+typedef struct
+{
     uint8_t debug_mode;
     test_flag_t test_flag;
     /*assemble state*/
@@ -100,6 +106,7 @@ typedef struct
     init_state_t init_state;
     cap_state_t cap_state;
     sensor_state_t sensor_state;
+    hardware_set_t hardware_set;
     /*control*/
     helm_omni_state_t helm_omni_state;
     leg_wheel_caculate_t leg_wheel_caculate;

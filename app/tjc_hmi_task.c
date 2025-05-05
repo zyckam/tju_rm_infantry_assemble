@@ -49,7 +49,7 @@ void hmi_task(void const *argument)
         // 功率设置值
         char str_p_set[20] = {"x1.val="};
         char num1_str[10] = {0};
-        itoa((int)(MaxUserPower * 100), num1_str, 10);
+        itoa((int)(acv.hardware_set.power_limit * 100), num1_str, 10);
         strcat(str_p_set, num1_str);
         bsp_tjc_hmi_send_data((uint8_t *)str_p_set, strlen(str_p_set));
         vTaskDelay(10);
