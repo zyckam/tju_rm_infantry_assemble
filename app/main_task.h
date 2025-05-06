@@ -27,6 +27,7 @@ typedef struct
     uint8_t leg_output : 1;
     uint8_t wheel_output : 1;
     uint8_t turn_around : 1;
+    uint8_t upstair : 1;
     uint8_t set_helm_zero : 1;
     uint8_t set_joint_zero : 1;
     uint8_t set_yaw_zero : 1;

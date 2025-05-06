@@ -4,6 +4,7 @@
 #include "CRC8_CRC16.h"
 #include "protocol.h"
 #include "main_task.h"
+#include "buzzer_detect.h"
 frame_header_struct_t referee_receive_header;
 frame_header_struct_t referee_send_header;
 
@@ -16,7 +17,7 @@ void init_referee_struct_data(void)
 
 void referee_data_solve(uint8_t *frame)
 {
-
+    BUZZER_DETECT(REFEREE_LOSE);
     uint16_t cmd_id = 0;
 
     uint8_t index = 0;

@@ -4,17 +4,17 @@
 
 #define LQR_PARA_CONFIG \
     {                   \
-        .k11 = -0.8f,   \
-        .k12 = -2.02f,  \
+        .k11 = -0.99f,  \
+        .k12 = -2.06f,  \
         .k13 = -25.3f,  \
         .k14 = -0.68f,  \
         .k15 = -32.8f,  \
         .k16 = -1.3f,   \
-        .k21 = 0.45f,   \
-        .k22 = 2.2f,    \
-        .k23 = 179.6f,  \
+        .k21 = 0.55f,   \
+        .k22 = 2.25f,   \
+        .k23 = 189.6f,  \
         .k24 = 1.1f,    \
-        .k25 = 59.3f,   \
+        .k25 = 60.3f,   \
         .k26 = 1.19f,   \
     }
 
@@ -25,6 +25,15 @@
         .k24 = 0.0f,         \
         .k25 = 2.0f,         \
         .k26 = 0.1f,         \
+    }
+
+#define LQR_PARA_UPSTAIR_CONFIG \
+    {                           \
+        .k22 = 2.5f,            \
+        .k23 = 200.0f,          \
+        .k24 = 0.85f,           \
+        .k25 = 60.0f,           \
+        .k26 = 0.8f,            \
     }
 #define GRAV_FIT_PID          \
     {                         \
@@ -77,7 +86,7 @@
         .mode = PID_POSITION, \
         .Kp = 2500.0f,        \
         .Ki = 0.0f,           \
-        .Kd = 5.5f,           \
+        .Kd = 10.5f,          \
         .max_out = 15000.0f,  \
         .max_iout = 300.0f,   \
     }
@@ -87,7 +96,7 @@
         .mode = PID_POSITION, \
         .Kp = 2500.0f,        \
         .Ki = 0.0f,           \
-        .Kd = 5.5f,           \
+        .Kd = 10.5f,          \
         .max_out = 15000.0f,  \
         .max_iout = 300.0f,   \
     }
@@ -112,18 +121,18 @@
 #define LEFT_LEG_VERTICAL_PID \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 220.0f,         \
+        .Kp = 300.0f,         \
         .Ki = 0.005f,         \
-        .Kd = 400.01f,        \
+        .Kd = 2800.01f,       \
         .max_out = 70.0f,     \
         .max_iout = 0.0f,     \
     }
 #define RIGHT_LEG_VERTICAL_PID \
     {                          \
         .mode = PID_POSITION,  \
-        .Kp = 220.0f,          \
+        .Kp = 300.0f,          \
         .Ki = 0.005f,          \
-        .Kd = 400.01f,         \
+        .Kd = 2800.01f,        \
         .max_out = 70.0f,      \
         .max_iout = 0.0f,      \
     }
@@ -139,9 +148,9 @@
 #define LEG_ROLL_PID          \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 0.25f,          \
+        .Kp = 0.45f,          \
         .Ki = 0.0f,           \
-        .Kd = 0.001f,         \
+        .Kd = 2.6f,           \
         .max_out = 0.1f,      \
         .max_iout = 0.00f,    \
     }

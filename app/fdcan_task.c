@@ -108,6 +108,27 @@ void fdcan_task(void const *argument)
         dm_send_index++;
         dm_send_index = dm_send_index & 1;
 
+        /*joint send */
+        if (dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count != 0)
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].loss_rate = (1 -
+                                                                                  (float)dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_feedback.rec_count /
+                                                                                      dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count) *
+                                                                                 100;
+        if (dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.send_count != 0)
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].loss_rate = (1 -
+                                                                                      (float)dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_feedback.rec_count /
+                                                                                          dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.send_count) *
+                                                                                     100;
+        dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].hcan,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].id,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.pos,
+                    0,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kp,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kd,
+                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.t_ff);
+
+        // vTaskDelay(1);
+        DWT_Delay(0.00039f);
         /****helm send****/
         if (dm_motor_state[dm_send_index].dm_motor_ctrpara.send_count != 0)
             dm_motor_state[dm_send_index].loss_rate = (1 -
@@ -122,22 +143,6 @@ void fdcan_task(void const *argument)
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.kp * acv.hardware_set.buffer_rate,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.kd,
                     dm_motor_state[dm_send_index].dm_motor_ctrpara.t_ff * acv.hardware_set.buffer_rate);
-        /*joint send */
-        if (dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count != 0)
-            dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].loss_rate = (1 -
-                                                                                  (float)dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_feedback.rec_count /
-                                                                                      dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.send_count) *
-                                                                                 100;
-
-        dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].hcan,
-                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].id,
-                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.pos,
-                    0,
-                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kp,
-                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kd,
-                    dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.t_ff);
-
-        vTaskDelay(1);
 
         /*cap send*/
         cap_send_count++;

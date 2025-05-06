@@ -21,7 +21,7 @@ assemble_chassis_t acv =
         .chassis_config.helm_config = {HELM_LEFT1, HELM_RIGHT1},
         .chassis_config.wheel_config = {WHEEL_LEFT1, WHEEL_RIGHT1},
         .chassis_config.chassis_para_config = {CHASSIS_PARA_CONFIG},
-        .leg_wheel_caculate.lqr_para = {LQR_PARA_CONFIG, LQR_PARA_FOUR_CONFIG},
+        .leg_wheel_caculate.lqr_para = {LQR_PARA_CONFIG, LQR_PARA_FOUR_CONFIG, LQR_PARA_UPSTAIR_CONFIG},
         .leg_wheel_caculate.gravity_fit_pid = {GRAV_FIT_PID},
         .leg_wheel_caculate.leg_vertical_pid = {LEFT_LEG_VERTICAL_PID, RIGHT_LEG_VERTICAL_PID},
         .leg_wheel_caculate.leg_vertical_v_pid = {LEFT_LEG_VERTICAL_V_PID, RIGHT_LEG_VERTICAL_V_PID},
@@ -149,10 +149,10 @@ void rc_mode_update(assemble_chassis_t *A)
         }
         else if (switch_is_mid(A->rc_data->rc.s[RIGHT_CHANNEL])) // four wheel normal car
         {
-            // if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < -650)
-            // {
-            //     A->test_flag.turn_around = 1;
-            // }
+            if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < -600)
+            {
+                A->test_flag.turn_around = 1;
+            }
             if (A->test_flag.turn_around == 0)
             {
                 A->rc_mode = WHEEL_NORMAL_MODE;
@@ -241,7 +241,7 @@ void rc_mode_update(assemble_chassis_t *A)
         {
             if (rc_mode_last == WHEEL_LEG_MODE)
             {
-                A->helm_omni_state.init_speed = 0.5f;
+                A->helm_omni_state.init_speed = 0.8f;
             }
             else
             {
@@ -299,8 +299,10 @@ void rc_mode_update(assemble_chassis_t *A)
     case UPSTAIR_LEG_MODE:
         if (rc_mode_last != A->rc_mode)
         {
+            A->helm_omni_state.upstair_time = 0.0f;
             dm_motor_state->motor_para_enable = 1;
             clear_mergemode_para();
+            clear_legwheelmode_para();
         }
         break;
         /*lift off mode*/
@@ -308,6 +310,14 @@ void rc_mode_update(assemble_chassis_t *A)
         if (rc_mode_last != A->rc_mode)
         {
             dm_motor_state->motor_para_enable = 1;
+        }
+        break;
+    case TURN_AROUND_MODE:
+        if (rc_mode_last != A->rc_mode)
+        {
+            dm_motor_state->motor_para_enable = 1;
+            clear_mergemode_para();
+            clear_legwheelmode_para();
         }
         break;
     default:
@@ -331,8 +341,8 @@ void acv_control_set(assemble_chassis_t *A)
             break;
         case WHEEL_NORMAL_MODE:
             A->helm_omni_state.vx_set = A->rc_data->rc.ch[RIGHT_ROCKONG_FORWARD] * ROCKONG_REUCTION * power_data.Ratio;
-            A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * power_data.Ratio;
-            A->chassis_follow_pid[0].Kd = 0.1f;
+            A->helm_omni_state.vy_set = A->rc_data->rc.ch[RIGHT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * power_data.Ratio / 1.5f;
+            A->chassis_follow_pid[0].Kd = 100.1f;
             A->chassis_follow_v_pid[0].Kp = 1.0f;
             A->chassis_follow_v_pid[0].max_out = 5.0f;
             A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
@@ -377,7 +387,7 @@ void acv_control_set(assemble_chassis_t *A)
             }
 
             if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < 0)
-                A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION;
+                A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION * 1.15f;
             else
                 A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height;
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = TD_calc(&filter_user.leg_height_set_td, A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0]);
@@ -394,6 +404,7 @@ void acv_control_set(assemble_chassis_t *A)
             A->helm_omni_state.vy_set = 0;
             A->leg_wheel_caculate.leg_wheel_state.vx_set = 0;
             A->leg_wheel_caculate.leg_wheel_state.vy_set = 0;
+            A->leg_wheel_caculate.leg_wheel_state.w_set = 0;
             break;
 
         case LIFT_LEG_MODE:

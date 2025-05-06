@@ -15,7 +15,7 @@ buzzer_detect_t buzzer_detect =
             // (1 << DM_LEFT_1) |
             // (1 << DM_RIGHT_1) |
         (1 << CAP_LOSE) |
-        (1 << REFEREE_LOSE) |
+        // (1 << REFEREE_LOSE) |
         (1 << GIMBAL_LOSE) |
         (1 << TOF_LOSS) |
         (1 << NAN_EXIST) |

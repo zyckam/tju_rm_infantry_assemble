@@ -8,10 +8,22 @@
 #include "Butterworth_Filter.h"
 #include "user_lib.h"
 #include "TD.h"
+
+typedef enum
+{
+    UPSTAIR_INIT = 0,
+    UPSTAIR_UP = 1,
+    UPSTAIR_CONTRACT = 2,
+    UPSTAIR_OK = 3,
+} upstair_e;
+
 /*WHEEL_NORMAL_MODE control*/
 typedef struct
 {
+    uint8_t upstair_process;
+    float upstair_time;
     /* data */
+
     float vx_set;
     float vy_set;
     float w_set;
@@ -95,7 +107,9 @@ typedef struct
 typedef struct
 {
     float joint1_pos_set[2];
+    float joint2_pos_set[2];
     float joint1_pos_target[2];
+    float joint2_pos_target[2];
     uint8_t state[2];
 } leg_wheel_turn_around_t;
 
@@ -113,7 +127,7 @@ typedef struct
 {
 
     leg_wheel_state_t leg_wheel_state;
-    lqr_para_t lqr_para[2];
+    lqr_para_t lqr_para[3];
     pid_type_def leg_vertical_pid[2];
     pid_type_def leg_vertical_v_pid[2];
     pid_type_def leg_roll_pid[1];
