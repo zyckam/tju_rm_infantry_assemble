@@ -122,13 +122,13 @@ void fdcan_task(void const *argument)
         dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].hcan,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].id,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.pos,
-                    0,
+                    0, // 0, 0, 0);
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kp,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.kd,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2].dm_motor_ctrpara.t_ff);
 
-        // vTaskDelay(1);
-        DWT_Delay(0.00039f);
+        vTaskDelay(1);
+        // DWT_Delay(0.00027f);
         /****helm send****/
         if (dm_motor_state[dm_send_index].dm_motor_ctrpara.send_count != 0)
             dm_motor_state[dm_send_index].loss_rate = (1 -
@@ -213,7 +213,7 @@ void fdcan_task(void const *argument)
         dm_mit_ctrl(dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].hcan,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].id,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.pos,
-                    0,
+                    0, // 0, 0, 0);
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.kp,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.kd,
                     dm_motor_state[DM_JOINT_MOTOR_INDEX + dm_send_index * 2 + 1].dm_motor_ctrpara.t_ff);

@@ -4,17 +4,17 @@
 
 #define LQR_PARA_CONFIG \
     {                   \
-        .k11 = -0.99f,  \
-        .k12 = -2.06f,  \
+        .k11 = -0.79f,  \
+        .k12 = -2.02f,  \
         .k13 = -25.3f,  \
         .k14 = -0.68f,  \
-        .k15 = -32.8f,  \
+        .k15 = -33.8f,  \
         .k16 = -1.3f,   \
-        .k21 = 0.55f,   \
-        .k22 = 2.25f,   \
-        .k23 = 189.6f,  \
+        .k21 = 0.45f,   \
+        .k22 = 2.2f,    \
+        .k23 = 182.6f,  \
         .k24 = 1.1f,    \
-        .k25 = 60.3f,   \
+        .k25 = 63.3f,   \
         .k26 = 1.19f,   \
     }
 
@@ -66,7 +66,7 @@
 #define CHASSIS_FOLLOW_PID    \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 2.0f,           \
+        .Kp = 2.7f,           \
         .Ki = 0.04f,          \
         .Kd = 4.2f,           \
         .max_out = 2.95f,     \
@@ -121,18 +121,18 @@
 #define LEFT_LEG_VERTICAL_PID \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 300.0f,         \
+        .Kp = 240.0f,         \
         .Ki = 0.005f,         \
-        .Kd = 2800.01f,       \
+        .Kd = 900.01f,        \
         .max_out = 70.0f,     \
         .max_iout = 0.0f,     \
     }
 #define RIGHT_LEG_VERTICAL_PID \
     {                          \
         .mode = PID_POSITION,  \
-        .Kp = 300.0f,          \
+        .Kp = 240.0f,          \
         .Ki = 0.005f,          \
-        .Kd = 2800.01f,        \
+        .Kd = 900.01f,         \
         .max_out = 70.0f,      \
         .max_iout = 0.0f,      \
     }

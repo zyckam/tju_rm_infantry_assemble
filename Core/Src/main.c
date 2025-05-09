@@ -134,7 +134,7 @@ int main(void)
   HAL_ADC_Start_DMA(&hadc3, (uint32_t *)&verf_buffer, 1);
   HAL_IWDG_Refresh(&hiwdg1);
 
-  // HAL_GPIO_WritePin(EN_5V_GPIO_Port, EN_5V_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_15, GPIO_PIN_SET);
   while (BMI088_init(&hspi2, 0) != BMI088_NO_ERROR)
   {
   };

@@ -22,7 +22,7 @@ set(CMAKE_EXECUTABLE_SUFFIX_CXX     ".elf")
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 # MCU specific flags
-set(USER_CMAKE_FLAGS "-O3 -g3 -w -gdwarf-4 -u _printf_float -u _scanf_float")
+set(USER_CMAKE_FLAGS "-O1 -g3 -w -gdwarf-4 -u _printf_float -u _scanf_float")
 set(TARGET_FLAGS "-mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard ${USER_CMAKE_FLAGS}")
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${TARGET_FLAGS}")

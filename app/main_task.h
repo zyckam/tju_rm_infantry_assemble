@@ -11,14 +11,15 @@
 
 typedef enum
 {
-    NO_CURRENT_MODE = 0, /*no current*/
-    WHEEL_NORMAL_MODE,   /*four wheel normal car*/
-    SPIN_NORMAL_MODE,    /*spin mode normal car*/
-    WHEEL_LEG_MODE,      /*wheel leg mode*/
-    SPIN_LEG_MODE,       /*wheel leg spin mode*/
-    UPSTAIR_LEG_MODE,    /*wheel leg upstair*/
-    TURN_AROUND_MODE,    /*joint spin*/
-    LIFT_LEG_MODE,       /*lift off mode*/
+    NO_CURRENT_MODE = 0,       /*no current*/
+    WHEEL_NORMAL_MODE,         /*four wheel normal car*/
+    SPIN_NORMAL_MODE,          /*spin mode normal car*/
+    WHEEL_LEG_MODE,            /*wheel leg mode*/
+    SPIN_LEG_MODE,             /*wheel leg spin mode*/
+    UPSTAIR_LEG_MODE,          /*wheel leg upstair*/
+    CROSSING_UPSTAIR_LEG_MODE, /*crossing wheel leg upstair*/
+    TURN_AROUND_MODE,          /*joint spin*/
+    LIFT_LEG_MODE,             /*lift off mode*/
 
 } rc_mode_t;
 

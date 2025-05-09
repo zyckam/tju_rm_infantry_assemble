@@ -125,6 +125,9 @@ typedef struct
 } filter_user_t;
 typedef struct
 {
+    uint8_t crossing_upstair_process;
+    uint8_t joint1_ok[2];
+    uint8_t joint2_ok[2];
 
     leg_wheel_state_t leg_wheel_state;
     lqr_para_t lqr_para[3];
@@ -133,6 +136,8 @@ typedef struct
     pid_type_def leg_roll_pid[1];
     pid_type_def leg_consistant_pid[1];
     pid_type_def gravity_fit_pid[1];
+
+    ramp_function_source_t vx_rp;
 
     float leg_consistant_conpensate;
     /*关节角度  相�?�摆�?*/

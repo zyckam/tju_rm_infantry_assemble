@@ -32,7 +32,6 @@ void OnProjectLoad (void) {
   //
   // User settings
   //
-  Edit.SysVar (VAR_HSS_SPEED, FREQ_2_KHZ);
   File.Open ("D:/tjurm/tju_rm_infantry_assemble/build/tju_rm_universe.elf");
 }
 
