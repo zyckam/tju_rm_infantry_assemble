@@ -92,7 +92,7 @@
         .chassis_width = 0.6f,             \
         .leg_l1_length = 0.180f,           \
         .leg_l2_length = 0.268f,           \
-        .chassis_weight = 25.0f,           \
+        .chassis_weight = 24.0f,           \
         .wheel_weight_kj = 1,              \
         .chassis_min_height = 0.11f,       \
         .chassis_max_height = 0.45f,       \

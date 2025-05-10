@@ -27,7 +27,8 @@ typedef struct
     float vx_set;
     float vy_set;
     float w_set;
-
+    ramp_function_source_t vx_rp;
+    ramp_function_source_t vy_rp;
     float helm_angle_set[2]; /*helm angle reverse is +*/
 
     float chassis_angle;     /*chassis angle reverse is +*/
@@ -120,6 +121,7 @@ typedef struct
     Butter_worth_Filter_t pitch_v_bw;
     Butter_worth_Filter_t yaw_v_bw;
     Butter_worth_Filter_t power_ratio_bw;
+    Butter_worth_Filter_t leg_height_bw[2];
     TD_t leg_height_set_td;
 
 } filter_user_t;
