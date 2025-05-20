@@ -2,7 +2,7 @@
 #define FDCAN_TASK_H
 #include "main.h"
 #include "stdint.h"
-
+#include "remote_control.h"
 #define DM_8009P_USED
 // #define GO_8010_USED
 typedef enum
@@ -33,6 +33,7 @@ typedef enum
     CHASSIS_TO_CAP = 0x401,
     /*µçÈÝÏòµ×ÅÌ·¢ËÍID*/
     CAP_TO_CHASSIS = 0x402,
+    FDCAN_6020_YAW_ID = 0x205,
 } fdcan1_id_t;
 
 typedef enum
@@ -44,5 +45,5 @@ typedef enum
 } fdcan3_id_t;
 
 void fdcan_task(void const *argument);
-
+const RC_ctrl_t *get_gimbal_control_point();
 #endif

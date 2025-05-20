@@ -92,7 +92,7 @@
         .chassis_width = 0.6f,             \
         .leg_l1_length = 0.180f,           \
         .leg_l2_length = 0.268f,           \
-        .chassis_weight = 24.0f,           \
+        .chassis_weight = 29.0f,           \
         .wheel_weight_kj = 1,              \
         .chassis_min_height = 0.11f,       \
         .chassis_max_height = 0.45f,       \
@@ -101,6 +101,7 @@
         .chassis_vy_max = 2.0f,            \
         .chassis_w_max = 2.5f,             \
         .chassis_radius = 0.3f,            \
+        .yaw_ecd = 6739,                   \
     }
 // .leg_l1_length = 0.180f,
 // .leg_l2_length = 0.26806f,
@@ -153,7 +154,7 @@ typedef struct
     float chassis_w_max;  // rad/s
 
     float chassis_radius; // m
-
+    uint16_t yaw_ecd;
 } chassis_para_config_t;
 
 typedef struct

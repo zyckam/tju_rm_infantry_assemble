@@ -9,6 +9,11 @@
 #include "dm_motor.h"
 #include "cap_msg.h"
 
+#define GIMBAL_RC_OLD 1
+
+#define HALF_ECD_RANGE 4096
+#define ECD_RANGE 8191
+#define MOTOR_ECD_TO_RAD 0.000766990394f // 2*  PI  /8192
 typedef enum
 {
     NO_CURRENT_MODE = 0,       /*no current*/

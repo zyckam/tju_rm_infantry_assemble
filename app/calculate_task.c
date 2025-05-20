@@ -419,7 +419,8 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         if (A->rc_mode == WHEEL_LEG_MODE && A->test_flag.upstair != 1)
         {
             if (((fabs(A->leg_wheel_caculate.leg_wheel_state.alpha_err[i]) > 0.6f) && fabs(A->leg_wheel_caculate.leg_wheel_state.pitch_err) > 0.25f) ||
-                (fabs(dm_motor_state[i].dm_motor_feedback.pos) > 0.8f))
+                (fabs(dm_motor_state[i].dm_motor_feedback.pos) > 0.6f + (A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] + A->leg_wheel_caculate.leg_wheel_state.leg_height[0]) / 2) ||
+                (A->hardware_set.power_buffer < 15))
             {
                 // if (A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i] > 0.29f)
                 // {
@@ -449,7 +450,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
 
         if (A->test_flag.no_lift_test == 0)
         {
-            if (A->leg_wheel_caculate.Pn[0] < 10.1f)
+            if (A->leg_wheel_caculate.Pn[0] < 11.1f)
             {
                 A->leg_wheel_caculate.leg_wheel_state.x = 0;
                 A->leg_wheel_caculate.leg_wheel_state.x_set = 0;
@@ -460,7 +461,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
                 A->test_flag.left_lift_off = 0;
             }
 
-            if (A->leg_wheel_caculate.Pn[1] < 10.1f)
+            if (A->leg_wheel_caculate.Pn[1] < 11.1f)
             {
                 A->leg_wheel_caculate.leg_wheel_state.x = 0;
                 A->leg_wheel_caculate.leg_wheel_state.x_set = 0;
@@ -508,7 +509,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             A->leg_wheel_caculate.lqr_para[0].k16 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] -
             A->leg_wheel_caculate.leg_wheel_state.w_set * (2 * i - 1) -
             A->leg_wheel_caculate.leg_consistant_conpensate * (2 * i - 1) +
-            A->leg_wheel_caculate.gravity_fit_pid[0].out - 3.2f +
+            A->leg_wheel_caculate.gravity_fit_pid[0].out - 2.0f +
             (A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i] - A->chassis_config.chassis_para_config->chassis_offset_height) * 10;
         ;
         /* k21+   k22+   k23-   k24-   k25+  k26+*/
@@ -523,7 +524,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             A->leg_wheel_caculate.leg_consistant_conpensate * (2 * i - 1) +
             // -
             // A->leg_wheel_caculate.gravity_fit_pid[0].out +
-            2.0f -
+            1.5f -
             (A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i] - A->chassis_config.chassis_para_config->chassis_offset_height) * 10;
 
         if (A->rc_mode == UPSTAIR_LEG_MODE &&
@@ -536,7 +537,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
                 A->leg_wheel_caculate.lqr_para[2].k25 * A->leg_wheel_caculate.leg_wheel_state.alpha_err[i] +
                 A->leg_wheel_caculate.lqr_para[2].k26 * A->leg_wheel_caculate.leg_wheel_state.alpha_v_err[i] +
                 A->leg_wheel_caculate.leg_consistant_conpensate * (2 * i - 1) +
-                2.1f;
+                1.6f;
         }
         else
         {
@@ -629,13 +630,13 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i] = 0.2f + fabs(A->leg_wheel_caculate.leg_wheel_state.pitch_err) / 8;
             PID_calc(&A->leg_wheel_caculate.leg_vertical_pid[i], A->leg_wheel_caculate.leg_wheel_state.leg_height[i],
                      A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i] - (2 * i - 1) * A->leg_wheel_caculate.leg_roll_pid[0].out +
-                         (2 * i - 1) * A->leg_wheel_caculate.leg_wheel_state.yaw_v_bw * A->leg_wheel_caculate.leg_wheel_state.v_kf / 80);
+                         (2 * i - 1) * A->leg_wheel_caculate.leg_wheel_state.yaw_v_bw * A->leg_wheel_caculate.leg_wheel_state.v_kf / 120);
             if (fabs(A->leg_wheel_caculate.leg_vertical_pid[i].error[0]) < 0.002f)
             {
                 A->leg_wheel_caculate.leg_vertical_pid[i].Iout *= 0.95f;
             }
             if (cos_theta_3 != 0)
-                A->leg_wheel_caculate.F[i] = (A->chassis_config.chassis_para_config->chassis_weight / cos_theta_3 + A->leg_wheel_caculate.leg_vertical_pid[i].out) / 5;
+                A->leg_wheel_caculate.F[i] = (A->chassis_config.chassis_para_config->chassis_weight / cos_theta_3 + A->leg_wheel_caculate.leg_vertical_pid[i].out) / 6;
         }
 
         else if (A->rc_mode == UPSTAIR_LEG_MODE &&
@@ -929,8 +930,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         }
         else
         {
-            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2].dm_motor_ctrpara.kp = 80.6f;
-            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2].dm_motor_ctrpara.kd = 1.3f;
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2].dm_motor_ctrpara.kp = 79.6f;
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2].dm_motor_ctrpara.kd = 1.2f;
         }
 
         //
@@ -961,8 +962,8 @@ void helm_omni_merge_calculate(assemble_chassis_t *A)
         }
         else
         {
-            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.kp = 80.6f;
-            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.kd = 1.3f;
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.kp = 79.6f;
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.kd = 1.2f;
         }
         if (i == 0)
         {

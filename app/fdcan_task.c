@@ -17,9 +17,13 @@
 #include "cap_msg.h"
 #include "buzzer_detect.h"
 #include "referee.h"
+
 uint32_t dwt_count_fdcan;
 float dwt_period_fdcan;
 
+RC_ctrl_t gimbal_rc;
+void get_Newremote_measure(RC_ctrl_t *newremote_msg, uint8_t Rx_data[8]);
+void Chassis_send_referee();
 static uint32_t dwt_code_fdcan_count = 0;
 fp32 dwt_code_fdcan = 0;
 
@@ -148,6 +152,7 @@ void fdcan_task(void const *argument)
         cap_send_count++;
         if (cap_send_count > 10)
         {
+            Chassis_send_referee();
             CAN_cmd_cap(&acv.cap_state.cap_send_msg);
             cap_send_count = 0;
         }
@@ -328,7 +333,19 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
                 Tof_sense.Tofsnese_can[tof_id].ID = RxHeader.Identifier;
                 Tof_can_Unpack_Data(tof_id, RxData);
                 break;
-
+            case GIMBAL_TO_CHASSIS_ID:
+                get_Newremote_measure(&gimbal_rc, RxData);
+                BUZZER_DETECT(RC_LOSE);
+                if (gimbal_rc.rc.s[0] != 0)
+                {
+                    acv.init_state.device_online.rc_online = 1;
+                }
+                break;
+            case FDCAN_6020_YAW_ID:
+            {
+                get_dji_motor_measure(&dj_motor_state[2].dji_motor_feedback, RxData);
+                break;
+            }
             default:
                 break;
             }
@@ -355,4 +372,36 @@ void power_para_update(power_temp_var_t *para, dj_motor_state_t dj_motor[2], dm_
     para->MotorRubberCurrent[1] = (int16_t)(dm_motor[1].dm_motor_feedback.tor);
     para->MotorRubberSpeed_RPS[0] = (int16_t)(dm_motor[0].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
     para->MotorRubberSpeed_RPS[1] = (int16_t)(dm_motor[1].dm_motor_feedback.vel / 2 / 3.1415926f * 60);
+}
+// 底盘解算云台数据
+void get_Newremote_measure(RC_ctrl_t *newremote_msg, uint8_t Rx_data[8])
+{
+    newremote_msg->rc.ch[0] = (int16_t)((Rx_data[0] - 110) * 6);
+    newremote_msg->rc.ch[1] = (int16_t)((Rx_data[1] - 110) * 6);
+    newremote_msg->rc.ch[2] = (int16_t)((Rx_data[2] - 110) * 6);
+    newremote_msg->rc.ch[3] = (int16_t)((Rx_data[3] - 110) * 6);
+    newremote_msg->rc.ch[4] = (int16_t)((Rx_data[4] - 110) * 6);
+    newremote_msg->rc.s[0] = Rx_data[5] & 0x03;
+    newremote_msg->rc.s[1] = Rx_data[5] >> 4;
+    newremote_msg->key.v = (uint16_t)(Rx_data[6] << 8) | Rx_data[7];
+}
+
+const RC_ctrl_t *get_gimbal_control_point()
+{
+    return &gimbal_rc;
+}
+
+void Chassis_send_referee()
+{
+    uint8_t referee_send[8] = {0};
+    referee_send[0] = referee_data.power_heat.shooter_17mm_1_barrel_heat >> 8;
+    referee_send[1] = referee_data.power_heat.shooter_17mm_1_barrel_heat;
+    referee_send[2] = referee_data.robot_status.shooter_barrel_heat_limit >> 8;
+    referee_send[3] = referee_data.robot_status.shooter_barrel_heat_limit;
+    referee_send[4] = (uint16_t)referee_data.shoot.initial_speed * 1000 >> 8;
+    referee_send[5] = (uint16_t)referee_data.shoot.initial_speed * 1000;
+    referee_send[6] = 0;
+    referee_send[7] = 0;
+
+    bsp_fdcan_send(FDCAN3_DEV, CHASSIS_TO_GIMBAL_ID, referee_send, 8);
 }

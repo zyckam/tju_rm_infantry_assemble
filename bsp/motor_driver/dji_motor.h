@@ -41,6 +41,6 @@ typedef struct
     float v_fliter;
     int count;
 } dj_motor_state_t;
-extern dj_motor_state_t dj_motor_state[2];
+extern dj_motor_state_t dj_motor_state[3];
 void dj_motor_send_current(FDCAN_HandleTypeDef *hcan, uint16_t can_id, int16_t current1, int16_t current2, int16_t current3, int16_t current4);
 #endif

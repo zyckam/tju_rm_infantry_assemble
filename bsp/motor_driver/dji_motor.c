@@ -1,6 +1,6 @@
 #include "dji_motor.h"
 #include "user_lib.h"
-dj_motor_state_t dj_motor_state[2];
+dj_motor_state_t dj_motor_state[3];
 uint8_t chassis_can_send_data[8];
 void dj_motor_send_current(FDCAN_HandleTypeDef *hcan, uint16_t can_id, int16_t current1, int16_t current2, int16_t current3, int16_t current4)
 {

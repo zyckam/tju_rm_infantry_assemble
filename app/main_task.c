@@ -14,6 +14,8 @@ total logic code there
 #include "bsp_rc.h"
 #include "TD.h"
 #include "referee.h"
+#include "dji_motor.h"
+static fp32 motor_ecd_to_angle_change(uint16_t ecd, const uint16_t offset_ecd);
 assemble_chassis_t acv =
     {
         .rc_mode = NO_CURRENT_MODE,
@@ -83,7 +85,11 @@ void main_task(void const *argument)
 }
 void control_init(assemble_chassis_t *A)
 {
+#if defined(GIMBAL_RC_OLD)
+    A->rc_data = get_gimbal_control_point();
+#else
     A->rc_data = get_remote_control_point();
+#endif
     A->sensor_state.ins_angle = get_angle_data_point();
     A->sensor_state.ins_gyro = get_gyro_data_point();
     A->sensor_state.ins_accl = get_accel_data_point();
@@ -443,15 +449,17 @@ void acv_control_set(assemble_chassis_t *A)
             A->chassis_follow_pid[0].Kd = 140.0f;
             A->chassis_follow_v_pid[0].Kp = 1.0f;
             A->chassis_follow_v_pid[0].max_out = 10.3f;
-            A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
-            A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
+            A->helm_omni_state.chassis_angle = -motor_ecd_to_angle_change((float)dj_motor_state[2].dji_motor_feedback.ecd, A->chassis_config.chassis_para_config[0].yaw_ecd);
+            // A->helm_omni_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main;
+            // A->helm_omni_state.chassis_angle_set = rad_format(A->helm_omni_state.chassis_angle_set);
 
-            if (fabs(A->helm_omni_state.chassis_angle) < 0.3f)
+            if (fabs(A->helm_omni_state.chassis_angle) < 0.2f)
             {
                 A->chassis_follow_pid[0].Iout = 0;
             }
 
-            A->helm_omni_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->helm_omni_state.chassis_angle_set) * 2.0f;
+            // A->helm_omni_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->helm_omni_state.chassis_angle_set) * 2.0f;
+            A->helm_omni_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->helm_omni_state.chassis_angle, 0) * 4.5f;
             A->helm_omni_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->leg_wheel_caculate.leg_wheel_state.yaw_v_bw, -A->helm_omni_state.w_set);
 
             if (fabs(A->helm_omni_state.w_set) > 0.4f)
@@ -479,7 +487,7 @@ void acv_control_set(assemble_chassis_t *A)
         case WHEEL_LEG_MODE:
 
             if (A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] < 0)
-                A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION * 1.15f;
+                A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height - A->rc_data->rc.ch[ROLLER_ROCKONG_CHANNEL] * ROLLER_REUCTION * 1.45f;
             else
                 A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = A->chassis_config.chassis_para_config->chassis_offset_height;
             A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] = TD_calc(&filter_user.leg_height_set_td, A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0]);
@@ -526,15 +534,16 @@ void acv_control_set(assemble_chassis_t *A)
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set -= A->rc_data->rc.ch[LEFT_ROCKONG_PARALLEL] * ROCKONG_REUCTION * dwt_period_main / 1.4f;
             A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set = rad_format(A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
             A->chassis_follow_pid[0].Kd = 300.0f;
-            A->chassis_follow_v_pid[0].Kp = 1.0f;
-            A->chassis_follow_v_pid[0].max_out = 2.3f;
-
-            A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
+            A->chassis_follow_v_pid[0].Kp = 1.2f;
+            A->chassis_follow_v_pid[0].max_out = 6.3f;
+            A->leg_wheel_caculate.leg_wheel_state.chassis_angle = -motor_ecd_to_angle_change((float)dj_motor_state[2].dji_motor_feedback.ecd, A->chassis_config.chassis_para_config[0].yaw_ecd);
+            // A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->sensor_state.ins_angle[ANGLE_Z_ADDR], A->leg_wheel_caculate.leg_wheel_state.chassis_angle_set);
+            A->leg_wheel_caculate.leg_wheel_state.w_set = -circle_PID_calc(&A->chassis_follow_pid[0], A->leg_wheel_caculate.leg_wheel_state.chassis_angle, 0) * 2.5f;
             A->leg_wheel_caculate.leg_wheel_state.w_set = -PID_calc(&A->chassis_follow_v_pid[0], A->leg_wheel_caculate.leg_wheel_state.yaw_v_bw, -A->leg_wheel_caculate.leg_wheel_state.w_set);
             if (fabs(A->leg_wheel_caculate.leg_wheel_state.w_set) > 0.4f)
             {
-                A->leg_wheel_caculate.leg_wheel_state.vx_set *= 0.4f + 0.6f * (A->chassis_follow_v_pid[0].max_out - fabs(A->leg_wheel_caculate.leg_wheel_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.4f);
-                A->leg_wheel_caculate.leg_wheel_state.vy_set *= 0.4f + 0.6f * (A->chassis_follow_v_pid[0].max_out - fabs(A->leg_wheel_caculate.leg_wheel_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.4f);
+                A->leg_wheel_caculate.leg_wheel_state.vx_set *= 0.5f + 0.5f * (A->chassis_follow_v_pid[0].max_out - fabs(A->leg_wheel_caculate.leg_wheel_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.4f);
+                A->leg_wheel_caculate.leg_wheel_state.vy_set *= 0.5f + 0.5f * (A->chassis_follow_v_pid[0].max_out - fabs(A->leg_wheel_caculate.leg_wheel_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.4f);
             }
 
             break;
@@ -679,4 +688,18 @@ void HardFault_Handler_C(uint32_t *stack_frame)
     // {
     //     LOG_INFO("[HFSR] Debug event triggered HardFault.\n");
     // }
+}
+static fp32 motor_ecd_to_angle_change(uint16_t ecd, const uint16_t offset_ecd)
+{
+    int32_t relative_ecd = ecd - offset_ecd;
+    if (relative_ecd > HALF_ECD_RANGE)
+    {
+        relative_ecd -= ECD_RANGE;
+    }
+    else if (relative_ecd < -HALF_ECD_RANGE)
+    {
+        relative_ecd += ECD_RANGE;
+    }
+
+    return relative_ecd * MOTOR_ECD_TO_RAD;
 }
