@@ -15,7 +15,7 @@
 
 #include "main.h"
 #include "stdint.h"
-
+#include "struct_typedef.h"
 typedef struct
 {
     uint32_t s;

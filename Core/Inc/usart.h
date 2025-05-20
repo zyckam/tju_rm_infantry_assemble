@@ -1,21 +1,21 @@
 /* USER CODE BEGIN Header */
 /**
-  ******************************************************************************
-  * @file    usart.h
-  * @brief   This file contains all the function prototypes for
-  *          the usart.c file
-  ******************************************************************************
-  * @attention
-  *
-  * Copyright (c) 2025 STMicroelectronics.
-  * All rights reserved.
-  *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
-  *
-  ******************************************************************************
-  */
+ ******************************************************************************
+ * @file    usart.h
+ * @brief   This file contains all the function prototypes for
+ *          the usart.c file
+ ******************************************************************************
+ * @attention
+ *
+ * Copyright (c) 2025 STMicroelectronics.
+ * All rights reserved.
+ *
+ * This software is licensed under terms that can be found in the LICENSE file
+ * in the root directory of this software component.
+ * If no LICENSE file comes with this software, it is provided AS-IS.
+ *
+ ******************************************************************************
+ */
 /* USER CODE END Header */
 /* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __USART_H__
@@ -29,22 +29,31 @@ extern "C" {
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
+#define USART1_DEV
+#define USART2_DEV
+#define USART3_DEV
+#define USART5_DEV
+  // #define USART7_DEV
+  // #define USART10_DEV
 
 /* USER CODE END Includes */
 
+extern UART_HandleTypeDef huart5;
+
+extern UART_HandleTypeDef huart7;
+
 extern UART_HandleTypeDef huart1;
 
-extern UART_HandleTypeDef huart2;
-
-extern UART_HandleTypeDef huart3;
+extern UART_HandleTypeDef huart10;
 
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
 
+void MX_UART5_Init(void);
+void MX_UART7_Init(void);
 void MX_USART1_UART_Init(void);
-void MX_USART2_UART_Init(void);
-void MX_USART3_UART_Init(void);
+void MX_USART10_UART_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 

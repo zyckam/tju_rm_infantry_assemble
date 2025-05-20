@@ -1,57 +1,53 @@
 #include "Butterworth_Filter.h"
 
-
-
 /**
- * @param[in]       Filter        	Butter_worth_Filter_t½á¹¹Ìå
- * @param[in]       Fc          	½ØÖ¹ÆµÂÊ
- * @param[in]       Ts        		ÈÎÎñÖÜÆÚ
+ * @param[in]       Filter        	Butter_worth_Filter_tï¿½á¹¹ï¿½ï¿½
+ * @param[in]       Fc          	ï¿½ï¿½Ö¹Æµï¿½ï¿½
+ * @param[in]       Ts        		ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
  */
 
-void Butter_worth_Filter_init(Butter_worth_Filter_t *Filter,fp32 Fc,fp32 Ts)
+void Butter_worth_Filter_init(Butter_worth_Filter_t *Filter, float Fc, float Ts)
 {
-		Filter->Fc = Fc;
-		Filter->Ts = Ts;
-		Filter->Yout[0] = 0;
-		Filter->Yout[1] = 0;
-		Filter->Yout[2] = 0;
-		Filter->Xin[0] =  0;
-		Filter->Xin[1] =  0;
-		Filter->Xin[2] =  0;
-		
-		//Wc = 2 * pi * Fc£¬FcÎª½ØÖ¹ÆµÂÊ	
-		Filter->Wc = 2.0f * 3.1415926f *Fc;
-		//DpÎª×èÄáÏµÊı£¨dampµÄËõĞ´£©£¬Ò»°ãÉèÖÃÎª0.707
-		Filter->Dp = 0.707f;
-		//¼ÆËãb0£¬a0£¬a1£¬a2£¬ÎªÁË·½±ãÑİÊ¾·ÅÔÚº¯ÊıÀïÁË£¬Êµ¼ÊÉÏÓ¦¸Ã°ÑÕâËÄ¸öÊı»òÕßÔ­Ê¼µÄWc£¬Ts£¬DpËãºÃÁË×ö³Éºê¶¨Òå£¬¼õÉÙ¼ÆËãÁ¿
-		Filter->b0 = Filter->Wc * Filter->Wc *Filter->Ts * Filter->Ts;
-		Filter->a0 = 4.0f + 4.0f * Filter->Dp * Filter->Wc * Ts + Filter->Wc * Filter->Wc * Filter->Ts * Filter->Ts;
-		Filter->a1 = -8.0f +2.0f * Filter->Wc * Filter->Wc * Ts * Filter->Ts;
-		Filter->a2 = 4.0f - 4.0f * Filter->Dp * Filter->Wc * Ts + Filter->Wc * Filter->Wc * Filter->Ts * Filter->Ts;
+	Filter->Fc = Fc;
+	Filter->Ts = Ts;
+	Filter->Yout[0] = 0;
+	Filter->Yout[1] = 0;
+	Filter->Yout[2] = 0;
+	Filter->Xin[0] = 0;
+	Filter->Xin[1] = 0;
+	Filter->Xin[2] = 0;
 
+	// Wc = 2 * pi * Fcï¿½ï¿½FcÎªï¿½ï¿½Ö¹Æµï¿½ï¿½
+	Filter->Wc = 2.0f * 3.1415926f * Fc;
+	// DpÎªï¿½ï¿½ï¿½ï¿½Ïµï¿½ï¿½ï¿½ï¿½dampï¿½ï¿½ï¿½ï¿½Ğ´ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îª0.707
+	Filter->Dp = 0.707f;
+	// ï¿½ï¿½ï¿½ï¿½b0ï¿½ï¿½a0ï¿½ï¿½a1ï¿½ï¿½a2ï¿½ï¿½Îªï¿½Ë·ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½Úºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë£ï¿½Êµï¿½ï¿½ï¿½ï¿½Ó¦ï¿½Ã°ï¿½ï¿½ï¿½ï¿½Ä¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô­Ê¼ï¿½ï¿½Wcï¿½ï¿½Tsï¿½ï¿½Dpï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Éºê¶¨ï¿½å£¬ï¿½ï¿½ï¿½Ù¼ï¿½ï¿½ï¿½ï¿½ï¿½
+	Filter->b0 = Filter->Wc * Filter->Wc * Filter->Ts * Filter->Ts;
+	Filter->a0 = 4.0f + 4.0f * Filter->Dp * Filter->Wc * Ts + Filter->Wc * Filter->Wc * Filter->Ts * Filter->Ts;
+	Filter->a1 = -8.0f + 2.0f * Filter->Wc * Filter->Wc * Ts * Filter->Ts;
+	Filter->a2 = 4.0f - 4.0f * Filter->Dp * Filter->Wc * Ts + Filter->Wc * Filter->Wc * Filter->Ts * Filter->Ts;
 }
 
-
 /**
- * @param[in]       Filter        	Butter_worth_Filter_t½á¹¹Ìå
- * @param[in]       xin          	ÊäÈë
+ * @param[in]       Filter        	Butter_worth_Filter_tï¿½á¹¹ï¿½ï¿½
+ * @param[in]       xin          	ï¿½ï¿½ï¿½ï¿½
  */
 
-fp32 Butter_worth_Filter_calc(Butter_worth_Filter_t *Filter,fp32 xin)
+float Butter_worth_Filter_calc(Butter_worth_Filter_t *Filter, float xin)
 {
-	
-    Filter->Xin[2] = xin;
-    //Î¨Ò»µÄ±ØĞëÒª×öµÄ¼ÆËã£¬Èç¹ûÄã¾õµÃ¼ÆËãÁ¿»¹ÊÇºÜ´ó£¬¿ÉÒÔ¿ªÆôFPU¼õÇáÔËËã¸ºµ£
-    Filter->Yout[2] = (Filter->b0 * Filter->Xin[2] + 2.0f * Filter->b0 * Filter->Xin[1] + Filter->b0 * Filter->Xin[0] - Filter->a1 * Filter->Yout[1] - Filter->a2 * Filter->Yout[0]) / Filter->a0;
-    //Vo(n-2) = Vo(n-1)£¬ÕâÊÇÒòÎª¾­¹ıÁËÒ»¸öÈÎÎñÖÜÆÚºó£¬µÚn-1¸öÊä³öĞÅºÅ±ä³ÉÁËµÚn-2¸öÊä³öĞÅºÅ£¬Í¬ÀíµÚn¸öÊä³öĞÅºÅ±ä³ÉÁËµÚn-1¸öÊä³öĞÅºÅ
-    Filter->Yout[0] = Filter->Yout[1];
-    //Vo(n-1) = Vo(n)
-    Filter->Yout[1] = Filter->Yout[2];
-    //Vi(n-2) = Vi(n-1)
-    Filter->Xin[0] = Filter->Xin[1];
-    //Vi(n-1) = Vi(n)
-    Filter->Xin[1] = Filter->Xin[2];
-    //×îºóÊä³öµÄÊÇY(n)
-	
-    return Filter->Yout[2];
+
+	Filter->Xin[2] = xin;
+	// Î¨Ò»ï¿½Ä±ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ã£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÇºÜ´ó£¬¿ï¿½ï¿½Ô¿ï¿½ï¿½ï¿½FPUï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ã¸ºï¿½ï¿½
+	Filter->Yout[2] = (Filter->b0 * Filter->Xin[2] + 2.0f * Filter->b0 * Filter->Xin[1] + Filter->b0 * Filter->Xin[0] - Filter->a1 * Filter->Yout[1] - Filter->a2 * Filter->Yout[0]) / Filter->a0;
+	// Vo(n-2) = Vo(n-1)ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Úºó£¬µï¿½n-1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÅºÅ±ï¿½ï¿½ï¿½Ëµï¿½n-2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÅºÅ£ï¿½Í¬ï¿½ï¿½ï¿½ï¿½nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÅºÅ±ï¿½ï¿½ï¿½Ëµï¿½n-1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½
+	Filter->Yout[0] = Filter->Yout[1];
+	// Vo(n-1) = Vo(n)
+	Filter->Yout[1] = Filter->Yout[2];
+	// Vi(n-2) = Vi(n-1)
+	Filter->Xin[0] = Filter->Xin[1];
+	// Vi(n-1) = Vi(n)
+	Filter->Xin[1] = Filter->Xin[2];
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Y(n)
+
+	return Filter->Yout[2];
 }

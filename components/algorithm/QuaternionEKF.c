@@ -9,7 +9,7 @@
  * @attention
  * 1st order LPF transfer function:
  *     1
- *  ———————
+ *  ——————�?
  *  as + 1
  ******************************************************************************
  */
@@ -46,7 +46,7 @@ static void IMU_QuaternionEKF_xhatUpdate(KalmanFilter_t *kf);
  * @param[in]       fading coefficient          0.9996
  * @param[in]       lpf coefficient             0
  */
-void IMU_QuaternionEKF_Init(float process_noise1, float process_noise2, float measure_noise, float lambda, float lpf)
+ITCM void IMU_QuaternionEKF_Init(float process_noise1, float process_noise2, float measure_noise, float lambda, float lpf)
 {
     QEKF_INS.Initialized = 1;
     QEKF_INS.Q1 = process_noise1;
@@ -81,7 +81,7 @@ void IMU_QuaternionEKF_Init(float process_noise1, float process_noise2, float me
  * @param[in]       accel x y z in m/s²
  * @param[in]       update period in s
  */
-void IMU_QuaternionEKF_Update(float gx, float gy, float gz, float ax, float ay, float az, float dt)
+ITCM void IMU_QuaternionEKF_Update(float gx, float gy, float gz, float ax, float ay, float az, float dt)
 {
     static float halfgxdt, halfgydt, halfgzdt;
     static float accelInvNorm;
@@ -312,19 +312,19 @@ static void IMU_QuaternionEKF_xhatUpdate(KalmanFilter_t *kf)
     if (QEKF_INS.ChiSquare > QEKF_INS.ChiSquareTestThreshold && QEKF_INS.ConvergeFlag)
     {
         if (QEKF_INS.StableFlag)
-            QEKF_INS.ErrorCount++; // 载体静止时仍无法通过卡方检验
+            QEKF_INS.ErrorCount++; // 载体静�?�时仍无法通过卡方检�?
         else
             QEKF_INS.ErrorCount = 0;
 
         if (QEKF_INS.ErrorCount > 50)
         {
-            // 滤波器发散
+            // 滤波器发�?
             QEKF_INS.ConvergeFlag = 0;
             kf->SkipEq5 = FALSE;
         }
         else
         {
-            //  残差未通过卡方检验 仅预测
+            //  残差�?通过卡方检�? 仅�?�测
             //  xhat(k) = xhat'(k)
             //  P(k) = P'(k)
             memcpy(kf->xhat_data, kf->xhatminus_data, sizeof_float * kf->xhatSize);
@@ -387,7 +387,6 @@ static void IMU_QuaternionEKF_Observe(KalmanFilter_t *kf)
     memcpy(IMU_QuaternionEKF_K, kf->K_data, sizeof(IMU_QuaternionEKF_K));
     memcpy(IMU_QuaternionEKF_H, kf->H_data, sizeof(IMU_QuaternionEKF_H));
 }
-
 static float invSqrt(float x)
 {
     float halfx = 0.5f * x;

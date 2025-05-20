@@ -16,7 +16,7 @@
 **
 **  Target      : STMicroelectronics STM32
 **
-**  Distribution: The file is distributed “as is,” without any warranty
+**  Distribution: The file is distributed “as is,�???? without any warranty
 **                of any kind.
 **
 *****************************************************************************
@@ -55,7 +55,7 @@ ENTRY(Reset_Handler)
 /* Highest address of the user mode stack */
 _estack = ORIGIN(DTCMRAM) + LENGTH(DTCMRAM);    /* end of RAM */
 /* Generate a link error if heap and stack don't fit into RAM */
-_Min_Heap_Size = 0x2000;      /* required amount of heap  */
+_Min_Heap_Size = 0x3000;      /* required amount of heap  */
 _Min_Stack_Size = 0x4000; /* required amount of stack */
 
 /* Specify the memory areas */
@@ -65,7 +65,7 @@ DTCMRAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 128K
 RAM (xrw)      : ORIGIN = 0x24000000, LENGTH = 128K
 RAM_D2 (xrw)      : ORIGIN = 0x30000000, LENGTH = 32K
 RAM_D3 (xrw)      : ORIGIN = 0x38000000, LENGTH = 16K
-ITCMRAM (xrw)      : ORIGIN = 0x00000000, LENGTH = 64K
+ITCMRAM (xrw)      : ORIGIN = 0x00000008, LENGTH = 64K
 FLASH (rx)      : ORIGIN = 0x8000000, LENGTH = 1024K
 }
 
@@ -80,6 +80,24 @@ SECTIONS
     . = ALIGN(4);
   } >FLASH
 
+  .dma_buffer :
+  {
+    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整�???? */
+    _sdma_buffer = .;         /* 记录DMA缓冲区起始地址 */
+    KEEP(*(.dma_buffer))      /* 保留所�????.dma_buffer段的内�?? */
+    . = ALIGN(4);
+    _edma_buffer = .;         /* 记录DMA缓冲区结束地址 */
+  } >RAM                      /* 分配到AXI SRAM */
+  
+    .bdma_buffer :
+  {
+    . = ALIGN(4);             /* 4字节对齐（根据DMA要求调整�???? */
+    _sdma_buffer = .;         /* 记录DMA缓冲区起始地址 */
+    KEEP(*(.bdma_buffer))      /* 保留所�????.dma_buffer段的内�?? */
+    . = ALIGN(4);
+    _edma_buffer = .;         /* 记录DMA缓冲区结束地址 */
+  } >RAM_D3                      /* 分配到AXI SRAM */
+  
   /* The program code and other data goes into FLASH */
   .text :
   {
@@ -97,6 +115,16 @@ SECTIONS
     _etext = .;        /* define a global symbols at end of code */
   } >FLASH
 
+    .ITCM :
+    {
+        . = ALIGN(4);
+        __itcm_start = .;
+        *(.ITCM)
+        . = ALIGN(4);
+        __itcm_end = .;
+    } >ITCMRAM AT>FLASH
+    __itcm_rom_start = LOADADDR(.ITCM);
+    __itcm_size = SIZEOF(.ITCM);
   /* Constant data goes into FLASH */
   .rodata :
   {

@@ -16,7 +16,7 @@
 
 #include "stdint.h"
 #include "main.h"
-
+#include "struct_typedef.h"
 #define BMI088_TEMP_FACTOR 0.125f
 #define BMI088_TEMP_OFFSET 23.0f
 
@@ -46,12 +46,12 @@
 
 #define INFANTRY_ID 0
 
-// ÐèÊÖ¶¯ÐÞ¸Ä
+// ï¿½ï¿½ï¿½Ö¶ï¿½ï¿½Þ¸ï¿½
 #if INFANTRY_ID == 0
-#define GxOFFSET -0.000104040977f
-#define GyOFFSET 0.00265391055f
-#define GzOFFSET 0.00218821876f
-#define gNORM 9.876785f
+#define GxOFFSET -0.000211213449f
+#define GyOFFSET -0.00341347535f
+#define GzOFFSET 0.00265533551f
+#define gNORM 9.74860821f
 #elif INFANTRY_ID == 1
 #define GxOFFSET 0.0007222f
 #define GyOFFSET -0.001786f
