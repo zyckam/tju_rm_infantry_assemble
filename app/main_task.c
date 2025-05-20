@@ -545,6 +545,10 @@ void acv_control_set(assemble_chassis_t *A)
                 A->leg_wheel_caculate.leg_wheel_state.vx_set *= 0.5f + 0.5f * (A->chassis_follow_v_pid[0].max_out - fabs(A->leg_wheel_caculate.leg_wheel_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.4f);
                 A->leg_wheel_caculate.leg_wheel_state.vy_set *= 0.5f + 0.5f * (A->chassis_follow_v_pid[0].max_out - fabs(A->leg_wheel_caculate.leg_wheel_state.w_set)) / (A->chassis_follow_v_pid[0].max_out - 0.4f);
             }
+            if (A->hardware_set.power_buffer < 25)
+            {
+                A->leg_wheel_caculate.leg_wheel_state.w_set = 0;
+            }
 
             break;
         case SPIN_LEG_MODE:

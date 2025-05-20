@@ -282,6 +282,7 @@ void TIM1_UP_IRQHandler(void)
   static float g = 0;
   static float b = 0;
   static uint32_t count = 0;
+  static uint16_t continue_count = 0;
   log_run_time += 0.001f;
   HAL_IWDG_Refresh(&hiwdg1);
   /* USER CODE END TIM1_UP_IRQn 0 */
@@ -311,6 +312,16 @@ void TIM1_UP_IRQHandler(void)
   }
   count++;
   buzzer_warning(0.001f);
+  if (acv.hardware_set.power_buffer == 0 && acv.init_state.device_online.chassis_online == 1)
+  {
+    continue_count = 600;
+  }
+
+  if (continue_count != 0)
+  {
+    continue_count--;
+    TIM_Set_PWM(&htim12, TIM_CHANNEL_2, 70);
+  }
   VAL_LIMIT(r, 0, 10);
   VAL_LIMIT(g, 0, 10);
   VAL_LIMIT(b, 0, 10);

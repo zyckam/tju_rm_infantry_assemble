@@ -310,10 +310,12 @@ void wheel_leg_calculate(assemble_chassis_t *A)
     A->leg_wheel_caculate.leg_wheel_state.v_err = 0.48f * A->leg_wheel_caculate.leg_wheel_state.vx_set - A->leg_wheel_caculate.leg_wheel_state.v_kf;
     VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.v_err, -2.0f, 2.0f);
     A->leg_wheel_caculate.leg_wheel_state.x_err = A->leg_wheel_caculate.leg_wheel_state.x_set - A->leg_wheel_caculate.leg_wheel_state.x;
-    if (fabs(A->leg_wheel_caculate.leg_wheel_state.vx_set) > 1.5f)
-        VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.x_err, -0.8f, 0.8f);
-    else
-        VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.x_err, -2.0f, 2.0f);
+    // if (fabs(A->leg_wheel_caculate.leg_wheel_state.vx_set) > 1.5f)
+    //     VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.x_err, -0.8f, 0.8f);
+    // else
+    VAL_LIMIT(A->leg_wheel_caculate.leg_wheel_state.x_err,
+              -5.0f + fabs(A->leg_wheel_caculate.leg_wheel_state.vx_set),
+              5.0f - fabs(A->leg_wheel_caculate.leg_wheel_state.vx_set));
     /*ÏòÇ°Îª+*/
     A->leg_wheel_caculate.leg_wheel_state.pitch_err = 0.0f - (-A->sensor_state.ins_angle[ANGLE_Y_ADDR]);
 
@@ -420,7 +422,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
         {
             if (((fabs(A->leg_wheel_caculate.leg_wheel_state.alpha_err[i]) > 0.6f) && fabs(A->leg_wheel_caculate.leg_wheel_state.pitch_err) > 0.25f) ||
                 (fabs(dm_motor_state[i].dm_motor_feedback.pos) > 0.6f + (A->leg_wheel_caculate.leg_wheel_state.leg_height_set[0] + A->leg_wheel_caculate.leg_wheel_state.leg_height[0]) / 2) ||
-                (A->hardware_set.power_buffer < 15))
+                (A->hardware_set.power_buffer < 20))
             {
                 // if (A->leg_wheel_caculate.leg_wheel_state.leg_height_set[i] > 0.29f)
                 // {
@@ -704,7 +706,7 @@ void wheel_leg_calculate(assemble_chassis_t *A)
             dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.pos = 0.0f;
             dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.vel = 0.0f;
             dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.kp = 0.0f;
-            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.kd = 0.3f;
+            dm_motor_state[DM_JOINT_MOTOR_INDEX + i * 2 + 1].dm_motor_ctrpara.kd = 0.43f;
         }
         else if (A->rc_mode == CROSSING_UPSTAIR_LEG_MODE)
         {

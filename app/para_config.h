@@ -7,9 +7,9 @@
         .k11 = -0.79f,  \
         .k12 = -2.02f,  \
         .k13 = -21.3f,  \
-        .k14 = -0.68f,  \
+        .k14 = -0.695f, \
         .k15 = -30.8f,  \
-        .k16 = -1.3f,   \
+        .k16 = -1.31f,  \
         .k21 = 0.45f,   \
         .k22 = 2.2f,    \
         .k23 = 172.6f,  \
@@ -121,18 +121,18 @@
 #define LEFT_LEG_VERTICAL_PID \
     {                         \
         .mode = PID_POSITION, \
-        .Kp = 390.0f,         \
+        .Kp = 410.0f,         \
         .Ki = 0.005f,         \
-        .Kd = 130.01f,        \
+        .Kd = 150.01f,        \
         .max_out = 90.0f,     \
         .max_iout = 0.0f,     \
     }
 #define RIGHT_LEG_VERTICAL_PID \
     {                          \
         .mode = PID_POSITION,  \
-        .Kp = 390.0f,          \
+        .Kp = 410.0f,          \
         .Ki = 0.005f,          \
-        .Kd = 130.01f,         \
+        .Kd = 150.01f,         \
         .max_out = 90.0f,      \
         .max_iout = 0.0f,      \
     }
