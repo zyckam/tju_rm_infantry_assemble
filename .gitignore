@@ -28,3 +28,10 @@
 
 !*.h
 !*.c
+
+# Build output
+build/
+test/build/
+
+# Desktop report
+*.html

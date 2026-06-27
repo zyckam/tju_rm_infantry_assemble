@@ -1,0 +1,61 @@
+# .github/workflows/test.yml 鈥� CI/CD: PID 鍗曞厓娴嬭瘯娴佹按绾�
+#
+# 姣忔�� push 鎴� PR 鍒� main 鍒嗘敮鏃惰嚜鍔ㄨ繍琛屻€�
+# 鍦� Ubuntu 铏氭嫙鏈轰笂缂栬瘧骞舵墽琛� PID 鎺у埗鍣ㄦ祴璇曪紝涓嶉渶瑕� STM32 纭�浠躲€�
+#
+# 杩欏氨鏄� CI/CD 鐨� "CI" 閮ㄥ垎锛�
+#   鎸佺画闆嗘垚 鈫� 姣忔�℃彁浜や唬鐮侊紝鑷�鍔ㄧ紪璇� + 璺戞祴璇曪紝纭�淇濇病鎶婁唬鐮佹敼鍧�
+
+name: PID Unit Tests
+
+on:
+  push:
+    branches: [ "main", "master", "develop" ]
+    paths:
+      - 'components/controller/pid.c'
+      - 'components/controller/pid.h'
+      - 'test/**'
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'components/controller/pid.c'
+      - 'components/controller/pid.h'
+      - 'test/**'
+  workflow_dispatch:    # 鍏佽�告墜鍔ㄨЕ鍙�
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 妫€鍑轰唬鐮�
+      uses: actions/checkout@v4
+
+    - name: 瀹夎�� C 缂栬瘧鍣�
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq gcc cmake
+
+    - name: 鍒涘缓鏋勫缓鐩�褰�
+      run: mkdir -p test/build
+
+    - name: 閰嶇疆 CMake
+      run: |
+        cmake -S test -B test/build
+      working-directory: ${{ github.workspace }}
+
+    - name: 缂栬瘧娴嬭瘯
+      run: |
+        cmake --build test/build --verbose
+      working-directory: ${{ github.workspace }}
+
+    - name: 杩愯�� PID 鍗曞厓娴嬭瘯
+      run: |
+        ./test_pid
+      working-directory: ${{ github.workspace }}/test/build
+
+    - name: 娴嬭瘯鎶ュ憡
+      if: always()
+      run: |
+        echo "鉁� PID 娴嬭瘯瀹屾垚"
+        echo "杩愯�屾椂闂�: $(date -u)"
